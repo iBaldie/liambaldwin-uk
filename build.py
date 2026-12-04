@@ -54,6 +54,7 @@ def page(path, title, desc, body, current, extra_head="", og="/assets/og.png"):
 <meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:url" content="{canon}"><meta property="og:image" content="{SITE}{og}">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
@@ -130,6 +131,7 @@ def home_page():
 <meta property="og:title" content="{title}"><meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:url" content="{SITE}/"><meta property="og:image" content="{SITE}/assets/og-home.png">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
@@ -168,6 +170,62 @@ def home_page():
 
 home = ""
 
+FAVICONS = """<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">"""
+
+def dark_page(path, title, desc, body, current="loupe", og="/assets/og-loupe.png", extra_js=""):
+    canon = SITE + "/" + path.replace("index.html", "")
+    def navlink(href, label, key):
+        cur = ' aria-current="page"' if current == key else ""
+        return f'<a class="ul" href="{href}"{cur}><span>{label}</span></a>'
+    js = f'<script src="{extra_js}" defer></script>' if extra_js else ""
+    return f"""<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{html.escape(title)}</title>
+<meta name="description" content="{html.escape(desc)}">
+<link rel="canonical" href="{canon}">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Liam Baldwin">
+<meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">
+<meta property="og:url" content="{canon}"><meta property="og:image" content="{SITE}{og}">
+<meta name="twitter:card" content="summary_large_image">
+{FAVICONS}
+<link rel="preload" href="/assets/fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/loupe.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<header class="top">
+<a class="wordmark" href="/">Liam Baldwin</a>
+<nav class="main" aria-label="Main">{navlink("/loupe/","Loupe","loupe")}</nav>
+</header>
+</div>
+<main id="main">
+{body}
+</main>
+<footer class="site-end">
+<p class="copy">&copy; 2026 Liam Baldwin</p>
+<nav aria-label="Footer">
+{navlink("/","Home","home")}
+{navlink("/loupe/","Loupe","loupe")}
+{navlink("/loupe/licences/","Licences","lic")}
+<a class="ul" href="{GH}" rel="me noopener"><span>GitHub</span></a>
+</nav>
+</footer>
+{js}
+</body>
+</html>
+"""
+
 # ---------------- Loupe ----------------
 def feat(cls,title,text): return f'<div class="card"><h3><span class="dot {cls}"></span>{title}</h3><p>{text}</p></div>'
 features = "".join([
@@ -186,57 +244,85 @@ edit_cards = "".join([
 ])
 loupe = f'''
 <section class="hero">
-<div class="halftone a" aria-hidden="true"></div><div class="halftone c" aria-hidden="true"></div>
-<div class="wrap hero-grid">
-<div>
-<p class="eyebrow">{MINIBAR}Loupe for Mac · Version 1.0.0</p>
+<div class="litho" aria-hidden="true">
+  <span class="rosette"><i class="c"></i><i class="m"></i><i class="y"></i></span>
+  <span class="dots c"></span><span class="dots m"></span>
+</div>
+<p class="kicker">Loupe for Mac &middot; Version 1.0.0</p>
+<div class="hero-icon">
+<img src="/assets/img/loupe-icon.webp" width="640" height="640" alt="The Loupe app icon: a stand loupe over a halftone pattern, with registration marks and a colour bar" fetchpriority="high">
+</div>
 <h1>Loupe</h1>
 <p class="lede">A PDF viewer for print production. Look inside the file before it goes to press.</p>
-<div class="btn-row">
-<a class="btn" href="{DMG_URL}" download>{DL_ICON}Download for Mac <small>1.0.0 · {DMG_SIZE}</small></a>
+<div class="actions">
+<a class="btn" href="{DMG_URL}" download>{DL_ICON}Download for Mac <small>1.0.0 &middot; {DMG_SIZE}</small></a>
 <a class="btn ghost" href="#install">Requirements &amp; first launch</a>
 </div>
-<p class="fine" style="margin-top:1rem">Needs macOS 26 or later on Apple silicon. Not notarised: see <a href="#first-launch">first launch</a>.</p>
-</div>
-<div class="hero-art">
-<div class="sheet bare crop">
-{REG.format(c="t")}{REG.format(c="b")}{REG.format(c="l")}{REG.format(c="r")}
-<img src="/assets/img/loupe-icon.webp" width="640" height="640" alt="The Loupe app icon: a stand loupe over a halftone pattern, with registration marks and a colour bar" fetchpriority="high">
-</div></div>
-</div>
+<p class="req">macOS 26 or later &middot; Apple silicon &middot; Ad-hoc signed, not notarised &middot; See <a href="#first-launch">first launch</a></p>
 </section>
 
-<section class="band" id="features">
+<section class="section" id="features">
+<div class="litho" aria-hidden="true"><span class="dots c"></span><span class="dots y"></span></div>
 <div class="wrap">
-<div class="section-head"><h2>See what the printer will see</h2>
+<div class="section-head reveal"><h2>See what the printer will see</h2>
 <p>Loupe is a native macOS app built with SwiftUI. PDFKit draws the normal view, and MuPDF does the print-accurate work.</p></div>
-<div class="grid">{features}</div>
+<div class="cards reveal">{features}</div>
 </div>
 </section>
 
-<section id="screens">
+<section class="section" id="screens">
 <div class="wrap">
-<div class="section-head"><h2>In use</h2><p>Screenshots use synthetic test PDFs.</p></div>
+<div class="section-head reveal"><h2>In use</h2><p>Screenshots use synthetic test PDFs.</p></div>
 <div class="shots">
-<figure class="shot"><div class="frame"><img src="/assets/img/shot-separations.webp" width="1600" height="1000" loading="lazy" alt="Loupe in dark mode with the Separations tab open: plate toggles for Cyan, Magenta, Yellow, Black and a PANTONE 185 C spot, a total area coverage gauge and an ink readout under the pointer"></div>
+<figure class="shot reveal"><div class="frame"><img src="/assets/img/shot-separations.webp" width="1600" height="1000" loading="eager" alt="Loupe in dark mode with the Separations tab open: plate toggles for Cyan, Magenta, Yellow, Black and a PANTONE 185 C spot, a total area coverage gauge and an ink readout under the pointer"></div>
 <figcaption><b>Separations.</b> Each plate is a switch, with its coverage, and the ink under the pointer is read out per plate with the total.</figcaption></figure>
 <div class="shots two">
-<figure class="shot"><div class="frame"><img src="/assets/img/shot-preflight.webp" width="1600" height="1000" loading="lazy" alt="Loupe with the Preflight tab open, listing images with their effective resolution, spot colours, overprint use and findings"></div>
+<figure class="shot reveal"><div class="frame"><img src="/assets/img/shot-boxes.webp" width="1400" height="875" loading="eager" alt="Loupe in dark mode with page boxes drawn over the PDF: Media, Crop, Bleed, Trim and Art boxes in distinct colours"></div>
+<figcaption><b>Page boxes.</b> Media, Crop, Bleed, Trim and Art, in millimetres, on the page.</figcaption></figure>
+<figure class="shot reveal"><div class="frame"><img src="/assets/img/shot-fonts.webp" width="1400" height="875" loading="eager" alt="Loupe showing the Fonts inspector for a document, listing font names, types and embedding"></div>
+<figcaption><b>Fonts.</b> Name, type, embedding and the pages each font is used on.</figcaption></figure>
+</div>
+<div class="shots two">
+<figure class="shot reveal"><div class="frame"><img src="/assets/img/shot-preflight.webp" width="1600" height="1000" loading="eager" alt="Loupe with the Preflight tab open, listing images with their effective resolution, spot colours, overprint use and findings"></div>
 <figcaption><b>Preflight.</b> Images with effective ppi, spot colours, overprint and a findings list.</figcaption></figure>
-<figure class="shot"><div class="frame"><img src="/assets/img/shot-edit.webp" width="1600" height="1045" loading="lazy" alt="Loupe with the Edit tab open and a blue rectangle selected on the page, showing its fill colour and the recolour controls"></div>
+<figure class="shot reveal"><div class="frame"><img src="/assets/img/shot-edit.webp" width="1600" height="1045" loading="eager" alt="Loupe with the Edit tab open and a blue rectangle selected on the page, showing its fill colour and the recolour controls"></div>
 <figcaption><b>Edit.</b> Click an object to see its fill and change it.</figcaption></figure>
 </div>
 </div>
 </div>
 </section>
 
-<section class="band" id="callas">
-<div class="wrap split">
-<div>
-<h2>callas pdfToolbox, built in</h2>
-<p class="lede" style="max-width:none">Run your pdfToolbox profiles from the Callas tab and see the result straight away.</p>
+<section class="section" id="keys">
+<div class="wrap">
+<div class="section-head reveal"><h2>Keyboard first</h2>
+<p>Shortcuts built into Loupe. Nothing invented here &mdash; these are the ones in the app.</p></div>
+<div class="keys reveal">
+<div class="keyrow"><span>Open</span><kbd class="combo"><kbd class="key">&#8984;</kbd><kbd class="key">O</kbd></kbd></div>
+<div class="keyrow"><span>Zoom in</span><kbd class="combo"><kbd class="key">&#8984;</kbd><kbd class="key">+</kbd></kbd></div>
+<div class="keyrow"><span>Zoom out</span><kbd class="combo"><kbd class="key">&#8984;</kbd><kbd class="key">&minus;</kbd></kbd></div>
+<div class="keyrow"><span>Actual size</span><kbd class="combo"><kbd class="key">&#8984;</kbd><kbd class="key">0</kbd></kbd></div>
+<div class="keyrow"><span>Fit page</span><kbd class="combo"><kbd class="key">&#8984;</kbd><kbd class="key">9</kbd></kbd></div>
+<div class="keyrow"><span>Fit width</span><kbd class="combo"><kbd class="key">&#8984;</kbd><kbd class="key">8</kbd></kbd></div>
+<div class="keyrow"><span>Next page</span><kbd class="combo"><kbd class="key">&#8997;</kbd><kbd class="key">&#8984;</kbd><kbd class="key">&darr;</kbd></kbd></div>
+<div class="keyrow"><span>Previous page</span><kbd class="combo"><kbd class="key">&#8997;</kbd><kbd class="key">&#8984;</kbd><kbd class="key">&uarr;</kbd></kbd></div>
+<div class="keyrow"><span>Output preview</span><kbd class="combo"><kbd class="key">&#8679;</kbd><kbd class="key">&#8984;</kbd><kbd class="key">Y</kbd></kbd></div>
+<div class="keyrow"><span>Page boxes</span><kbd class="combo"><kbd class="key">&#8679;</kbd><kbd class="key">&#8984;</kbd><kbd class="key">B</kbd></kbd></div>
+<div class="keyrow"><span>Arrange pages</span><kbd class="combo"><kbd class="key">&#8997;</kbd><kbd class="key">&#8984;</kbd><kbd class="key">A</kbd></kbd></div>
+<div class="keyrow"><span>Save box edits as a copy</span><kbd class="combo"><kbd class="key">&#8997;</kbd><kbd class="key">&#8984;</kbd><kbd class="key">S</kbd></kbd></div>
+<div class="keyrow"><span>Run a pdfToolbox profile</span><kbd class="combo"><kbd class="key">&#8997;</kbd><kbd class="key">&#8984;</kbd><kbd class="key">R</kbd></kbd></div>
+<div class="keyrow"><span>Export preflight report</span><kbd class="combo"><kbd class="key">&#8679;</kbd><kbd class="key">&#8984;</kbd><kbd class="key">E</kbd></kbd></div>
 </div>
-<div>
+</div>
+</section>
+
+<section class="section" id="callas">
+<div class="litho" aria-hidden="true"><span class="dots m"></span></div>
+<div class="wrap split">
+<div class="reveal">
+<h2>callas pdfToolbox, built in</h2>
+<p class="lede" style="margin-top:1rem;color:var(--dim)">Run your pdfToolbox profiles from the Callas tab and see the result straight away.</p>
+</div>
+<div class="reveal">
 <ul class="ticks">
 <li>Open <code>.kfpx</code> files or scan a folder. They are organised by type (profiles, fixups, process plans), by folder, or into your own groups.</li>
 <li>Profiles run as checks and produce a report. Fixups and pdfToolbox 16 process plans produce a new PDF, which opens in its own window next to the original for a before and after view.</li>
@@ -249,29 +335,33 @@ loupe = f'''
 </div>
 </section>
 
-<section id="edit">
+<section class="section" id="edit">
 <div class="wrap">
-<div class="section-head"><h2>Small fixes, safely</h2>
+<div class="section-head reveal"><h2>Small fixes, safely</h2>
 <p>The Edit tab handles quick corrections without a round trip to the design app. Edits are queued and replayed from the original file, never applied in place.</p></div>
-<div class="grid four">{edit_cards}</div>
+<div class="cards four reveal">{edit_cards}</div>
 <div class="split" style="margin-top:2.5rem;align-items:center">
-<figure class="shot" style="margin:0"><div class="frame"><img src="/assets/img/shot-compare.webp" width="1400" height="916" loading="lazy" alt="The before and after sheet showing the original and the edited page side by side, with the changed area outlined in pink and a summary of what changed"></div></figure>
-<div>
-<h3>Preview &amp; compare before you save</h3>
-<p style="color:var(--ink-2)">A before and after sheet shows the original and the edited page side by side with the changed area outlined, and lists what changed: visible changes, new plates, whether page boxes, output intent and PDF/X are unchanged, and the file size.</p>
-<p style="color:var(--ink-2)">Everything is saved with <b>Save As…</b> into a new file. The original PDF is never changed.</p>
-<p class="fine">Also in the app: an Arrange sidebar to reorder, rotate, delete and insert pages from other PDFs, also saved as a new file.</p>
+<figure class="shot reveal" style="margin:0"><div class="frame"><img src="/assets/img/shot-compare.webp" width="1400" height="916" loading="eager" alt="The before and after sheet showing the original and the edited page side by side, with the changed area outlined in pink and a summary of what changed"></div></figure>
+<div class="reveal">
+<h3 style="font-weight:500;font-size:1.5rem;letter-spacing:-.03em">Preview &amp; compare before you save</h3>
+<p style="color:var(--dim);margin-top:.7rem">A before and after sheet shows the original and the edited page side by side with the changed area outlined, and lists what changed: visible changes, new plates, whether page boxes, output intent and PDF/X are unchanged, and the file size.</p>
+<p style="color:var(--dim);margin-top:.7rem">Everything is saved with <b>Save As&hellip;</b> into a new file. The original PDF is never changed.</p>
+<p class="fine" style="margin-top:.8rem">Also in the app: an Arrange sidebar to reorder, rotate, delete and insert pages from other PDFs, also saved as a new file.</p>
 </div></div>
 </div>
 </section>
 
-<section class="band" id="install">
+<section class="section" id="install">
+<div class="litho" aria-hidden="true">
+  <span class="rosette small"><i class="c"></i><i class="m"></i><i class="y"></i></span>
+  <span class="dots y"></span>
+</div>
 <div class="wrap">
-<div class="section-head"><h2>Download</h2></div>
-<div class="download">
-<div class="sheet bare crop" style="width:180px;--m-off:-4px;--m-len:14px"><img src="/assets/img/loupe-icon-sm.webp" width="320" height="320" alt="" loading="lazy"></div>
+<div class="section-head reveal"><h2>Download</h2></div>
+<div class="download reveal">
+<img src="/assets/img/loupe-icon-sm.webp" width="180" height="180" alt="" loading="lazy">
 <div>
-<h3 style="font-size:1.5rem">Loupe 1.0.0 for Mac</h3>
+<h3>Loupe 1.0.0 for Mac</h3>
 <dl class="facts">
 <dt>Version</dt><dd>1.0.0</dd>
 <dt>Requires</dt><dd>macOS 26 or later</dd>
@@ -280,28 +370,28 @@ loupe = f'''
 <dt>Format</dt><dd>Disk image (.dmg)</dd>
 <dt>Signing</dt><dd>Ad-hoc signed, not notarised by Apple</dd>
 </dl>
-<div class="btn-row"><a class="btn" href="{DMG_URL}" download>{DL_ICON}Download Loupe-1.0.0.dmg</a></div>
+<div><a class="btn" href="{DMG_URL}" download>{DL_ICON}Download Loupe-1.0.0.dmg</a></div>
 <p class="fine" style="margin:1.3rem 0 .4rem">SHA-256 checksum. Check it in Terminal with <code>shasum -a 256 Loupe-1.0.0.dmg</code>.</p>
 <span class="hash">{DMG_SHA}</span>
 </div></div>
 
-<div id="first-launch" style="margin-top:3.2rem">
-<h3 style="font-size:1.4rem">First launch</h3>
-<p style="color:var(--ink-2);max-width:46rem">Loupe is not notarised by Apple, so macOS will warn you the first time you open it. This is expected. To open it:</p>
+<div id="first-launch" class="reveal" style="margin-top:3.2rem">
+<h3 style="font-weight:500;font-size:1.4rem;letter-spacing:-.03em">First launch</h3>
+<p style="color:var(--dim);max-width:46rem;margin-top:.7rem">Loupe is not notarised by Apple, so macOS will warn you the first time you open it. This is expected. To open it:</p>
 <ol class="steps" style="max-width:46rem">
 <li>Open the disk image and drag <b>Loupe</b> into your <b>Applications</b> folder.</li>
 <li>In Applications, <b>right-click</b> (or Control-click) Loupe and choose <b>Open</b>, then click <b>Open</b> in the dialog.</li>
-<li>If macOS only offers Done or Move to Bin, open <b>System Settings → Privacy &amp; Security</b>, scroll to the message about Loupe and click <b>Open Anyway</b>.</li>
+<li>If macOS only offers Done or Move to Bin, open <b>System Settings &rarr; Privacy &amp; Security</b>, scroll to the message about Loupe and click <b>Open Anyway</b>.</li>
 </ol>
 <p class="fine" style="margin-top:1rem">You only need to do this once. Only open software you trust: check the checksum above against the file you downloaded.</p>
 </div>
 </div>
 </section>
 
-<section id="licence">
-<div class="wrap"><div class="prose">
+<section class="section" id="licence">
+<div class="wrap"><div class="prose reveal">
 <h2>Licence &amp; credits</h2>
-<p>Loupe © 2026 Liam Baldwin. Loupe uses <a href="https://mupdf.com/" rel="noopener">MuPDF</a> by Artifex Software, which is licensed under the <a href="https://www.gnu.org/licenses/agpl-3.0.html" rel="noopener">GNU AGPL-3.0</a>. The corresponding source code for Loupe is available on request: <a href="{ISSUES}" rel="noopener">open an issue</a>. See the full <a href="/loupe/licences/">licences and credits</a>.</p>
+<p>Loupe &copy; 2026 Liam Baldwin. Loupe uses <a href="https://mupdf.com/" rel="noopener">MuPDF</a> by Artifex Software, which is licensed under the <a href="https://www.gnu.org/licenses/agpl-3.0.html" rel="noopener">GNU AGPL-3.0</a>. The corresponding source code for Loupe is available on request: <a href="{ISSUES}" rel="noopener">open an issue</a>. See the full <a href="/loupe/licences/">licences and credits</a>.</p>
 <p>callas and pdfToolbox are products of callas software. Loupe is independent and is not affiliated with, or endorsed by, callas software or Artifex.</p>
 </div></div>
 </section>
@@ -318,8 +408,10 @@ libs=[("MuPDF 1.27.2","Artifex Software","GNU AGPL-3.0"),("jbig2dec","Artifex So
 ("libpng","libpng authors","libpng licence"),("WebP","Google","BSD"),("giflib","giflib authors","MIT"),("ICU","Unicode, Inc.","Unicode licence")]
 rows="".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>" for a,b,c in libs)
 lic = f'''
+<section class="section" style="padding-top:2rem">
+<div class="litho" aria-hidden="true"><span class="dots c"></span><span class="dots m"></span></div>
 <div class="wrap"><div class="prose">
-<div class="page-title"><p class="eyebrow">{MINIBAR}Loupe 1.0.0</p><h1>Licences &amp; credits</h1></div>
+<div class="page-title"><p class="kicker">Loupe 1.0.0</p><h1>Licences &amp; credits</h1></div>
 <h2>Loupe</h2>
 <p>Copyright © 2026 Liam Baldwin.</p>
 <h2>MuPDF and the AGPL</h2>
@@ -332,16 +424,23 @@ lic = f'''
 </div></div>
 <div class="wrap" style="margin-bottom:3rem"><div class="prose"><div class="table-wrap"><table><thead><tr><th>Library</th><th>Author</th><th>Licence</th></tr></thead><tbody>{rows}</tbody></table></div>
 <p class="fine" style="margin-top:1rem">Product names are trademarks of their owners. Loupe is independent and not affiliated with or endorsed by callas software or Artifex.</p></div></div>
+</section>
 '''
 
 nf = f'''
-<section class="hero"><div class="wrap" style="max-width:40rem"><p class="eyebrow">{MINIBAR}404</p><h1>Page not found</h1><p class="lede">That page doesn’t exist.</p><a class="btn" href="/">Go home</a></div></section>
+<section class="hero">
+<div class="litho" aria-hidden="true"><span class="rosette"><i class="c"></i><i class="m"></i><i class="y"></i></span></div>
+<p class="kicker">404</p>
+<h1>Page not found</h1>
+<p class="lede">That page does not exist.</p>
+<div class="actions"><a class="btn" href="/">Go home</a></div>
+</section>
 '''
 
 def write(p,s):
     p="public/"+p; os.makedirs(os.path.dirname(p),exist_ok=True); open(p,"w").write(s)
 write("index.html",home_page())
-write("loupe/index.html",page("loupe/index.html","Loupe: a PDF viewer for print production, for Mac","Loupe is a macOS PDF viewer for print production: separations, ink coverage, page boxes, fonts and callas pdfToolbox preflight. Download version 1.0.0 for Apple silicon.",loupe,"loupe",og="/assets/og-loupe.png"))
-write("loupe/licences/index.html",page("loupe/licences/index.html","Loupe licences & credits","Licences and credits for Loupe, including MuPDF (AGPL-3.0) and the other bundled libraries.",lic,"loupe"))
-write("404.html",page("404.html","Page not found","",nf,""))
+write("loupe/index.html",dark_page("loupe/index.html","Loupe: a PDF viewer for print production, for Mac","Loupe is a macOS PDF viewer for print production: separations, ink coverage, page boxes, fonts and callas pdfToolbox preflight. Download version 1.0.0 for Apple silicon.",loupe,"loupe",extra_js="/assets/loupe.js"))
+write("loupe/licences/index.html",dark_page("loupe/licences/index.html","Loupe licences & credits","Licences and credits for Loupe, including MuPDF (AGPL-3.0) and the other bundled libraries.",lic,"lic",extra_js="/assets/loupe.js"))
+write("404.html",dark_page("404.html","Page not found","Page not found.",nf,""))
 print("ok")

@@ -6,79 +6,111 @@
 <title>Loupe: a PDF viewer for print production, for Mac</title>
 <meta name="description" content="Loupe is a macOS PDF viewer for print production: separations, ink coverage, page boxes, fonts and callas pdfToolbox preflight. Download version 1.0.0 for Apple silicon.">
 <link rel="canonical" href="https://liambaldwin.uk/loupe/">
-<meta name="theme-color" content="#f7f5f0">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Liam Baldwin">
 <meta property="og:title" content="Loupe: a PDF viewer for print production, for Mac"><meta property="og:description" content="Loupe is a macOS PDF viewer for print production: separations, ink coverage, page boxes, fonts and callas pdfToolbox preflight. Download version 1.0.0 for Apple silicon.">
 <meta property="og:url" content="https://liambaldwin.uk/loupe/"><meta property="og:image" content="https://liambaldwin.uk/assets/og-loupe.png">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/style.css">
-
+<link rel="preload" href="/assets/fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/loupe.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-header"><div class="wrap">
-<a class="brand" href="/"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="12.5" fill="#fff" stroke="#15151a" stroke-width="2"/><circle cx="12.5" cy="14" r="2.6" fill="#00a0e3"/><circle cx="21" cy="13" r="2.6" fill="#e6007e"/><circle cx="14" cy="21.5" r="2.6" fill="#ffd500"/><circle cx="21.5" cy="21" r="2.1" fill="#1a1a1a"/><path d="M26 26l6 6" stroke="#15151a" stroke-width="3" stroke-linecap="round"/></svg><span>Liam Baldwin</span></a>
-<nav aria-label="Main"><ul><li><a href="/">Home</a></li><li><a href="/loupe/" aria-current="page">Loupe</a></li></ul></nav>
-</div></header>
+<div class="shell">
+<header class="top">
+<a class="wordmark" href="/">Liam Baldwin</a>
+<nav class="main" aria-label="Main"><a class="ul" href="/loupe/" aria-current="page"><span>Loupe</span></a></nav>
+</header>
+</div>
 <main id="main">
 
 <section class="hero">
-<div class="halftone a" aria-hidden="true"></div><div class="halftone c" aria-hidden="true"></div>
-<div class="wrap hero-grid">
-<div>
-<p class="eyebrow"><span class="bar" aria-hidden="true"><i style="background:var(--c)"></i><i style="background:var(--m)"></i><i style="background:var(--y)"></i><i style="background:var(--k)"></i></span>Loupe for Mac · Version 1.0.0</p>
+<div class="litho" aria-hidden="true">
+  <span class="rosette"><i class="c"></i><i class="m"></i><i class="y"></i></span>
+  <span class="dots c"></span><span class="dots m"></span>
+</div>
+<p class="kicker">Loupe for Mac &middot; Version 1.0.0</p>
+<div class="hero-icon">
+<img src="/assets/img/loupe-icon.webp" width="640" height="640" alt="The Loupe app icon: a stand loupe over a halftone pattern, with registration marks and a colour bar" fetchpriority="high">
+</div>
 <h1>Loupe</h1>
 <p class="lede">A PDF viewer for print production. Look inside the file before it goes to press.</p>
-<div class="btn-row">
-<a class="btn" href="https://github.com/iBaldie/liambaldwin-uk/releases/download/loupe-v1.0.0/Loupe-1.0.0.dmg" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>Download for Mac <small>1.0.0 · 52.5 MB</small></a>
+<div class="actions">
+<a class="btn" href="https://github.com/iBaldie/liambaldwin-uk/releases/download/loupe-v1.0.0/Loupe-1.0.0.dmg" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>Download for Mac <small>1.0.0 &middot; 52.5 MB</small></a>
 <a class="btn ghost" href="#install">Requirements &amp; first launch</a>
 </div>
-<p class="fine" style="margin-top:1rem">Needs macOS 26 or later on Apple silicon. Not notarised: see <a href="#first-launch">first launch</a>.</p>
-</div>
-<div class="hero-art">
-<div class="sheet bare crop">
-<svg class="reg t" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><circle cx="17" cy="17" r="8"/><path d="M17 1v32M1 17h32"/></svg><svg class="reg b" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><circle cx="17" cy="17" r="8"/><path d="M17 1v32M1 17h32"/></svg><svg class="reg l" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><circle cx="17" cy="17" r="8"/><path d="M17 1v32M1 17h32"/></svg><svg class="reg r" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><circle cx="17" cy="17" r="8"/><path d="M17 1v32M1 17h32"/></svg>
-<img src="/assets/img/loupe-icon.webp" width="640" height="640" alt="The Loupe app icon: a stand loupe over a halftone pattern, with registration marks and a colour bar" fetchpriority="high">
-</div></div>
-</div>
+<p class="req">macOS 26 or later &middot; Apple silicon &middot; Ad-hoc signed, not notarised &middot; See <a href="#first-launch">first launch</a></p>
 </section>
 
-<section class="band" id="features">
+<section class="section" id="features">
+<div class="litho" aria-hidden="true"><span class="dots c"></span><span class="dots y"></span></div>
 <div class="wrap">
-<div class="section-head"><h2>See what the printer will see</h2>
+<div class="section-head reveal"><h2>See what the printer will see</h2>
 <p>Loupe is a native macOS app built with SwiftUI. PDFKit draws the normal view, and MuPDF does the print-accurate work.</p></div>
-<div class="grid"><div class="card"><h3><span class="dot "></span>Separations</h3><p>An output preview rendered by MuPDF into CMYK plus one channel for every spot colour, with overprint simulation. Each plate has its own toggle, and there are All, Process and Spots presets.</p></div><div class="card"><h3><span class="dot m"></span>Ink readout &amp; TAC</h3><p>See the ink percentage of every plate under the pointer, the total ink, and the page’s maximum total area coverage against a limit you set (300 % by default), with over-limit areas optionally highlighted.</p></div><div class="card"><h3><span class="dot y"></span>Page boxes</h3><p>Media, Crop, Bleed, Trim and Art boxes drawn in distinct colours with sizes in millimetres. Edit them in mm or drag them on the page, then save a copy. Saves are incremental, so the original bytes are untouched.</p></div><div class="card"><h3><span class="dot k"></span>Fonts</h3><p>Per page or whole document: font name, type, whether it is embedded, subset or missing, plus encoding, object number and the pages it is used on.</p></div><div class="card"><h3><span class="dot "></span>Preflight</h3><p>Spot colours with their alternates, overprint use, image resolution (effective ppi), output intent and PDF/X version, rich black, hairlines, bleed and box sanity, RGB images and non-embedded fonts.</p></div><div class="card"><h3><span class="dot m"></span>Reports</h3><p>Export an HTML report, a paginated A4 PDF and a JSON file next to the PDF. The app also carries a small command-line helper, <code>ppvcli</code>.</p></div></div>
+<div class="cards reveal"><div class="card"><h3><span class="dot "></span>Separations</h3><p>An output preview rendered by MuPDF into CMYK plus one channel for every spot colour, with overprint simulation. Each plate has its own toggle, and there are All, Process and Spots presets.</p></div><div class="card"><h3><span class="dot m"></span>Ink readout &amp; TAC</h3><p>See the ink percentage of every plate under the pointer, the total ink, and the page’s maximum total area coverage against a limit you set (300 % by default), with over-limit areas optionally highlighted.</p></div><div class="card"><h3><span class="dot y"></span>Page boxes</h3><p>Media, Crop, Bleed, Trim and Art boxes drawn in distinct colours with sizes in millimetres. Edit them in mm or drag them on the page, then save a copy. Saves are incremental, so the original bytes are untouched.</p></div><div class="card"><h3><span class="dot k"></span>Fonts</h3><p>Per page or whole document: font name, type, whether it is embedded, subset or missing, plus encoding, object number and the pages it is used on.</p></div><div class="card"><h3><span class="dot "></span>Preflight</h3><p>Spot colours with their alternates, overprint use, image resolution (effective ppi), output intent and PDF/X version, rich black, hairlines, bleed and box sanity, RGB images and non-embedded fonts.</p></div><div class="card"><h3><span class="dot m"></span>Reports</h3><p>Export an HTML report, a paginated A4 PDF and a JSON file next to the PDF. The app also carries a small command-line helper, <code>ppvcli</code>.</p></div></div>
 </div>
 </section>
 
-<section id="screens">
+<section class="section" id="screens">
 <div class="wrap">
-<div class="section-head"><h2>In use</h2><p>Screenshots use synthetic test PDFs.</p></div>
+<div class="section-head reveal"><h2>In use</h2><p>Screenshots use synthetic test PDFs.</p></div>
 <div class="shots">
-<figure class="shot"><div class="frame"><img src="/assets/img/shot-separations.webp" width="1600" height="1000" loading="lazy" alt="Loupe in dark mode with the Separations tab open: plate toggles for Cyan, Magenta, Yellow, Black and a PANTONE 185 C spot, a total area coverage gauge and an ink readout under the pointer"></div>
+<figure class="shot reveal"><div class="frame"><img src="/assets/img/shot-separations.webp" width="1600" height="1000" loading="eager" alt="Loupe in dark mode with the Separations tab open: plate toggles for Cyan, Magenta, Yellow, Black and a PANTONE 185 C spot, a total area coverage gauge and an ink readout under the pointer"></div>
 <figcaption><b>Separations.</b> Each plate is a switch, with its coverage, and the ink under the pointer is read out per plate with the total.</figcaption></figure>
 <div class="shots two">
-<figure class="shot"><div class="frame"><img src="/assets/img/shot-preflight.webp" width="1600" height="1000" loading="lazy" alt="Loupe with the Preflight tab open, listing images with their effective resolution, spot colours, overprint use and findings"></div>
+<figure class="shot reveal"><div class="frame"><img src="/assets/img/shot-boxes.webp" width="1400" height="875" loading="eager" alt="Loupe in dark mode with page boxes drawn over the PDF: Media, Crop, Bleed, Trim and Art boxes in distinct colours"></div>
+<figcaption><b>Page boxes.</b> Media, Crop, Bleed, Trim and Art, in millimetres, on the page.</figcaption></figure>
+<figure class="shot reveal"><div class="frame"><img src="/assets/img/shot-fonts.webp" width="1400" height="875" loading="eager" alt="Loupe showing the Fonts inspector for a document, listing font names, types and embedding"></div>
+<figcaption><b>Fonts.</b> Name, type, embedding and the pages each font is used on.</figcaption></figure>
+</div>
+<div class="shots two">
+<figure class="shot reveal"><div class="frame"><img src="/assets/img/shot-preflight.webp" width="1600" height="1000" loading="eager" alt="Loupe with the Preflight tab open, listing images with their effective resolution, spot colours, overprint use and findings"></div>
 <figcaption><b>Preflight.</b> Images with effective ppi, spot colours, overprint and a findings list.</figcaption></figure>
-<figure class="shot"><div class="frame"><img src="/assets/img/shot-edit.webp" width="1600" height="1045" loading="lazy" alt="Loupe with the Edit tab open and a blue rectangle selected on the page, showing its fill colour and the recolour controls"></div>
+<figure class="shot reveal"><div class="frame"><img src="/assets/img/shot-edit.webp" width="1600" height="1045" loading="eager" alt="Loupe with the Edit tab open and a blue rectangle selected on the page, showing its fill colour and the recolour controls"></div>
 <figcaption><b>Edit.</b> Click an object to see its fill and change it.</figcaption></figure>
 </div>
 </div>
 </div>
 </section>
 
-<section class="band" id="callas">
-<div class="wrap split">
-<div>
-<h2>callas pdfToolbox, built in</h2>
-<p class="lede" style="max-width:none">Run your pdfToolbox profiles from the Callas tab and see the result straight away.</p>
+<section class="section" id="keys">
+<div class="wrap">
+<div class="section-head reveal"><h2>Keyboard first</h2>
+<p>Shortcuts built into Loupe. Nothing invented here &mdash; these are the ones in the app.</p></div>
+<div class="keys reveal">
+<div class="keyrow"><span>Open</span><kbd class="combo"><kbd class="key">&#8984;</kbd><kbd class="key">O</kbd></kbd></div>
+<div class="keyrow"><span>Zoom in</span><kbd class="combo"><kbd class="key">&#8984;</kbd><kbd class="key">+</kbd></kbd></div>
+<div class="keyrow"><span>Zoom out</span><kbd class="combo"><kbd class="key">&#8984;</kbd><kbd class="key">&minus;</kbd></kbd></div>
+<div class="keyrow"><span>Actual size</span><kbd class="combo"><kbd class="key">&#8984;</kbd><kbd class="key">0</kbd></kbd></div>
+<div class="keyrow"><span>Fit page</span><kbd class="combo"><kbd class="key">&#8984;</kbd><kbd class="key">9</kbd></kbd></div>
+<div class="keyrow"><span>Fit width</span><kbd class="combo"><kbd class="key">&#8984;</kbd><kbd class="key">8</kbd></kbd></div>
+<div class="keyrow"><span>Next page</span><kbd class="combo"><kbd class="key">&#8997;</kbd><kbd class="key">&#8984;</kbd><kbd class="key">&darr;</kbd></kbd></div>
+<div class="keyrow"><span>Previous page</span><kbd class="combo"><kbd class="key">&#8997;</kbd><kbd class="key">&#8984;</kbd><kbd class="key">&uarr;</kbd></kbd></div>
+<div class="keyrow"><span>Output preview</span><kbd class="combo"><kbd class="key">&#8679;</kbd><kbd class="key">&#8984;</kbd><kbd class="key">Y</kbd></kbd></div>
+<div class="keyrow"><span>Page boxes</span><kbd class="combo"><kbd class="key">&#8679;</kbd><kbd class="key">&#8984;</kbd><kbd class="key">B</kbd></kbd></div>
+<div class="keyrow"><span>Arrange pages</span><kbd class="combo"><kbd class="key">&#8997;</kbd><kbd class="key">&#8984;</kbd><kbd class="key">A</kbd></kbd></div>
+<div class="keyrow"><span>Save box edits as a copy</span><kbd class="combo"><kbd class="key">&#8997;</kbd><kbd class="key">&#8984;</kbd><kbd class="key">S</kbd></kbd></div>
+<div class="keyrow"><span>Run a pdfToolbox profile</span><kbd class="combo"><kbd class="key">&#8997;</kbd><kbd class="key">&#8984;</kbd><kbd class="key">R</kbd></kbd></div>
+<div class="keyrow"><span>Export preflight report</span><kbd class="combo"><kbd class="key">&#8679;</kbd><kbd class="key">&#8984;</kbd><kbd class="key">E</kbd></kbd></div>
 </div>
-<div>
+</div>
+</section>
+
+<section class="section" id="callas">
+<div class="litho" aria-hidden="true"><span class="dots m"></span></div>
+<div class="wrap split">
+<div class="reveal">
+<h2>callas pdfToolbox, built in</h2>
+<p class="lede" style="margin-top:1rem;color:var(--dim)">Run your pdfToolbox profiles from the Callas tab and see the result straight away.</p>
+</div>
+<div class="reveal">
 <ul class="ticks">
 <li>Open <code>.kfpx</code> files or scan a folder. They are organised by type (profiles, fixups, process plans), by folder, or into your own groups.</li>
 <li>Profiles run as checks and produce a report. Fixups and pdfToolbox 16 process plans produce a new PDF, which opens in its own window next to the original for a before and after view.</li>
@@ -91,29 +123,33 @@
 </div>
 </section>
 
-<section id="edit">
+<section class="section" id="edit">
 <div class="wrap">
-<div class="section-head"><h2>Small fixes, safely</h2>
+<div class="section-head reveal"><h2>Small fixes, safely</h2>
 <p>The Edit tab handles quick corrections without a round trip to the design app. Edits are queued and replayed from the original file, never applied in place.</p></div>
-<div class="grid four"><div class="card"><h3><span class="dot "></span>Swap colour</h3><p>Replace a spot or CMYK colour with another across the whole document or just one page. It also works for colours inside DeviceN spaces.</p></div><div class="card"><h3><span class="dot m"></span>Convert to CMYK</h3><p>Convert RGB, grey and other colours to CMYK. Spot colours are kept by default, and neutral greys and black can come out as black only.</p></div><div class="card"><h3><span class="dot y"></span>Find &amp; replace text</h3><p>For small fixes such as a typo or a date. If the embedded font is missing a character, Loupe adds it from the same font installed on your Mac, or the closest match, and tells you which one it used.</p></div><div class="card"><h3><span class="dot k"></span>Pick &amp; recolour</h3><p>Click an object on the page and change its fill or stroke colour.</p></div></div>
+<div class="cards four reveal"><div class="card"><h3><span class="dot "></span>Swap colour</h3><p>Replace a spot or CMYK colour with another across the whole document or just one page. It also works for colours inside DeviceN spaces.</p></div><div class="card"><h3><span class="dot m"></span>Convert to CMYK</h3><p>Convert RGB, grey and other colours to CMYK. Spot colours are kept by default, and neutral greys and black can come out as black only.</p></div><div class="card"><h3><span class="dot y"></span>Find &amp; replace text</h3><p>For small fixes such as a typo or a date. If the embedded font is missing a character, Loupe adds it from the same font installed on your Mac, or the closest match, and tells you which one it used.</p></div><div class="card"><h3><span class="dot k"></span>Pick &amp; recolour</h3><p>Click an object on the page and change its fill or stroke colour.</p></div></div>
 <div class="split" style="margin-top:2.5rem;align-items:center">
-<figure class="shot" style="margin:0"><div class="frame"><img src="/assets/img/shot-compare.webp" width="1400" height="916" loading="lazy" alt="The before and after sheet showing the original and the edited page side by side, with the changed area outlined in pink and a summary of what changed"></div></figure>
-<div>
-<h3>Preview &amp; compare before you save</h3>
-<p style="color:var(--ink-2)">A before and after sheet shows the original and the edited page side by side with the changed area outlined, and lists what changed: visible changes, new plates, whether page boxes, output intent and PDF/X are unchanged, and the file size.</p>
-<p style="color:var(--ink-2)">Everything is saved with <b>Save As…</b> into a new file. The original PDF is never changed.</p>
-<p class="fine">Also in the app: an Arrange sidebar to reorder, rotate, delete and insert pages from other PDFs, also saved as a new file.</p>
+<figure class="shot reveal" style="margin:0"><div class="frame"><img src="/assets/img/shot-compare.webp" width="1400" height="916" loading="eager" alt="The before and after sheet showing the original and the edited page side by side, with the changed area outlined in pink and a summary of what changed"></div></figure>
+<div class="reveal">
+<h3 style="font-weight:500;font-size:1.5rem;letter-spacing:-.03em">Preview &amp; compare before you save</h3>
+<p style="color:var(--dim);margin-top:.7rem">A before and after sheet shows the original and the edited page side by side with the changed area outlined, and lists what changed: visible changes, new plates, whether page boxes, output intent and PDF/X are unchanged, and the file size.</p>
+<p style="color:var(--dim);margin-top:.7rem">Everything is saved with <b>Save As&hellip;</b> into a new file. The original PDF is never changed.</p>
+<p class="fine" style="margin-top:.8rem">Also in the app: an Arrange sidebar to reorder, rotate, delete and insert pages from other PDFs, also saved as a new file.</p>
 </div></div>
 </div>
 </section>
 
-<section class="band" id="install">
+<section class="section" id="install">
+<div class="litho" aria-hidden="true">
+  <span class="rosette small"><i class="c"></i><i class="m"></i><i class="y"></i></span>
+  <span class="dots y"></span>
+</div>
 <div class="wrap">
-<div class="section-head"><h2>Download</h2></div>
-<div class="download">
-<div class="sheet bare crop" style="width:180px;--m-off:-4px;--m-len:14px"><img src="/assets/img/loupe-icon-sm.webp" width="320" height="320" alt="" loading="lazy"></div>
+<div class="section-head reveal"><h2>Download</h2></div>
+<div class="download reveal">
+<img src="/assets/img/loupe-icon-sm.webp" width="180" height="180" alt="" loading="lazy">
 <div>
-<h3 style="font-size:1.5rem">Loupe 1.0.0 for Mac</h3>
+<h3>Loupe 1.0.0 for Mac</h3>
 <dl class="facts">
 <dt>Version</dt><dd>1.0.0</dd>
 <dt>Requires</dt><dd>macOS 26 or later</dd>
@@ -122,36 +158,42 @@
 <dt>Format</dt><dd>Disk image (.dmg)</dd>
 <dt>Signing</dt><dd>Ad-hoc signed, not notarised by Apple</dd>
 </dl>
-<div class="btn-row"><a class="btn" href="https://github.com/iBaldie/liambaldwin-uk/releases/download/loupe-v1.0.0/Loupe-1.0.0.dmg" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>Download Loupe-1.0.0.dmg</a></div>
+<div><a class="btn" href="https://github.com/iBaldie/liambaldwin-uk/releases/download/loupe-v1.0.0/Loupe-1.0.0.dmg" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>Download Loupe-1.0.0.dmg</a></div>
 <p class="fine" style="margin:1.3rem 0 .4rem">SHA-256 checksum. Check it in Terminal with <code>shasum -a 256 Loupe-1.0.0.dmg</code>.</p>
 <span class="hash">51d6e7f8c6273f3b7ea3da8dae502b182b5298b7406a95950d2b84261b8af12d</span>
 </div></div>
 
-<div id="first-launch" style="margin-top:3.2rem">
-<h3 style="font-size:1.4rem">First launch</h3>
-<p style="color:var(--ink-2);max-width:46rem">Loupe is not notarised by Apple, so macOS will warn you the first time you open it. This is expected. To open it:</p>
+<div id="first-launch" class="reveal" style="margin-top:3.2rem">
+<h3 style="font-weight:500;font-size:1.4rem;letter-spacing:-.03em">First launch</h3>
+<p style="color:var(--dim);max-width:46rem;margin-top:.7rem">Loupe is not notarised by Apple, so macOS will warn you the first time you open it. This is expected. To open it:</p>
 <ol class="steps" style="max-width:46rem">
 <li>Open the disk image and drag <b>Loupe</b> into your <b>Applications</b> folder.</li>
 <li>In Applications, <b>right-click</b> (or Control-click) Loupe and choose <b>Open</b>, then click <b>Open</b> in the dialog.</li>
-<li>If macOS only offers Done or Move to Bin, open <b>System Settings → Privacy &amp; Security</b>, scroll to the message about Loupe and click <b>Open Anyway</b>.</li>
+<li>If macOS only offers Done or Move to Bin, open <b>System Settings &rarr; Privacy &amp; Security</b>, scroll to the message about Loupe and click <b>Open Anyway</b>.</li>
 </ol>
 <p class="fine" style="margin-top:1rem">You only need to do this once. Only open software you trust: check the checksum above against the file you downloaded.</p>
 </div>
 </div>
 </section>
 
-<section id="licence">
-<div class="wrap"><div class="prose">
+<section class="section" id="licence">
+<div class="wrap"><div class="prose reveal">
 <h2>Licence &amp; credits</h2>
-<p>Loupe © 2026 Liam Baldwin. Loupe uses <a href="https://mupdf.com/" rel="noopener">MuPDF</a> by Artifex Software, which is licensed under the <a href="https://www.gnu.org/licenses/agpl-3.0.html" rel="noopener">GNU AGPL-3.0</a>. The corresponding source code for Loupe is available on request: <a href="https://github.com/iBaldie/liambaldwin-uk/issues" rel="noopener">open an issue</a>. See the full <a href="/loupe/licences/">licences and credits</a>.</p>
+<p>Loupe &copy; 2026 Liam Baldwin. Loupe uses <a href="https://mupdf.com/" rel="noopener">MuPDF</a> by Artifex Software, which is licensed under the <a href="https://www.gnu.org/licenses/agpl-3.0.html" rel="noopener">GNU AGPL-3.0</a>. The corresponding source code for Loupe is available on request: <a href="https://github.com/iBaldie/liambaldwin-uk/issues" rel="noopener">open an issue</a>. See the full <a href="/loupe/licences/">licences and credits</a>.</p>
 <p>callas and pdfToolbox are products of callas software. Loupe is independent and is not affiliated with, or endorsed by, callas software or Artifex.</p>
 </div></div>
 </section>
 
 </main>
-<footer class="site-footer"><div class="wrap">
-<div><div>© 2026 Liam Baldwin</div><div class="colorbar" aria-hidden="true"><i style="background:var(--c)"></i><i style="background:var(--m)"></i><i style="background:var(--y)"></i><i style="background:var(--k)"></i><i class="g"></i><i style="background:#ddd"></i><i style="background:#bbb"></i><i style="background:#999"></i><i style="background:#777"></i><i style="background:#555"></i></div></div>
-<ul><li><a href="/">Home</a></li><li><a href="/loupe/">Loupe</a></li><li><a href="/loupe/licences/">Licences &amp; credits</a></li><li><a href="https://github.com/iBaldie/" rel="me noopener">GitHub</a></li></ul>
-</div></footer>
+<footer class="site-end">
+<p class="copy">&copy; 2026 Liam Baldwin</p>
+<nav aria-label="Footer">
+<a class="ul" href="/"><span>Home</span></a>
+<a class="ul" href="/loupe/" aria-current="page"><span>Loupe</span></a>
+<a class="ul" href="/loupe/licences/"><span>Licences</span></a>
+<a class="ul" href="https://github.com/iBaldie/" rel="me noopener"><span>GitHub</span></a>
+</nav>
+</footer>
+<script src="/assets/loupe.js" defer></script>
 </body>
 </html>
