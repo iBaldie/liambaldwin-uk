@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://liambaldwin.uk/sitemap.xml
