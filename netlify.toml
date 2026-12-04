@@ -2,6 +2,14 @@
   publish = "public"
   command = ""
 
+[functions]
+  directory = "netlify/functions"
+
+[[redirects]]
+  from = "/api/now-playing"
+  to = "/.netlify/functions/now-playing"
+  status = 200
+
 [[headers]]
   for = "/*"
   [headers.values]
@@ -14,4 +22,3 @@
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=86400"
-

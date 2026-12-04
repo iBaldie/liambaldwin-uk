@@ -20,11 +20,11 @@ SOCIAL = [
     {"key": "spotify",  "name": "Spotify",  "url": "https://open.spotify.com/user/ibaldie"},
 ]
 SHOW_PLACEHOLDERS = False
-# Now playing. SAMPLE only: no Spotify app, no secrets. To go live later: add a Netlify function at
-# /.netlify/functions/now-playing returning JSON {isPlaying, title, artist, album, albumArt, url} and set LIVE = True.
+# Now playing. Live via /.netlify/functions/now-playing (also /api/now-playing).
+# Secrets live in Netlify env vars, not in this repo. The sample markup is the JS fallback.
 NOW_PLAYING = {
-    "live": False,
-    "endpoint": "/.netlify/functions/now-playing",
+    "live": True,
+    "endpoint": "/api/now-playing",
     "sample": {"title": "Night Drive", "artist": "Example Artist", "album": "Placeholder"},
 }
 # About: not part of the chosen design. If wanted later it must come from Liam's confirmed public LinkedIn only.
