@@ -392,11 +392,23 @@ def make_fallback(source, path):
     save_thumb(im, path)
 
 def make_loupe_thumb(path):
+    """Fit the cut-out Loupe mark onto the same dark 160 tile as the other thumbs."""
     icon = Image.open(LOUPE_ICON).convert("RGBA")
-    bg = Image.new("RGBA", (NEWS_THUMB_PX, NEWS_THUMB_PX), COVER_BG + (255,))
-    icon = icon.resize((NEWS_THUMB_PX, NEWS_THUMB_PX), Image.Resampling.LANCZOS)
+    bbox = icon.getbbox()
+    if bbox:
+        icon = icon.crop(bbox)
+    size = NEWS_THUMB_PX
+    pad = int(round(size * 0.10))
+    inner = size - 2 * pad
+    w, h = icon.size
+    scale = min(inner / float(w), inner / float(h))
+    nw = max(1, int(round(w * scale)))
+    nh = max(1, int(round(h * scale)))
+    icon = icon.resize((nw, nh), Image.Resampling.LANCZOS)
+    bg = Image.new("RGBA", (size, size), COVER_BG + (255,))
+    bg.paste(icon, ((size - nw) // 2, (size - nh) // 2), icon)
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
-    Image.alpha_composite(bg, icon).convert("RGB").save(path, "WEBP", quality=88, method=6)
+    bg.convert("RGB").save(path, "WEBP", quality=88, method=6)
 
 def _is_blocked_payload(data, ctype):
     if not data:
