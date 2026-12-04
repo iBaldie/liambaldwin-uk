@@ -60,7 +60,8 @@ a.ul:hover::after,a.ul:focus-visible::after{transform:scaleX(1)}
 .c-sky{inset:0;background:linear-gradient(180deg,#1c2a3a 0%,#3a1e18 55%,#1a0e0c 100%)}
 .c-sun{left:50%;top:42%;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:#e8a04a;box-shadow:0 0 16px 4px rgba(232,160,74,.55)}
 .c-road{left:0;right:0;bottom:0;height:28%;background:#0b0b0c;clip-path:polygon(30% 0,70% 0,100% 100%,0 100%)}
-.now-body:hover .cover-art,.now-body:focus-visible .cover-art{transform:scale(1.08)}
+.now-body:focus-visible .cover-art{transform:scale(1.08)}
+@media (hover:hover){.now-body:hover .cover-art{transform:scale(1.08)}}
 .now-meta{display:block;min-width:0;flex:1}
 .now-meta span{display:block}
 .now-title{font-weight:600;font-size:16px;letter-spacing:-.02em}
@@ -89,7 +90,6 @@ a.ul:hover::after,a.ul:focus-visible::after{transform:scaleX(1)}
   .bottom{grid-template-columns:1fr;gap:2rem}
   .name{font-size:clamp(4.2rem,22vw,8rem)}
 }
-@media (hover:none){.now-body:hover .cover-art{transform:none}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .cover-art{transform:none!important}
