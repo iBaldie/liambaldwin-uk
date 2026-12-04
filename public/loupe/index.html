@@ -58,24 +58,142 @@
 </div>
 </section>
 
-<section class="section" id="screens">
+<section class="section" id="demos">
 <div class="wrap">
-<div class="section-head reveal"><h2>In use</h2><p>Screenshots use synthetic test PDFs.</p></div>
-<div class="shots">
-<figure class="shot reveal"><div class="frame"><img src="/assets/img/shot-separations.webp" width="1600" height="1000" loading="eager" alt="Loupe in dark mode with the Separations tab open: plate toggles for Cyan, Magenta, Yellow, Black and a PANTONE 185 C spot, a total area coverage gauge and an ink readout under the pointer"></div>
-<figcaption><b>Separations.</b> Each plate is a switch, with its coverage, and the ink under the pointer is read out per plate with the total.</figcaption></figure>
-<div class="shots two">
-<figure class="shot reveal"><div class="frame"><img src="/assets/img/shot-boxes.webp" width="1400" height="875" loading="eager" alt="Loupe in dark mode with page boxes drawn over the PDF: Media, Crop, Bleed, Trim and Art boxes in distinct colours"></div>
-<figcaption><b>Page boxes.</b> Media, Crop, Bleed, Trim and Art, in millimetres, on the page.</figcaption></figure>
-<figure class="shot reveal"><div class="frame"><img src="/assets/img/shot-fonts.webp" width="1400" height="875" loading="eager" alt="Loupe showing the Fonts inspector for a document, listing font names, types and embedding"></div>
-<figcaption><b>Fonts.</b> Name, type, embedding and the pages each font is used on.</figcaption></figure>
+<div class="section-head reveal"><h2>Inside the app</h2>
+<p>Generated from Loupe&rsquo;s real UI &mdash; the toolbar, inspector and canvas, not screenshots.</p></div>
+<div class="demos">
+
+<article class="demo reveal" data-demo="toolbar">
+<h3>Toolbar</h3>
+<p>Previous Page, Next Page, zoom, Fit Page, Output Preview, Page Boxes and Inspector.</p>
+<div class="stage" aria-hidden="true">
+  <div class="win">
+    <div class="tb">
+      <span class="cluster"><i class="ico chev-up"></i><i class="ico chev-dn"></i><em class="pg">1 / 8</em></span>
+      <span class="cluster"><i class="ico minus"></i><em class="zm">100%</em><i class="ico plus"></i></span>
+      <span class="cluster grow">
+        <b>Fit Page</b>
+        <b class="op">Output Preview</b>
+        <b class="bx">Page Boxes</b>
+        <b class="on">Inspector</b>
+      </span>
+    </div>
+    <div class="body">
+      <div class="paper"><span class="pl c"></span><span class="pl m"></span><span class="pl y"></span><span class="pl k"></span></div>
+    </div>
+  </div>
 </div>
-<div class="shots two">
-<figure class="shot reveal"><div class="frame"><img src="/assets/img/shot-preflight.webp" width="1600" height="1000" loading="eager" alt="Loupe with the Preflight tab open, listing images with their effective resolution, spot colours, overprint use and findings"></div>
-<figcaption><b>Preflight.</b> Images with effective ppi, spot colours, overprint and a findings list.</figcaption></figure>
-<figure class="shot reveal"><div class="frame"><img src="/assets/img/shot-edit.webp" width="1600" height="1045" loading="eager" alt="Loupe with the Edit tab open and a blue rectangle selected on the page, showing its fill colour and the recolour controls"></div>
-<figcaption><b>Edit.</b> Click an object to see its fill and change it.</figcaption></figure>
+</article>
+
+<article class="demo reveal" data-demo="ink">
+<h3>Ink readout</h3>
+<p>Move the pointer over the page to read ink percentages.</p>
+<div class="stage" aria-hidden="true">
+  <div class="win">
+    <div class="tb"><span class="cluster"><em>1 / 8</em></span><span class="cluster grow"><b class="on">Inspector</b></span></div>
+    <div class="body ink-body">
+      <div class="paper"><span class="pl c"></span><span class="pl m"></span><span class="pl y"></span><span class="pl k"></span>
+        <span class="glass"><span class="glass-in"></span></span>
+      </div>
+      <div class="pill">
+        <span class="xy">x 42.0 &nbsp; y 58.5 mm</span>
+        <span class="sw c"></span>C <em data-ink="C">62</em>%
+        <span class="sw m"></span>M <em data-ink="M">18</em>%
+        <span class="sw y"></span>Y <em data-ink="Y">74</em>%
+        <span class="sw k"></span>K <em data-ink="K">8</em>%
+        <strong>TAC <em data-ink="T">162</em>%</strong>
+      </div>
+    </div>
+  </div>
 </div>
+</article>
+
+<article class="demo reveal" data-demo="seps">
+<h3>Separations</h3>
+<p>Each plate has its own toggle, and there are All, Process and Spots presets.</p>
+<div class="stage" aria-hidden="true">
+  <div class="win">
+    <div class="tb"><span class="cluster"><em>1 / 8</em></span><span class="cluster grow"><b class="on op">Output Preview</b><b class="on">Inspector</b></span></div>
+    <div class="body with-side">
+      <div class="paper seps-page"><span class="pl c"></span><span class="pl m"></span><span class="pl y"></span><span class="pl k"></span></div>
+      <aside class="insp">
+        <div class="insp-title">Separations</div>
+        <div class="presets"><b class="all on">All</b><b class="proc">Process</b><b class="spots">Spots</b></div>
+        <ul class="plates">
+          <li data-plate="c" class="on"><i class="sw c"></i><span>Cyan</span><em>Process</em><b></b></li>
+          <li data-plate="m" class="on"><i class="sw m"></i><span>Magenta</span><em>Process</em><b></b></li>
+          <li data-plate="y" class="on"><i class="sw y"></i><span>Yellow</span><em>Process</em><b></b></li>
+          <li data-plate="k" class="on"><i class="sw k"></i><span>Black</span><em>Process</em><b></b></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</div>
+</article>
+
+<article class="demo reveal" data-demo="boxes">
+<h3>Page Boxes</h3>
+<p>Media, Crop, Bleed, Trim and Art boxes drawn in distinct colours with sizes in millimetres.</p>
+<div class="stage" aria-hidden="true">
+  <div class="win">
+    <div class="tb"><span class="cluster"><em>1 / 8</em></span><span class="cluster grow"><b class="on bx">Page Boxes</b><b class="on">Inspector</b></span></div>
+    <div class="body">
+      <div class="paper boxes-page">
+        <span class="box media"><label>Media &nbsp; 216 &times; 303 mm</label></span>
+        <span class="box bleed"><label>Bleed &nbsp; 216 &times; 303 mm</label></span>
+        <span class="box crop"><label>Crop &nbsp; 210 &times; 297 mm</label></span>
+        <span class="box trim"><label>Trim &nbsp; 210 &times; 297 mm</label></span>
+        <span class="box art"><label>Art &nbsp; 200 &times; 287 mm</label></span>
+      </div>
+    </div>
+  </div>
+</div>
+</article>
+
+<article class="demo reveal preview-on" data-demo="output">
+<h3>Output Preview</h3>
+<p>Output preview: separations + overprint simulation (MuPDF)</p>
+<div class="stage" aria-hidden="true">
+  <div class="win">
+    <div class="tb"><span class="cluster"><em>1 / 8</em></span><span class="cluster grow"><b class="op">Output Preview</b></span></div>
+    <div class="body">
+      <div class="paper out-page">
+        <span class="pl c"></span><span class="pl m"></span><span class="pl y"></span><span class="pl k"></span>
+        <span class="type">SOLID</span>
+      </div>
+      <div class="pill"><span class="flag">Output preview</span></div>
+    </div>
+  </div>
+</div>
+</article>
+
+<article class="demo reveal done" data-demo="callas">
+<h3>Callas</h3>
+<p>Run a profile, then read Errors, Warnings, Info and Fixes applied.</p>
+<div class="stage" aria-hidden="true">
+  <div class="win">
+    <div class="tb"><span class="cluster"><em>1 / 8</em></span><span class="cluster grow"><b class="on">Inspector</b></span></div>
+    <div class="body callas-body">
+      <aside class="insp wide">
+        <div class="insp-title">Callas</div>
+        <div class="runbar"><button type="button" tabindex="-1" class="run">Run</button><span class="status">Ready</span></div>
+        <div class="bar"><i></i></div>
+        <div class="results">
+          <div class="insp-title">Results</div>
+          <div class="pills"><span class="pe">Errors 0</span><span class="pw">Warnings 2</span><span class="pi">Info 1</span></div>
+          <ul class="findings">
+            <li class="w"><b>Warning</b> No output intent (no destination profile / print condition).</li>
+            <li class="w"><b>Warning</b> No TrimBox (defaults to CropBox).</li>
+            <li class="i"><b>Info</b> No PDF/X version declared (PDF 1.7).</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+</article>
+
 </div>
 </div>
 </section>
@@ -129,7 +247,23 @@
 <p>The Edit tab handles quick corrections without a round trip to the design app. Edits are queued and replayed from the original file, never applied in place.</p></div>
 <div class="cards four reveal"><div class="card"><h3><span class="dot "></span>Swap colour</h3><p>Replace a spot or CMYK colour with another across the whole document or just one page. It also works for colours inside DeviceN spaces.</p></div><div class="card"><h3><span class="dot m"></span>Convert to CMYK</h3><p>Convert RGB, grey and other colours to CMYK. Spot colours are kept by default, and neutral greys and black can come out as black only.</p></div><div class="card"><h3><span class="dot y"></span>Find &amp; replace text</h3><p>For small fixes such as a typo or a date. If the embedded font is missing a character, Loupe adds it from the same font installed on your Mac, or the closest match, and tells you which one it used.</p></div><div class="card"><h3><span class="dot k"></span>Pick &amp; recolour</h3><p>Click an object on the page and change its fill or stroke colour.</p></div></div>
 <div class="split" style="margin-top:2.5rem;align-items:center">
-<figure class="shot reveal" style="margin:0"><div class="frame"><img src="/assets/img/shot-compare.webp" width="1400" height="916" loading="eager" alt="The before and after sheet showing the original and the edited page side by side, with the changed area outlined in pink and a summary of what changed"></div></figure>
+<div class="demo reveal" data-demo="compare" style="margin:0">
+<div class="stage" aria-hidden="true">
+  <div class="win compare-win">
+    <div class="tb"><span class="cluster"><strong>Before / after</strong></span></div>
+    <div class="body compare-body">
+      <div class="pane"><em>Original (unchanged)</em><div class="paper small"><span class="pl c"></span><span class="pl m"></span><span class="pl y"></span><span class="pl k"></span><span class="swatch old"></span></div></div>
+      <div class="pane"><em>Edited (preview)</em><div class="paper small"><span class="pl c"></span><span class="pl m"></span><span class="pl y"></span><span class="pl k"></span><span class="swatch new"></span><i class="outline"></i></div></div>
+    </div>
+    <ul class="summary">
+      <li>Visible changes on 1 page: 1</li>
+      <li>Page boxes unchanged.</li>
+      <li>Output intent and PDF/X unchanged.</li>
+      <li>Changed area on page 1: 24.0 &times; 8.0 mm (3.2% of the page), outlined in pink.</li>
+    </ul>
+  </div>
+</div>
+</div>
 <div class="reveal">
 <h3 style="font-weight:500;font-size:1.5rem;letter-spacing:-.03em">Preview &amp; compare before you save</h3>
 <p style="color:var(--dim);margin-top:.7rem">A before and after sheet shows the original and the edited page side by side with the changed area outlined, and lists what changed: visible changes, new plates, whether page boxes, output intent and PDF/X are unchanged, and the file size.</p>

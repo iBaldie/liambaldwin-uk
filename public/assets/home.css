@@ -42,13 +42,13 @@ a.ul:hover::after,a.ul:focus-visible::after{transform:scaleX(1)}
 .role a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left center;transition:transform .3s var(--ease)}
 .role a:hover::after,.role a:focus-visible::after{transform:scaleX(1)}
 
-.bottom{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:end;padding-top:2rem;border-top:1px solid var(--line)}
+.bottom{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3rem;align-items:start;padding-top:2rem;border-top:1px solid var(--line)}
 .meta{display:flex;flex-direction:column;gap:1.8rem}
 .links{display:flex;flex-wrap:wrap;gap:1.2rem 2.4rem;font-size:14px}
 .copy{font:400 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
 
 /* now playing */
-.now{max-width:380px}
+.now,.news-card{max-width:380px}
 .now-top{display:flex;justify-content:flex-start;align-items:center;gap:10px;margin-bottom:14px;min-height:14px}
 .kicker{font:500 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
 .now-body{display:flex;align-items:center;gap:20px;text-decoration:none;color:inherit}
@@ -136,30 +136,39 @@ a.ul:hover::after,a.ul:focus-visible::after{transform:scaleX(1)}
 .pl:hover span,.pl:focus-visible span{color:var(--dim)}
 .now[data-state="playlists"] .listen{margin-top:1rem}
 
-/* recently / press */
-.news{width:100%;margin-top:2.6rem;padding-top:2rem;border-top:1px solid var(--line)}
-.news h2{font:500 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:1.15rem}
-.news ol{list-style:none;display:flex;flex-direction:column;gap:1.2rem;max-width:44rem;padding-bottom:.4rem}
-.news a{display:block;text-decoration:none;color:inherit}
-.news .when{display:block;font:500 10px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:.35rem}
-.news .award{display:inline-block;margin-left:.65em;padding:.15em .55em 0;border:1px solid #8a8a86;border-radius:99px;color:var(--ink);letter-spacing:.12em;font:500 10px/1.3 var(--mono);vertical-align:1px}
-.news .ttl{display:inline;font-size:1.05rem;letter-spacing:-.02em;color:var(--ink);background-image:linear-gradient(currentColor,currentColor);background-repeat:no-repeat;background-position:left 100%;background-size:0 1px;transition:background-size .3s var(--ease)}
-.news a:hover .ttl,.news a:focus-visible .ttl{background-size:100% 1px}
+/* recent news — sibling of the Spotify card; archive typography on /news/ */
+.news-card .now-body{align-items:flex-start}
+.news-card .listen{margin-top:1rem}
+.news-page{padding:3.2rem 0 4rem;max-width:42rem}
+.news-page .kicker{margin-bottom:1rem}
+.news-page h1{font-weight:500;font-size:clamp(3.2rem,8vw,5.5rem);letter-spacing:-.05em;line-height:.95;margin-bottom:2.4rem}
+.news-page ol{list-style:none;display:flex;flex-direction:column;gap:1.3rem}
+.news-page a{display:block;text-decoration:none;color:inherit}
+.news-page .when{display:block;font:500 10px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:.35rem}
+.news-page .award{display:inline-block;margin-left:.65em;padding:.15em .55em 0;border:1px solid #8a8a86;border-radius:99px;color:var(--ink);letter-spacing:.12em;font:500 10px/1.3 var(--mono);vertical-align:1px}
+.news-page .ttl{display:inline;font-size:1.15rem;letter-spacing:-.02em;color:var(--ink);background-image:linear-gradient(currentColor,currentColor);background-repeat:no-repeat;background-position:left 100%;background-size:0 1px;transition:background-size .3s var(--ease)}
+.news-page a:hover .ttl,.news-page a:focus-visible .ttl{background-size:100% 1px}
+.news-page + .bottom{grid-template-columns:1fr;align-items:start;gap:1.6rem}
 
 /* entrance: name rises and fades, role follows 160ms later, rest settles after */
 @keyframes rise{from{opacity:.01;transform:translateY(24px)}to{opacity:1;transform:none}}
-.name .ln,.role,.top,.bottom,.news{animation:rise .8s var(--ease) both}
+.name .ln,.role,.top,.bottom{animation:rise .8s var(--ease) both}
 .name .ln:nth-child(2){animation-delay:.08s}
 .role{animation-delay:.16s}
 .top{animation-duration:1.2s;animation-delay:.1s}
 .bottom{animation-duration:1.2s;animation-delay:.35s}
-.news{animation-duration:1.2s;animation-delay:.45s}
 
+@media (max-width:1100px){
+  .bottom{grid-template-columns:1fr 1fr;gap:2.2rem}
+  .bottom .meta{grid-column:1/-1}
+}
 @media (max-width:800px){
   .shell{width:min(1280px,100% - 2rem);padding:1.6rem 0}
   .stage{padding:5rem 0 3rem}
   .bottom{grid-template-columns:1fr;gap:2rem}
+  .bottom .meta{grid-column:auto}
   .name{font-size:clamp(4.2rem,22vw,8rem)}
+  .news-page{padding:2.2rem 0 3rem}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -168,6 +177,6 @@ a.ul:hover::after,a.ul:focus-visible::after{transform:scaleX(1)}
   .eq i:nth-child(2){transform:scaleY(1)}
   .eq i:nth-child(3){transform:scaleY(.62)}
   .eq i:nth-child(4){transform:scaleY(.28)}
-  .news .ttl{background-size:0 0}
+  .news-page .ttl{background-size:0 0}
 }
 

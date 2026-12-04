@@ -31,6 +31,12 @@ NOW_PLAYING = {
 # Press / articles. Hidden if empty. Newest first. Title and date taken from the page, not guessed.
 NEWS = [
     {
+        "title": "Loupe 1.0 for Mac is out",
+        "source": "liambaldwin.uk",
+        "date": "2026-12-04",
+        "url": "/loupe/",
+    },
+    {
         "title": "How Print Evolved got a new print site live in hours with GelatoConnect Skills",
         "source": "Gelato",
         "date": "2026-11-20",
@@ -150,28 +156,99 @@ def now_playing():
 <a class="listen" data-listen href="{profile}" rel="noopener">Listen on Spotify</a>
 </aside>"""
 
+def news_items():
+    return sorted((n for n in NEWS if n.get("url") and n.get("title")), key=lambda n: n.get("date") or "", reverse=True)
+
+def fmt_news_date(iso):
+    try:
+        d = date.fromisoformat(iso)
+        return f"{d.day} {d.strftime('%b')} {d.year}"
+    except Exception:
+        return iso or ""
+
+def news_link_attrs(url):
+    attrs = f'href="{html.escape(url)}"'
+    if url.startswith("http://") or url.startswith("https://"):
+        attrs += ' rel="noopener"'
+    return attrs
+
 def news_section():
-    items = sorted((n for n in NEWS if n.get("url") and n.get("title")), key=lambda n: n.get("date") or "", reverse=True)
+    items = news_items()
     if not items:
         return ""
-    def fmt(iso):
-        try:
-            d = date.fromisoformat(iso)
-            return f"{d.day} {d.strftime('%b')} {d.year}"
-        except Exception:
-            return iso
+    n = items[0]
+    title = html.escape(n["title"])
+    source = html.escape(n.get("source") or "")
+    when = html.escape(fmt_news_date(n.get("date") or ""))
+    href = news_link_attrs(n["url"])
+    more = ""
+    if len(items) > 1:
+        more = '<a class="listen" href="/news/">All news <span aria-hidden="true">→</span></a>'
+    return f"""<aside class="now news-card" aria-label="Recent news">
+<div class="now-top"><span class="kicker">Recent news</span></div>
+<a class="now-body" {href}>
+<span class="now-meta"><span class="now-title">{title}</span><span class="now-artist">{source}</span><span class="now-album">{when}</span></span>
+</a>
+{more}
+</aside>"""
+
+def news_list_markup(items):
     rows = []
     for n in items:
-        when = html.escape(" · ".join(x for x in (n.get("source"), fmt(n.get("date") or "")) if x))
+        when = html.escape(" · ".join(x for x in (n.get("source"), fmt_news_date(n.get("date") or "")) if x))
         award = n.get("award")
         if award:
             label = html.escape(award if isinstance(award, str) and award.strip() else "Award")
             when = f'{when} <span class="award">{label}</span>'
         title = html.escape(n["title"])
-        url = html.escape(n["url"])
-        rows.append(f'<li><a href="{url}" rel="noopener"><span class="when">{when}</span><span class="ttl">{title}</span></a></li>')
-    inner = "".join(rows)
-    return f'<section class="news" aria-label="Recently"><h2>Recently</h2><ol>{inner}</ol></section>'
+        href = news_link_attrs(n["url"])
+        rows.append(f'<li><a {href}><span class="when">{when}</span><span class="ttl">{title}</span></a></li>')
+    return "".join(rows)
+
+def news_page():
+    items = news_items()
+    inner = news_list_markup(items) if items else "<p>No articles yet.</p>"
+    return f"""<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>News — Liam Baldwin</title>
+<meta name="description" content="News and press about Liam Baldwin, Loupe, Print Evolved and Kingsline.">
+<link rel="canonical" href="{SITE}/news/">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Liam Baldwin">
+<meta property="og:title" content="News — Liam Baldwin">
+<meta property="og:description" content="News and press about Liam Baldwin, Loupe, Print Evolved and Kingsline.">
+<meta property="og:url" content="{SITE}/news/"><meta property="og:image" content="{SITE}/assets/og-home.png">
+<meta name="twitter:card" content="summary_large_image">
+{FAVICONS}
+<link rel="preload" href="/assets/fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/home.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<header class="top">
+<a class="wordmark" href="/">Liam Baldwin</a>
+<nav aria-label="Main"><a class="ul" href="/loupe/"><span>Loupe</span></a></nav>
+</header>
+<main id="main" class="news-page">
+<h1>News</h1>
+<ol>{inner}</ol>
+</main>
+<footer class="bottom">
+<nav class="links" aria-label="Footer">
+<a class="ul" href="/"><span>Home</span></a>
+<a class="ul" href="/loupe/"><span>Loupe</span></a>
+<a class="ul" href="/news/" aria-current="page"><span>News</span></a>
+</nav>
+<p class="copy">© 2026 Liam Baldwin</p>
+</footer>
+</div>
+</body>
+</html>
+"""
 
 def home_page():
     title = "Liam Baldwin"
@@ -225,6 +302,7 @@ def home_page():
 </main>
 <footer class="bottom">
 {now_playing()}
+{news_section()}
 <div class="meta">
 <nav class="links" aria-label="Elsewhere">
 {social_links()}
@@ -233,7 +311,6 @@ def home_page():
 <p class="copy">© 2026 Liam Baldwin</p>
 </div>
 </footer>
-{news_section()}
 </div>
 {live_js if NOW_PLAYING["live"] else ""}
 </body>
@@ -342,24 +419,142 @@ loupe = f'''
 </div>
 </section>
 
-<section class="section" id="screens">
+<section class="section" id="demos">
 <div class="wrap">
-<div class="section-head reveal"><h2>In use</h2><p>Screenshots use synthetic test PDFs.</p></div>
-<div class="shots">
-<figure class="shot reveal"><div class="frame"><img src="/assets/img/shot-separations.webp" width="1600" height="1000" loading="eager" alt="Loupe in dark mode with the Separations tab open: plate toggles for Cyan, Magenta, Yellow, Black and a PANTONE 185 C spot, a total area coverage gauge and an ink readout under the pointer"></div>
-<figcaption><b>Separations.</b> Each plate is a switch, with its coverage, and the ink under the pointer is read out per plate with the total.</figcaption></figure>
-<div class="shots two">
-<figure class="shot reveal"><div class="frame"><img src="/assets/img/shot-boxes.webp" width="1400" height="875" loading="eager" alt="Loupe in dark mode with page boxes drawn over the PDF: Media, Crop, Bleed, Trim and Art boxes in distinct colours"></div>
-<figcaption><b>Page boxes.</b> Media, Crop, Bleed, Trim and Art, in millimetres, on the page.</figcaption></figure>
-<figure class="shot reveal"><div class="frame"><img src="/assets/img/shot-fonts.webp" width="1400" height="875" loading="eager" alt="Loupe showing the Fonts inspector for a document, listing font names, types and embedding"></div>
-<figcaption><b>Fonts.</b> Name, type, embedding and the pages each font is used on.</figcaption></figure>
+<div class="section-head reveal"><h2>Inside the app</h2>
+<p>Generated from Loupe&rsquo;s real UI &mdash; the toolbar, inspector and canvas, not screenshots.</p></div>
+<div class="demos">
+
+<article class="demo reveal" data-demo="toolbar">
+<h3>Toolbar</h3>
+<p>Previous Page, Next Page, zoom, Fit Page, Output Preview, Page Boxes and Inspector.</p>
+<div class="stage" aria-hidden="true">
+  <div class="win">
+    <div class="tb">
+      <span class="cluster"><i class="ico chev-up"></i><i class="ico chev-dn"></i><em class="pg">1 / 8</em></span>
+      <span class="cluster"><i class="ico minus"></i><em class="zm">100%</em><i class="ico plus"></i></span>
+      <span class="cluster grow">
+        <b>Fit Page</b>
+        <b class="op">Output Preview</b>
+        <b class="bx">Page Boxes</b>
+        <b class="on">Inspector</b>
+      </span>
+    </div>
+    <div class="body">
+      <div class="paper"><span class="pl c"></span><span class="pl m"></span><span class="pl y"></span><span class="pl k"></span></div>
+    </div>
+  </div>
 </div>
-<div class="shots two">
-<figure class="shot reveal"><div class="frame"><img src="/assets/img/shot-preflight.webp" width="1600" height="1000" loading="eager" alt="Loupe with the Preflight tab open, listing images with their effective resolution, spot colours, overprint use and findings"></div>
-<figcaption><b>Preflight.</b> Images with effective ppi, spot colours, overprint and a findings list.</figcaption></figure>
-<figure class="shot reveal"><div class="frame"><img src="/assets/img/shot-edit.webp" width="1600" height="1045" loading="eager" alt="Loupe with the Edit tab open and a blue rectangle selected on the page, showing its fill colour and the recolour controls"></div>
-<figcaption><b>Edit.</b> Click an object to see its fill and change it.</figcaption></figure>
+</article>
+
+<article class="demo reveal" data-demo="ink">
+<h3>Ink readout</h3>
+<p>Move the pointer over the page to read ink percentages.</p>
+<div class="stage" aria-hidden="true">
+  <div class="win">
+    <div class="tb"><span class="cluster"><em>1 / 8</em></span><span class="cluster grow"><b class="on">Inspector</b></span></div>
+    <div class="body ink-body">
+      <div class="paper"><span class="pl c"></span><span class="pl m"></span><span class="pl y"></span><span class="pl k"></span>
+        <span class="glass"><span class="glass-in"></span></span>
+      </div>
+      <div class="pill">
+        <span class="xy">x 42.0 &nbsp; y 58.5 mm</span>
+        <span class="sw c"></span>C <em data-ink="C">62</em>%
+        <span class="sw m"></span>M <em data-ink="M">18</em>%
+        <span class="sw y"></span>Y <em data-ink="Y">74</em>%
+        <span class="sw k"></span>K <em data-ink="K">8</em>%
+        <strong>TAC <em data-ink="T">162</em>%</strong>
+      </div>
+    </div>
+  </div>
 </div>
+</article>
+
+<article class="demo reveal" data-demo="seps">
+<h3>Separations</h3>
+<p>Each plate has its own toggle, and there are All, Process and Spots presets.</p>
+<div class="stage" aria-hidden="true">
+  <div class="win">
+    <div class="tb"><span class="cluster"><em>1 / 8</em></span><span class="cluster grow"><b class="on op">Output Preview</b><b class="on">Inspector</b></span></div>
+    <div class="body with-side">
+      <div class="paper seps-page"><span class="pl c"></span><span class="pl m"></span><span class="pl y"></span><span class="pl k"></span></div>
+      <aside class="insp">
+        <div class="insp-title">Separations</div>
+        <div class="presets"><b class="all on">All</b><b class="proc">Process</b><b class="spots">Spots</b></div>
+        <ul class="plates">
+          <li data-plate="c" class="on"><i class="sw c"></i><span>Cyan</span><em>Process</em><b></b></li>
+          <li data-plate="m" class="on"><i class="sw m"></i><span>Magenta</span><em>Process</em><b></b></li>
+          <li data-plate="y" class="on"><i class="sw y"></i><span>Yellow</span><em>Process</em><b></b></li>
+          <li data-plate="k" class="on"><i class="sw k"></i><span>Black</span><em>Process</em><b></b></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</div>
+</article>
+
+<article class="demo reveal" data-demo="boxes">
+<h3>Page Boxes</h3>
+<p>Media, Crop, Bleed, Trim and Art boxes drawn in distinct colours with sizes in millimetres.</p>
+<div class="stage" aria-hidden="true">
+  <div class="win">
+    <div class="tb"><span class="cluster"><em>1 / 8</em></span><span class="cluster grow"><b class="on bx">Page Boxes</b><b class="on">Inspector</b></span></div>
+    <div class="body">
+      <div class="paper boxes-page">
+        <span class="box media"><label>Media &nbsp; 216 &times; 303 mm</label></span>
+        <span class="box bleed"><label>Bleed &nbsp; 216 &times; 303 mm</label></span>
+        <span class="box crop"><label>Crop &nbsp; 210 &times; 297 mm</label></span>
+        <span class="box trim"><label>Trim &nbsp; 210 &times; 297 mm</label></span>
+        <span class="box art"><label>Art &nbsp; 200 &times; 287 mm</label></span>
+      </div>
+    </div>
+  </div>
+</div>
+</article>
+
+<article class="demo reveal preview-on" data-demo="output">
+<h3>Output Preview</h3>
+<p>Output preview: separations + overprint simulation (MuPDF)</p>
+<div class="stage" aria-hidden="true">
+  <div class="win">
+    <div class="tb"><span class="cluster"><em>1 / 8</em></span><span class="cluster grow"><b class="op">Output Preview</b></span></div>
+    <div class="body">
+      <div class="paper out-page">
+        <span class="pl c"></span><span class="pl m"></span><span class="pl y"></span><span class="pl k"></span>
+        <span class="type">SOLID</span>
+      </div>
+      <div class="pill"><span class="flag">Output preview</span></div>
+    </div>
+  </div>
+</div>
+</article>
+
+<article class="demo reveal done" data-demo="callas">
+<h3>Callas</h3>
+<p>Run a profile, then read Errors, Warnings, Info and Fixes applied.</p>
+<div class="stage" aria-hidden="true">
+  <div class="win">
+    <div class="tb"><span class="cluster"><em>1 / 8</em></span><span class="cluster grow"><b class="on">Inspector</b></span></div>
+    <div class="body callas-body">
+      <aside class="insp wide">
+        <div class="insp-title">Callas</div>
+        <div class="runbar"><button type="button" tabindex="-1" class="run">Run</button><span class="status">Ready</span></div>
+        <div class="bar"><i></i></div>
+        <div class="results">
+          <div class="insp-title">Results</div>
+          <div class="pills"><span class="pe">Errors 0</span><span class="pw">Warnings 2</span><span class="pi">Info 1</span></div>
+          <ul class="findings">
+            <li class="w"><b>Warning</b> No output intent (no destination profile / print condition).</li>
+            <li class="w"><b>Warning</b> No TrimBox (defaults to CropBox).</li>
+            <li class="i"><b>Info</b> No PDF/X version declared (PDF 1.7).</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+</article>
+
 </div>
 </div>
 </section>
@@ -413,7 +608,23 @@ loupe = f'''
 <p>The Edit tab handles quick corrections without a round trip to the design app. Edits are queued and replayed from the original file, never applied in place.</p></div>
 <div class="cards four reveal">{edit_cards}</div>
 <div class="split" style="margin-top:2.5rem;align-items:center">
-<figure class="shot reveal" style="margin:0"><div class="frame"><img src="/assets/img/shot-compare.webp" width="1400" height="916" loading="eager" alt="The before and after sheet showing the original and the edited page side by side, with the changed area outlined in pink and a summary of what changed"></div></figure>
+<div class="demo reveal" data-demo="compare" style="margin:0">
+<div class="stage" aria-hidden="true">
+  <div class="win compare-win">
+    <div class="tb"><span class="cluster"><strong>Before / after</strong></span></div>
+    <div class="body compare-body">
+      <div class="pane"><em>Original (unchanged)</em><div class="paper small"><span class="pl c"></span><span class="pl m"></span><span class="pl y"></span><span class="pl k"></span><span class="swatch old"></span></div></div>
+      <div class="pane"><em>Edited (preview)</em><div class="paper small"><span class="pl c"></span><span class="pl m"></span><span class="pl y"></span><span class="pl k"></span><span class="swatch new"></span><i class="outline"></i></div></div>
+    </div>
+    <ul class="summary">
+      <li>Visible changes on 1 page: 1</li>
+      <li>Page boxes unchanged.</li>
+      <li>Output intent and PDF/X unchanged.</li>
+      <li>Changed area on page 1: 24.0 &times; 8.0 mm (3.2% of the page), outlined in pink.</li>
+    </ul>
+  </div>
+</div>
+</div>
 <div class="reveal">
 <h3 style="font-weight:500;font-size:1.5rem;letter-spacing:-.03em">Preview &amp; compare before you save</h3>
 <p style="color:var(--dim);margin-top:.7rem">A before and after sheet shows the original and the edited page side by side with the changed area outlined, and lists what changed: visible changes, new plates, whether page boxes, output intent and PDF/X are unchanged, and the file size.</p>
@@ -512,6 +723,7 @@ nf = f'''
 def write(p,s):
     p="public/"+p; os.makedirs(os.path.dirname(p),exist_ok=True); open(p,"w").write(s)
 write("index.html",home_page())
+write("news/index.html",news_page())
 write("loupe/index.html",dark_page("loupe/index.html","Loupe: a PDF viewer for print production, for Mac","Loupe is a macOS PDF viewer for print production: separations, ink coverage, page boxes, fonts and callas pdfToolbox preflight. Download version 1.0.0 for Apple silicon.",loupe,"loupe",extra_js="/assets/loupe.js"))
 write("loupe/licences/index.html",dark_page("loupe/licences/index.html","Loupe licences & credits","Licences and credits for Loupe, including MuPDF (AGPL-3.0) and the other bundled libraries.",lic,"lic",extra_js="/assets/loupe.js"))
 write("404.html",dark_page("404.html","Page not found","Page not found.",nf,""))
