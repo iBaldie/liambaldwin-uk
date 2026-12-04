@@ -8,8 +8,8 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 SITE="https://liambaldwin.uk"
 DMG_URL="https://github.com/iBaldie/liambaldwin-uk/releases/download/loupe-v1.0.0/Loupe-1.0.0.dmg"
-DMG_BYTES="50,005,969"; DMG_SIZE="50.0 MB"
-DMG_SHA="3552cd63aca7c3d6c6f41270556bf23498b0342fa47c9d44abef49e04b6e63dc"
+DMG_BYTES="50,211,294"; DMG_SIZE="50.2 MB"
+DMG_SHA="6b4d84c0a7f125554992e4ee0fc0eb9b1956f03b0f3fddcd35456bad8f743421"
 ISSUES="https://github.com/iBaldie/liambaldwin-uk/issues"
 GH="https://github.com/iBaldie/"
 COMPANY_URL="https://printevolved.co.uk/"
