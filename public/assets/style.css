@@ -1,6 +1,6 @@
 /* liambaldwin.uk — paper / print-production theme. No external requests. */
 :root{
-  --paper:#f7f5f0; --paper-2:#efece4; --white:#fff; --ink:#15151a; --ink-2:#4a4a52; --ink-3:#7a7a84;
+  --paper:#f7f5f0; --paper-2:#efece4; --white:#fff; --ink:#15151a; --ink-2:#4a4a52; --ink-3:#5f5f69;
   --line:#d9d5ca; --c:#00a0e3; --m:#e6007e; --y:#ffd500; --k:#1a1a1a; --link:#0a58ca;
   --radius:18px; --max:1080px;
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
