@@ -29,29 +29,33 @@ nav.main{display:flex;gap:1.6rem}
 a.ul:hover,a.ul:focus-visible,a.ul[aria-current]{color:var(--ink)}
 a.ul:hover::after,a.ul:focus-visible::after,a.ul[aria-current]::after{transform:scaleX(1)}
 
-/* Litho-dot fields and CMYK rosettes — CSS only */
+/* Litho-dot fields and CMYK rosettes — CSS only.
+   Dark centre, dots build toward the edges (soft falloff, no hard ring). */
 .litho{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
 .dots,.rosette{position:absolute;inset:0;pointer-events:none}
-.dots{background-image:radial-gradient(circle,var(--dot,var(--c)) 1.3px,transparent 1.5px);background-size:11px 11px;opacity:.36;mask-image:linear-gradient(var(--fade,90deg),transparent,black 25%,black 75%,transparent);-webkit-mask-image:linear-gradient(var(--fade,90deg),transparent,black 25%,black 75%,transparent)}
-.dots.c{--dot:var(--c);--fade:90deg;opacity:.38}
-.dots.m{--dot:var(--m);--fade:270deg;opacity:.28;background-position:5px 3px}
-.dots.y{--dot:var(--y);--fade:180deg;opacity:.20;background-position:2px 6px}
-.rosette{left:50%;top:42%;width:min(720px,80vw);height:min(720px,80vw);transform:translate(-50%,-50%)}
-.rosette i{position:absolute;inset:0;border-radius:50%;
+.dots,.rosette{
+  --field:radial-gradient(ellipse 92% 82% at 50% 48%,transparent 0%,transparent 24%,rgba(0,0,0,.14) 42%,rgba(0,0,0,.48) 64%,rgba(0,0,0,.88) 84%,#000 100%);
+}
+.dots{background-image:radial-gradient(circle,var(--dot,var(--c)) 1.3px,transparent 1.5px);background-size:11px 11px;opacity:.36;
+  -webkit-mask-image:var(--field);mask-image:var(--field)}
+.dots.c{--dot:var(--c);opacity:.38}
+.dots.m{--dot:var(--m);opacity:.28;background-position:5px 3px}
+.dots.y{--dot:var(--y);opacity:.20;background-position:2px 6px}
+.rosette{inset:0;width:auto;height:auto;transform:none;
+  -webkit-mask-image:var(--field);mask-image:var(--field)}
+.rosette i{position:absolute;inset:-55%;
   background-image:radial-gradient(circle,var(--dot) 1.4px,transparent 1.6px);
-  background-size:9px 9px;mix-blend-mode:screen;opacity:.68;
-  -webkit-mask-image:radial-gradient(circle,black 0%,transparent 68%);
-  mask-image:radial-gradient(circle,black 0%,transparent 68%)}
+  background-size:9px 9px;mix-blend-mode:screen;opacity:.42}
 .rosette i.c{--dot:#00a3e0;transform:rotate(15deg)}
 .rosette i.m{--dot:#e4007c;transform:rotate(75deg);background-position:3px 0}
 .rosette i.y{--dot:#ffd100;transform:rotate(0deg);background-position:0 4px}
-.rosette.small{width:min(420px,70vw);height:min(420px,70vw);top:50%}
+.rosette.small{width:auto;height:auto;top:auto;left:auto}
 @keyframes breathe{0%,100%{opacity:.85}50%{opacity:1}}
 .hero .rosette{animation:breathe 8s ease-in-out infinite}
 
 /* Hero */
 .hero{position:relative;min-height:calc(100svh - 5rem);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6rem 0 5rem;overflow:hidden}
-.hero-icon{position:relative;z-index:1;width:min(22rem,62vw);margin:0 auto 2.6rem;filter:drop-shadow(0 30px 80px rgba(0,163,224,.22)) drop-shadow(0 8px 32px rgba(228,0,124,.12))}
+.hero-icon{position:relative;z-index:1;width:min(22rem,62vw);margin:0 auto -.45rem;filter:drop-shadow(0 30px 80px rgba(0,163,224,.22)) drop-shadow(0 8px 32px rgba(228,0,124,.12))}
 .hero-icon img{width:100%;height:auto;display:block}
 .hero .kicker{position:relative;z-index:1;font:500 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:1.2rem}
 .hero h1{position:relative;z-index:1;font-weight:500;font-size:clamp(4rem,12vw,8.5rem);letter-spacing:-.055em;line-height:.88}
@@ -164,6 +168,7 @@ td:first-child{color:var(--ink)}
   .cards,.cards.four,.shots.two,.split,.download,.keys{grid-template-columns:1fr}
   .facts{grid-template-columns:1fr}
   .download{gap:1.4rem}
+  .hero-icon{margin-bottom:0}
   .hero h1{font-size:clamp(3.4rem,20vw,5.5rem)}
 }
 @media (prefers-reduced-motion:reduce){
