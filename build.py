@@ -856,10 +856,7 @@ def home_page():
 </main>
 <footer class="bottom">
 {now_playing()}
-<div class="recent-col">
-<p class="current-line">Currently CTO at <a href="{COMPANY_URL}" rel="noopener"><em>{COMPANY}</em></a></p>
 {news_section()}
-</div>
 <div class="meta">
 <nav class="links" aria-label="Elsewhere">
 {social_links()}
