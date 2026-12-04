@@ -191,39 +191,50 @@ a.ul:hover::after,a.ul:focus-visible::after{transform:scaleX(1)}
 /* /experience/ */
 .experience-page{padding:3.2rem 0 4rem;max-width:48rem}
 .experience-page h1{font-weight:500;font-size:clamp(3.2rem,8vw,5.5rem);letter-spacing:-.05em;line-height:.95;margin-bottom:1.4rem}
-.experience-page .lede{max-width:36rem;color:var(--dim);font-size:clamp(1.05rem,2vw,1.25rem);margin-bottom:3rem}
-.roles{list-style:none;display:flex;flex-direction:column;gap:2rem}
-.role-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem 1.1rem;font-size:clamp(1.05rem,2vw,1.2rem)}
-.role-line .co{font-weight:500;letter-spacing:-.02em;color:var(--ink)}
-.role-line .co a{color:inherit;text-decoration:none;background-image:linear-gradient(currentColor,currentColor);background-repeat:no-repeat;background-position:left 100%;background-size:0 1px;transition:background-size .3s var(--ease)}
+.experience-page .lede{max-width:40rem;color:var(--dim);font-size:clamp(1.05rem,2vw,1.2rem);margin-bottom:3rem}
+.experience-page .lede p + p{margin-top:.9rem}
+.roles{list-style:none;display:flex;flex-direction:column;gap:2.4rem}
+.company-line,.role-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem 1.1rem;font-size:clamp(1.05rem,2vw,1.2rem)}
+.company-line .co,.role-line .co{font-weight:500;letter-spacing:-.02em;color:var(--ink)}
+.company-line .co a,.role-line .co a{color:inherit;text-decoration:none;background-image:linear-gradient(currentColor,currentColor);background-repeat:no-repeat;background-position:left 100%;background-size:0 1px;transition:background-size .3s var(--ease)}
+.company-line .co a:hover,.company-line .co a:focus-visible,
 .role-line .co a:hover,.role-line .co a:focus-visible{background-size:100% 1px}
 .role-line .sep{color:var(--mute);font-weight:400}
-.role-line .job{color:var(--dim)}
-.role-line .years{margin-left:auto;font:500 11px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:baseline;gap:.45rem}
-.did{margin-top:.55rem;max-width:36rem;color:var(--dim);font-size:1.02rem}
-.ph{display:inline;font:500 10px/1.45 var(--mono);letter-spacing:.06em;text-transform:none;color:var(--mute)}
-.draft-note{margin-top:3.2rem;max-width:36rem;font:400 12px/1.55 var(--mono);letter-spacing:.02em;color:var(--mute)}
+.role-line .job{color:var(--dim);max-width:36rem}
+.company-line .years,.role-line .years{margin-left:auto;font:400 12px/1.45 var(--mono);letter-spacing:.04em;color:var(--mute);text-align:right}
+.loc{margin-top:.3rem;font-size:.9rem;color:var(--mute);max-width:36rem}
+.positions{list-style:none;display:flex;flex-direction:column;gap:1.8rem;margin-top:1.3rem}
+.did{margin-top:.7rem;max-width:40rem;color:var(--dim);font-size:1.02rem}
+.did p + p,.rest p + p{margin-top:.85rem}
+/* first paragraph fades softly into More; fade lifts when expanded */
+.did:has(+ .more:not([open])){
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 calc(100% - 1.8rem),transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 0%,#000 calc(100% - 1.8rem),transparent 100%)
+}
+.more{max-width:40rem}
+.more summary{margin-top:.15rem;display:inline-block;cursor:pointer;font:500 13px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid #333;padding:.2rem 0 3px;transition:color .3s var(--ease),border-color .3s var(--ease)}
+.more summary::-webkit-details-marker,.more summary::marker{display:none;content:""}
+.more summary:hover,.more summary:focus-visible{color:var(--ink);border-color:var(--ink)}
+.more[open] .more-open,.more:not([open]) .more-close{display:none}
+.more .rest{padding-top:.2rem;animation:rise .7s var(--ease) both}
 .experience-page + .bottom{grid-template-columns:1fr;align-items:start;gap:1.6rem}
 
 /* entrance, matching home / news: header, title, then the list */
-.experience-page h1,.experience-page .lede,.experience-page .roles li,.experience-page .draft-note{animation:rise .8s var(--ease) both}
+.experience-page h1,.experience-page .lede,.roles > li{animation:rise .8s var(--ease) both}
 .experience-page h1{animation-delay:.1s}
 .experience-page .lede{animation-delay:.18s}
-.experience-page .roles li:nth-child(1){animation-delay:.24s}
-.experience-page .roles li:nth-child(2){animation-delay:.30s}
-.experience-page .roles li:nth-child(3){animation-delay:.36s}
-.experience-page .roles li:nth-child(4){animation-delay:.42s}
-.experience-page .roles li:nth-child(5){animation-delay:.48s}
-.experience-page .roles li:nth-child(6){animation-delay:.54s}
-.experience-page .roles li:nth-child(7){animation-delay:.60s}
-.experience-page .roles li:nth-child(8){animation-delay:.66s}
-.experience-page .draft-note{animation-delay:.72s}
+.roles > li:nth-child(1){animation-delay:.24s}
+.roles > li:nth-child(2){animation-delay:.30s}
+.roles > li:nth-child(3){animation-delay:.36s}
+.roles > li:nth-child(4){animation-delay:.42s}
+.roles > li:nth-child(5){animation-delay:.48s}
+.roles > li:nth-child(6){animation-delay:.54s}
 
 @media (max-width:800px){
   .experience-page{padding:2.2rem 0 3rem}
-  .role-line .years{margin-left:0;width:100%;justify-content:flex-start}
+  .company-line .years,.role-line .years{margin-left:0;width:100%;text-align:left}
 }
 @media (prefers-reduced-motion:reduce){
-  .experience-page h1,.experience-page .lede,.experience-page .roles li,.experience-page .draft-note{animation:none!important}
-  .role-line .co a{background-size:0 0}
+  .experience-page h1,.experience-page .lede,.roles > li,.more .rest{animation:none!important}
+  .company-line .co a,.role-line .co a{background-size:0 0}
 }
