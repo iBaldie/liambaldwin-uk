@@ -32,14 +32,14 @@ a.ul:hover::after,a.ul:focus-visible::after,a.ul[aria-current]::after{transform:
 /* Litho-dot fields and CMYK rosettes — CSS only */
 .litho{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
 .dots,.rosette{position:absolute;inset:0;pointer-events:none}
-.dots{background-image:radial-gradient(circle,var(--dot,var(--c)) 1.05px,transparent 1.2px);background-size:11px 11px;opacity:.28;mask-image:linear-gradient(var(--fade,90deg),transparent,black 25%,black 75%,transparent);-webkit-mask-image:linear-gradient(var(--fade,90deg),transparent,black 25%,black 75%,transparent)}
-.dots.c{--dot:var(--c);--fade:90deg;opacity:.3}
-.dots.m{--dot:var(--m);--fade:270deg;opacity:.22;background-position:5px 3px}
-.dots.y{--dot:var(--y);--fade:180deg;opacity:.16;background-position:2px 6px}
+.dots{background-image:radial-gradient(circle,var(--dot,var(--c)) 1.3px,transparent 1.5px);background-size:11px 11px;opacity:.36;mask-image:linear-gradient(var(--fade,90deg),transparent,black 25%,black 75%,transparent);-webkit-mask-image:linear-gradient(var(--fade,90deg),transparent,black 25%,black 75%,transparent)}
+.dots.c{--dot:var(--c);--fade:90deg;opacity:.38}
+.dots.m{--dot:var(--m);--fade:270deg;opacity:.28;background-position:5px 3px}
+.dots.y{--dot:var(--y);--fade:180deg;opacity:.20;background-position:2px 6px}
 .rosette{left:50%;top:42%;width:min(720px,80vw);height:min(720px,80vw);transform:translate(-50%,-50%)}
 .rosette i{position:absolute;inset:0;border-radius:50%;
-  background-image:radial-gradient(circle,var(--dot) 1.15px,transparent 1.3px);
-  background-size:9px 9px;mix-blend-mode:screen;opacity:.55;
+  background-image:radial-gradient(circle,var(--dot) 1.4px,transparent 1.6px);
+  background-size:9px 9px;mix-blend-mode:screen;opacity:.68;
   -webkit-mask-image:radial-gradient(circle,black 0%,transparent 68%);
   mask-image:radial-gradient(circle,black 0%,transparent 68%)}
 .rosette i.c{--dot:#00a3e0;transform:rotate(15deg)}
@@ -140,10 +140,20 @@ td:first-child{color:var(--ink)}
 .site-end .copy{font:400 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
 .site-end nav{display:flex;flex-wrap:wrap;gap:1.2rem 1.8rem}
 
-/* Scroll reveal */
+/* Load-in — same rise, easing and stagger as the home page */
+.top{animation:rise 1.2s var(--ease) .1s both}
+.hero-icon{animation:rise .8s var(--ease) .08s both}
+.hero .kicker{animation:rise .8s var(--ease) both}
+.hero h1{animation:rise .8s var(--ease) .08s both}
+.hero .lede{animation:rise .8s var(--ease) .16s both}
+.hero .actions{animation:rise .8s var(--ease) .24s both}
+.hero .req{animation:rise .8s var(--ease) .32s both}
+.page-title{animation:rise .8s var(--ease) .08s both}
+.site-end{animation:rise 1.2s var(--ease) .35s both}
+
+/* Scroll reveal (below-the-fold sections; no opacity so FCP stays solid) */
 .reveal{transform:translateY(28px);transition:transform .85s var(--ease)}
 .reveal.in{transform:none}
-@keyframes rise{from{transform:translateY(28px)}to{transform:none}}
 
 @media (max-width:800px){
   .shell,.wrap,.site-end{width:min(1120px,100% - 2rem)}

@@ -1,0 +1,7 @@
+/* Shared load-in used by the home page and /loupe/.
+   Starts at opacity .01 (not 0) so first contentful paint isn't blank.
+   Timing and easing match the home page. */
+@keyframes rise{
+  from{opacity:.01;transform:translateY(24px)}
+  to{opacity:1;transform:none}
+}

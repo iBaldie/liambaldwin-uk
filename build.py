@@ -462,8 +462,19 @@ def prepare_news_thumbs():
                 save_thumb(square_crop(im, focal), dest)
                 kind, detail = "og", src
         except Exception as e:
-            make_fallback(n.get("source") or "News", dest)
-            kind, detail = "fallback", str(e)
+            if os.path.exists(dest) and os.path.getsize(dest) > 0:
+                # Keep the last good file — some CDNs (Gelato especially) intermittently 403.
+                kind, detail = n.get("thumb_kind") or "kept", "kept existing thumb (%s)" % e
+                # Infer kind from whether this was previously an OG/icon if possible: leave as kept;
+                # callers only need the path. Mark icon for /loupe, else if we had an image URL and
+                # the file isn't a freshly written fallback, call it og when the file predates this run.
+                if n["url"].startswith("/loupe"):
+                    kind = "icon"
+                elif n.get("image"):
+                    kind = "og"
+            else:
+                make_fallback(n.get("source") or "News", dest)
+                kind, detail = "fallback", str(e)
         n["thumb"] = "/assets/img/news/" + slug + ".webp"
         n["thumb_kind"] = kind
         report.append((kind, n["thumb"], os.path.getsize(dest), n["title"], detail))
@@ -559,6 +570,7 @@ def news_page():
 <meta name="twitter:card" content="summary_large_image">
 {FAVICONS}
 <link rel="preload" href="/assets/fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/motion.css">
 <link rel="stylesheet" href="/assets/home.css">
 </head>
 <body>
@@ -621,6 +633,7 @@ def home_page():
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/motion.css">
 <link rel="stylesheet" href="/assets/home.css">
 <script type="application/ld+json">{ld}</script>
 </head>
@@ -683,6 +696,7 @@ def dark_page(path, title, desc, body, current="loupe", og="/assets/og-loupe.png
 <meta name="twitter:card" content="summary_large_image">
 {FAVICONS}
 <link rel="preload" href="/assets/fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/motion.css">
 <link rel="stylesheet" href="/assets/loupe.css">
 </head>
 <body>
