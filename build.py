@@ -793,21 +793,36 @@ def dark_page(path, title, desc, body, current="loupe", og="/assets/og-loupe.png
 """
 
 # ---------------- Loupe ----------------
-def feat(cls,title,text): return f'<div class="card"><h3><span class="dot {cls}"></span>{title}</h3><p>{text}</p></div>'
+_CARD_ICO = {
+    "seps": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4.5" width="14" height="9.5" rx="1.4"/><path d="M5 16.2h14"/><path d="M5 19.5h14"/></svg>',
+    "ink": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.4" cy="10.4" r="5.6"/><path d="M14.6 14.6L19.2 19.2"/><path d="M10.4 8.2v4.4M8.2 10.4h4.4"/></svg>',
+    "boxes": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.8" y="4.2" width="16.4" height="15.6" rx="1.4"/><rect x="6.8" y="7.2" width="10.4" height="9.6" rx="0.8"/></svg>',
+    "fonts": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18.5L12 5.2l6 13.3"/><path d="M8.6 13.2h6.8"/></svg>',
+    "preflight": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.6" width="14" height="16.8" rx="2"/><path d="M8.4 9.6l2 2 4.2-4.2"/><path d="M8.4 16.2h7.2"/></svg>',
+    "reports": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.6h7.2L18.4 8v12.4H7z"/><path d="M14.2 3.6V8h4.2"/><path d="M9.4 12.6h5.4M9.4 16h3.8"/></svg>',
+    "swap": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.2 8.5H17l-2.4-2.4"/><path d="M16.8 15.5H7l2.4 2.4"/></svg>',
+    "convert": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.8" y="6.2" width="6.8" height="11.6" rx="1.2"/><rect x="13.4" y="6.2" width="6.8" height="11.6" rx="1.2"/><path d="M11.2 12h1.6"/></svg>',
+    "find": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.2" cy="10.2" r="5.4"/><path d="M14.2 14.2L19 19"/><path d="M10.2 8.4v3.6"/></svg>',
+    "pick": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.6 4.8l4.6 4.6-8.1 8.1-3.2.8.8-3.2z"/><path d="M13.2 6.2l4.6 4.6"/></svg>',
+}
+def feat(cls,title,text,icon):
+    ink = cls or "c"
+    return f'<div class="card ink-{ink}"><h3><span class="ico" aria-hidden="true">{_CARD_ICO[icon]}</span>{title}</h3><p>{text}</p></div>'
 features = "".join([
- feat("","Separations","An output preview rendered by MuPDF into CMYK plus one channel for every spot colour, with overprint simulation. Each plate has its own toggle, and there are All, Process and Spots presets."),
- feat("m","Ink readout &amp; TAC","See the ink percentage of every plate under the pointer, the total ink, and the page’s maximum total area coverage against a limit you set (300 % by default), with over-limit areas optionally highlighted."),
- feat("y","Page boxes","Media, Crop, Bleed, Trim and Art boxes drawn in distinct colours with sizes in millimetres. Edit them in mm or drag them on the page, then save a copy. Saves are incremental, so the original bytes are untouched."),
- feat("k","Fonts","Per page or whole document: font name, type, whether it is embedded, subset or missing, plus encoding, object number and the pages it is used on."),
- feat("","Preflight","Spot colours with their alternates, overprint use, image resolution (effective ppi), output intent and PDF/X version, rich black, hairlines, bleed and box sanity, RGB images and non-embedded fonts."),
- feat("m","Reports","Export an HTML report, a paginated A4 PDF and a JSON file next to the PDF. The app also carries a small command-line helper, <code>ppvcli</code>."),
+ feat("c","Separations","An output preview rendered by MuPDF into CMYK plus one channel for every spot colour, with overprint simulation. Each plate has its own toggle, and there are All, Process and Spots presets.","seps"),
+ feat("m","Ink readout &amp; TAC","See the ink percentage of every plate under the pointer, the total ink, and the page’s maximum total area coverage against a limit you set (300 % by default), with over-limit areas optionally highlighted.","ink"),
+ feat("y","Page boxes","Media, Crop, Bleed, Trim and Art boxes drawn in distinct colours with sizes in millimetres. Edit them in mm or drag them on the page, then save a copy. Saves are incremental, so the original bytes are untouched.","boxes"),
+ feat("k","Fonts","Per page or whole document: font name, type, whether it is embedded, subset or missing, plus encoding, object number and the pages it is used on.","fonts"),
+ feat("c","Preflight","Spot colours with their alternates, overprint use, image resolution (effective ppi), output intent and PDF/X version, rich black, hairlines, bleed and box sanity, RGB images and non-embedded fonts.","preflight"),
+ feat("m","Reports","Export an HTML report, a paginated A4 PDF and a JSON file next to the PDF. The app also carries a small command-line helper, <code>ppvcli</code>.","reports"),
 ])
 edit_cards = "".join([
- feat("","Swap colour","Replace a spot or CMYK colour with another across the whole document or just one page. It also works for colours inside DeviceN spaces."),
- feat("m","Convert to CMYK","Convert RGB, grey and other colours to CMYK. Spot colours are kept by default, and neutral greys and black can come out as black only."),
- feat("y","Find &amp; replace text","For small fixes such as a typo or a date. If the embedded font is missing a character, Loupe adds it from the same font installed on your Mac, or the closest match, and tells you which one it used."),
- feat("k","Pick &amp; recolour","Click an object on the page and change its fill or stroke colour."),
+ feat("c","Swap colour","Replace a spot or CMYK colour with another across the whole document or just one page. It also works for colours inside DeviceN spaces.","swap"),
+ feat("m","Convert to CMYK","Convert RGB, grey and other colours to CMYK. Spot colours are kept by default, and neutral greys and black can come out as black only.","convert"),
+ feat("y","Find &amp; replace text","For small fixes such as a typo or a date. If the embedded font is missing a character, Loupe adds it from the same font installed on your Mac, or the closest match, and tells you which one it used.","find"),
+ feat("k","Pick &amp; recolour","Click an object on the page and change its fill or stroke colour.","pick"),
 ])
+
 loupe = f'''
 <section class="hero">
 <div class="litho" aria-hidden="true">
