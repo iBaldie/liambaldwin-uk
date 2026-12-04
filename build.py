@@ -822,9 +822,7 @@ loupe = f'''
 <p class="lede">A PDF viewer for print production. Look inside the file before it goes to press.</p>
 <div class="actions">
 <a class="btn" href="{DMG_URL}" download>{DL_ICON}Download for Mac <small>1.0.0 &middot; {DMG_SIZE}</small></a>
-<a class="btn ghost" href="#install">Requirements &amp; first launch</a>
 </div>
-<p class="req">macOS 26 or later &middot; Apple silicon &middot; Ad-hoc signed, not notarised &middot; See <a href="#first-launch">first launch</a></p>
 </section>
 
 <section class="section" id="features">
@@ -858,7 +856,7 @@ loupe = f'''
       </span>
     </div>
     <div class="body">
-      <div class="paper"><span class="pl c"></span><span class="pl m"></span><span class="pl y"></span><span class="pl k"></span></div>
+      <div class="paper scene"><span class="pl c"></span><span class="pl m"></span><span class="pl y"></span><span class="pl k"></span></div>
     </div>
   </div>
 </div>
@@ -871,16 +869,17 @@ loupe = f'''
   <div class="win">
     <div class="tb"><span class="cluster"><em>1 / 8</em></span><span class="cluster grow"><b class="on">Inspector</b></span></div>
     <div class="body ink-body">
-      <div class="paper"><span class="pl c"></span><span class="pl m"></span><span class="pl y"></span><span class="pl k"></span>
+      <div class="paper scene"><span class="pl c"></span><span class="pl m"></span><span class="pl y"></span><span class="pl k"></span>
         <span class="glass"><span class="glass-in"></span></span>
       </div>
       <div class="pill">
-        <span class="xy">x 42.0 &nbsp; y 58.5 mm</span>
-        <span class="sw c"></span>C <em data-ink="C">62</em>%
-        <span class="sw m"></span>M <em data-ink="M">18</em>%
-        <span class="sw y"></span>Y <em data-ink="Y">74</em>%
-        <span class="sw k"></span>K <em data-ink="K">8</em>%
-        <strong>TAC <em data-ink="T">162</em>%</strong>
+        <span class="xy">x 28.4 &nbsp; y 31.2 mm</span>
+        <span class="sw c"></span>C <em data-ink="C">18</em>%
+        <span class="sw m"></span>M <em data-ink="M">42</em>%
+        <span class="sw y"></span>Y <em data-ink="Y">55</em>%
+        <span class="sw k"></span>K <em data-ink="K">4</em>%
+        <strong>TAC <em data-ink="T">119</em>%</strong>
+        <span class="flag">Example</span>
       </div>
     </div>
   </div>
@@ -894,7 +893,7 @@ loupe = f'''
   <div class="win">
     <div class="tb"><span class="cluster"><em>1 / 8</em></span><span class="cluster grow"><b class="on op">Output Preview</b><b class="on">Inspector</b></span></div>
     <div class="body with-side">
-      <div class="paper seps-page"><span class="pl c"></span><span class="pl m"></span><span class="pl y"></span><span class="pl k"></span></div>
+      <div class="paper scene seps-page"><span class="pl c"></span><span class="pl m"></span><span class="pl y"></span><span class="pl k"></span></div>
       <aside class="insp">
         <div class="insp-title">Separations</div>
         <div class="presets"><b class="all on">All</b><b class="proc">Process</b><b class="spots">Spots</b></div>
@@ -917,12 +916,12 @@ loupe = f'''
   <div class="win">
     <div class="tb"><span class="cluster"><em>1 / 8</em></span><span class="cluster grow"><b class="on bx">Page Boxes</b><b class="on">Inspector</b></span></div>
     <div class="body">
-      <div class="paper boxes-page">
-        <span class="box media"><label>Media &nbsp; 216 &times; 303 mm</label></span>
-        <span class="box bleed"><label>Bleed &nbsp; 216 &times; 303 mm</label></span>
-        <span class="box crop"><label>Crop &nbsp; 210 &times; 297 mm</label></span>
-        <span class="box trim"><label>Trim &nbsp; 210 &times; 297 mm</label></span>
-        <span class="box art"><label>Art &nbsp; 200 &times; 287 mm</label></span>
+      <div class="paper scene boxes-page">
+        <span class="box media"><label>Media &nbsp; 303 &times; 216 mm</label></span>
+        <span class="box bleed"><label>Bleed &nbsp; 303 &times; 216 mm</label></span>
+        <span class="box crop"><label>Crop &nbsp; 297 &times; 210 mm</label></span>
+        <span class="box trim"><label>Trim &nbsp; 297 &times; 210 mm</label></span>
+        <span class="box art"><label>Art &nbsp; 287 &times; 200 mm</label></span>
       </div>
     </div>
   </div>
@@ -936,7 +935,7 @@ loupe = f'''
   <div class="win">
     <div class="tb"><span class="cluster"><em>1 / 8</em></span><span class="cluster grow"><b class="op">Output Preview</b></span></div>
     <div class="body">
-      <div class="paper out-page">
+      <div class="paper scene out-page">
         <span class="pl c"></span><span class="pl m"></span><span class="pl y"></span><span class="pl k"></span>
         <span class="type">SOLID</span>
       </div>
@@ -1030,8 +1029,8 @@ loupe = f'''
   <div class="win compare-win">
     <div class="tb"><span class="cluster"><strong>Before / after</strong></span></div>
     <div class="body compare-body">
-      <div class="pane"><em>Original (unchanged)</em><div class="paper small"><span class="pl c"></span><span class="pl m"></span><span class="pl y"></span><span class="pl k"></span><span class="swatch old"></span></div></div>
-      <div class="pane"><em>Edited (preview)</em><div class="paper small"><span class="pl c"></span><span class="pl m"></span><span class="pl y"></span><span class="pl k"></span><span class="swatch new"></span><i class="outline"></i></div></div>
+      <div class="pane"><em>Original (unchanged)</em><div class="paper scene small"><span class="pl c"></span><span class="pl m"></span><span class="pl y"></span><span class="pl k"></span><span class="swatch old"></span></div></div>
+      <div class="pane"><em>Edited (preview)</em><div class="paper scene small"><span class="pl c"></span><span class="pl m"></span><span class="pl y"></span><span class="pl k"></span><span class="swatch new"></span><i class="outline"></i></div></div>
     </div>
     <ul class="summary">
       <li>Visible changes on 1 page: 1</li>

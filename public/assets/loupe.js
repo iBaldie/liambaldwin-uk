@@ -23,11 +23,43 @@
 
   var sepsOrder = ["c", "cm", "cmy", "cmyk", "c"];
   var inkVals = [
-    { C: 62, M: 18, Y: 74, K: 8, T: 162, x: "42.0", y: "58.5" },
-    { C: 40, M: 72, Y: 11, K: 4, T: 127, x: "88.4", y: "36.2" },
-    { C: 8, M: 22, Y: 80, K: 16, T: 126, x: "102.1", y: "148.0" },
-    { C: 28, M: 9, Y: 33, K: 62, T: 132, x: "54.6", y: "171.4" }
+    { C: 18, M: 42, Y: 55, K: 4, T: 119, x: "28.4", y: "31.2" },
+    { C: 22, M: 12, Y: 8, K: 6, T: 48, x: "96.0", y: "24.8" },
+    { C: 72, M: 8, Y: 18, K: 5, T: 103, x: "108.6", y: "92.4" },
+    { C: 38, M: 6, Y: 78, K: 8, T: 130, x: "48.2", y: "118.0" }
   ];
+  var GLASS_ZOOM = 2.55;
+
+  function syncGlass(demo) {
+    var paper = demo.querySelector(".paper");
+    var glass = demo.querySelector(".glass");
+    var inner = demo.querySelector(".glass-in");
+    if (!paper || !glass || !inner) return;
+    var pr = paper.getBoundingClientRect();
+    var gr = glass.getBoundingClientRect();
+    if (pr.width < 2) return;
+    inner.style.width = pr.width * GLASS_ZOOM + "px";
+    inner.style.height = pr.height * GLASS_ZOOM + "px";
+    var cx = gr.left - pr.left + gr.width / 2;
+    var cy = gr.top - pr.top + gr.height / 2;
+    inner.style.left = (-cx * GLASS_ZOOM + gr.width / 2) + "px";
+    inner.style.top = (-cy * GLASS_ZOOM + gr.height / 2) + "px";
+  }
+
+  function startGlass(demo) {
+    stopGlass(demo);
+    var tick = function () {
+      syncGlass(demo);
+      if (demo.classList.contains("on") && !reduce) {
+        demo._gf = requestAnimationFrame(tick);
+      }
+    };
+    tick();
+  }
+
+  function stopGlass(demo) {
+    if (demo._gf) { cancelAnimationFrame(demo._gf); demo._gf = 0; }
+  }
 
   function setPlates(page, mask) {
     ["c", "m", "y", "k"].forEach(function (ch) {
@@ -69,6 +101,7 @@
     stop(demo);
     var kind = demo.dataset.demo;
     demo.classList.add("on");
+    if (kind === "ink") startGlass(demo);
     if (reduce) {
       if (kind === "seps") setSeps(demo, "cmyk");
       if (kind === "callas") demo.classList.add("done");
@@ -160,6 +193,7 @@
   }
 
   function stop(demo) {
+    stopGlass(demo);
     demo.classList.remove("on", "preview-on", "running", "done");
     if (demo._t) { clearInterval(demo._t); demo._t = 0; }
     if (demo._timers) { demo._timers.forEach(clearTimeout); demo._timers = []; }

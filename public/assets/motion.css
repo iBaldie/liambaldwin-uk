@@ -5,3 +5,21 @@
   from{opacity:.01;transform:translateY(24px)}
   to{opacity:1;transform:none}
 }
+
+/* STANDING RULE: litho/dot fields must always fade out with a soft
+   gradient at the top, bottom and sides. Never clip to a hard edge
+   at a section, header or page boundary.
+   Dots are off by default (plain black ground). To restore, add
+   class "litho-on" to the <html> element. The fade masks below
+   already apply, so a restore is fade-compliant. */
+html:not(.litho-on) .litho{display:none!important}
+.litho{
+  -webkit-mask-image:
+    linear-gradient(to bottom,transparent 0%,#000 4.5rem,#000 calc(100% - 4.5rem),transparent 100%),
+    linear-gradient(to right,transparent 0%,#000 3.2rem,#000 calc(100% - 3.2rem),transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:
+    linear-gradient(to bottom,transparent 0%,#000 4.5rem,#000 calc(100% - 4.5rem),transparent 100%),
+    linear-gradient(to right,transparent 0%,#000 3.2rem,#000 calc(100% - 3.2rem),transparent 100%);
+  mask-composite:intersect;
+}
