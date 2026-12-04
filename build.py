@@ -31,10 +31,47 @@ NOW_PLAYING = {
 # Press / articles. Hidden if empty. Newest first. Title and date taken from the page, not guessed.
 NEWS = [
     {
+        "title": "How Print Evolved got a new print site live in hours with GelatoConnect Skills",
+        "source": "Gelato",
+        "date": "2026-11-20",
+        "url": "https://www.gelato.com/connect/blog/print-evolved-new-print-site-in-hours-with-ai",
+    },
+    {
         "title": "AI in the printing industry: what three print shops built with GelatoConnect Skills in two weeks",
         "source": "Gelato",
         "date": "2026-11-20",
         "url": "https://www.gelato.com/connect/blog/ai-printing-industry-gelatoconnect-skills",
+    },
+    {
+        "title": "Print Evolved transforms its mail fulfilment operations",
+        "source": "Printweek",
+        "date": "2026-03-30",
+        "url": "https://www.printweek.com/content/news/print-evolved-transforms-its-mail-fulfilment-operations",
+    },
+    {
+        "title": "Print Evolved launches mail fulfilment centre with Quadient partnership",
+        "source": "Digital Printer",
+        "date": "2026-03-10",
+        "url": "https://www.digitalprintermag.co.uk/news/129742/print-evolved-launches-mail-fulfilment-centre-with-quadient-partnership/",
+    },
+    {
+        "title": "Print Evolved and Quadient launch new intelligent mail fulfilment centre",
+        "source": "Print Monthly",
+        "date": "2026-03-05",
+        "url": "https://www.printmonthly.co.uk/news/kit-consumables/print-evolved-and-quadient-launch-new-intelligent-mail-fulfilment-centre/",
+    },
+    {
+        "title": "60 seconds with Kingsline",
+        "source": "Printweek",
+        "date": "2015-06-29",
+        "url": "https://www.printweek.com/content/features/60-seconds-with-kingsline",
+    },
+    {
+        "title": "The Digital Printer Awards honour the best of digital print",
+        "source": "Digital Printer",
+        "date": "2013-10-04",
+        "url": "https://www.digitalprintermag.co.uk/news/31030/the-digital-printer-awards-honour-the-best-of-digital-print/",
+        "award": "Supreme Winner",
     },
 ]
 # About: not part of the chosen design. If wanted later it must come from Liam's confirmed public LinkedIn only.
@@ -125,6 +162,10 @@ def news_section():
     rows = []
     for n in items:
         when = html.escape(" · ".join(x for x in (n.get("source"), fmt(n.get("date") or "")) if x))
+        award = n.get("award")
+        if award:
+            label = html.escape(award if isinstance(award, str) and award.strip() else "Award")
+            when = f'{when} <span class="award">{label}</span>'
         title = html.escape(n["title"])
         url = html.escape(n["url"])
         rows.append(f'<li><a href="{url}" rel="noopener"><span class="when">{when}</span><span class="ttl">{title}</span></a></li>')
