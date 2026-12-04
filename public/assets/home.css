@@ -47,19 +47,15 @@ a.ul:hover::after,a.ul:focus-visible::after{transform:scaleX(1)}
 .links{display:flex;flex-wrap:wrap;gap:1.2rem 2.4rem;font-size:14px}
 .copy{font:400 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
 
-/* now playing (sample state; same markup is filled by /.netlify/functions/now-playing later) */
+/* now playing */
 .now{max-width:380px}
-.now-top{display:flex;justify-content:flex-start;align-items:center;gap:12px;margin-bottom:14px}
+.now-top{display:flex;justify-content:flex-start;align-items:center;gap:10px;margin-bottom:14px;min-height:14px}
 .kicker{font:500 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
-.sample{font:500 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:99px;border:1px solid #3a3a38;color:var(--mute)}
 .now-body{display:flex;align-items:center;gap:20px;text-decoration:none;color:inherit}
+.now-body[hidden],.playlists[hidden],.listen[hidden]{display:none}
 .cover{position:relative;display:block;width:80px;height:80px;border-radius:10px;overflow:hidden;flex:none;background:#14110e;transform:translateZ(0)}
 .cover-art{position:absolute;inset:0;display:block;transition:transform .5s var(--ease)}
 .cover-art img{width:100%;height:100%;object-fit:cover;display:block}
-.cover i{position:absolute;display:block}
-.c-sky{inset:0;background:linear-gradient(180deg,#1c2a3a 0%,#3a1e18 55%,#1a0e0c 100%)}
-.c-sun{left:50%;top:42%;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:#e8a04a;box-shadow:0 0 16px 4px rgba(232,160,74,.55)}
-.c-road{left:0;right:0;bottom:0;height:28%;background:#0b0b0c;clip-path:polygon(30% 0,70% 0,100% 100%,0 100%)}
 .now-body:focus-visible .cover-art{transform:scale(1.08)}
 @media (hover:hover){.now-body:hover .cover-art{transform:scale(1.08)}}
 .now-meta{display:block;min-width:0;flex:1}
@@ -67,22 +63,40 @@ a.ul:hover::after,a.ul:focus-visible::after{transform:scaleX(1)}
 .now-title{font-weight:600;font-size:16px;letter-spacing:-.02em}
 .now-artist{font-size:14px;margin-top:3px;color:var(--dim)}
 .now-album{font-size:12px;margin-top:2px;color:var(--mute)}
-.pulse{position:relative;width:20px;height:20px;flex:none}
-.pulse i{position:absolute;inset:0;border-radius:50%;border:2px solid var(--green)}
-.pulse i:nth-child(1){transform:scale(.7);opacity:.9}
-.pulse i:nth-child(2){transform:scale(1.1);opacity:.45;animation:ring 2.4s var(--ease) infinite}
-.pulse i:nth-child(3){inset:6px;border:0;background:var(--green);animation:dot 2.4s ease-in-out infinite}
-.now[data-state="idle"] .pulse{display:none}
-@keyframes ring{0%{transform:scale(.7);opacity:.7}70%,100%{transform:scale(1.5);opacity:0}}
-@keyframes dot{0%,100%{opacity:1}50%{opacity:.55}}
+.eq{display:none;align-items:flex-end;gap:2px;height:14px;width:14px;flex:none}
+.now[data-state="playing"] .eq{display:inline-flex}
+.eq i{display:block;width:2px;height:14px;background:var(--ink);transform-origin:center bottom;opacity:.85;animation:eq 1s ease-in-out infinite}
+.eq i:nth-child(1){animation-delay:0s}
+.eq i:nth-child(2){animation-delay:.18s}
+.eq i:nth-child(3){animation-delay:.32s}
+.eq i:nth-child(4){animation-delay:.08s}
+@keyframes eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+.listen{display:inline-block;font:500 13px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);text-decoration:none;border-bottom:1px solid #333;padding-bottom:3px;transition:color .3s var(--ease),border-color .3s var(--ease)}
+.listen:hover,.listen:focus-visible{color:var(--ink);border-color:var(--ink)}
+.playlists{display:flex;flex-direction:column;gap:.7rem}
+.pl{display:flex;align-items:center;gap:.85rem;text-decoration:none;color:var(--ink);min-width:0}
+.pl img,.pl-ph{width:40px;height:40px;border-radius:6px;object-fit:cover;flex:none;background:#141414}
+.pl span{font-size:14px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl:hover span,.pl:focus-visible span{color:var(--dim)}
+.now[data-state="playlists"] .listen{margin-top:1rem}
+
+/* recently / press */
+.news{width:100%;margin-top:2.6rem;padding-top:2rem;border-top:1px solid var(--line)}
+.news h2{font:500 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:1.15rem}
+.news ol{list-style:none;display:flex;flex-direction:column;gap:1.05rem;max-width:38rem}
+.news a{display:block;text-decoration:none;color:inherit}
+.news .when{display:block;font:500 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:.35rem}
+.news .ttl{display:inline;font-size:1.05rem;letter-spacing:-.02em;color:var(--ink);background-image:linear-gradient(currentColor,currentColor);background-repeat:no-repeat;background-position:left 100%;background-size:0 1px;transition:background-size .3s var(--ease)}
+.news a:hover .ttl,.news a:focus-visible .ttl{background-size:100% 1px}
 
 /* entrance: name rises and fades, role follows 160ms later, rest settles after */
 @keyframes rise{from{opacity:.01;transform:translateY(24px)}to{opacity:1;transform:none}}
-.name .ln,.role,.top,.bottom{animation:rise .8s var(--ease) both}
+.name .ln,.role,.top,.bottom,.news{animation:rise .8s var(--ease) both}
 .name .ln:nth-child(2){animation-delay:.08s}
 .role{animation-delay:.16s}
 .top{animation-duration:1.2s;animation-delay:.1s}
 .bottom{animation-duration:1.2s;animation-delay:.35s}
+.news{animation-duration:1.2s;animation-delay:.45s}
 
 @media (max-width:800px){
   .shell{width:min(1280px,100% - 2rem);padding:1.6rem 0}
@@ -93,4 +107,10 @@ a.ul:hover::after,a.ul:focus-visible::after{transform:scaleX(1)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .cover-art{transform:none!important}
+  .eq i{animation:none!important;transform:scaleY(.45)}
+  .eq i:nth-child(2){transform:scaleY(1)}
+  .eq i:nth-child(3){transform:scaleY(.65)}
+  .eq i:nth-child(4){transform:scaleY(.3)}
+  .news .ttl{background-size:0 0}
 }
+

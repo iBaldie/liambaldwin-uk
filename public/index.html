@@ -33,13 +33,14 @@
 <p class="role">Chief Technology Officer at <a href="https://printevolved.co.uk/" rel="noopener"><em>Print Evolved</em></a>.</p>
 </main>
 <footer class="bottom">
-<aside class="now" id="now-playing" aria-label="Now playing" data-live="true" data-state="sample" data-endpoint="/api/now-playing">
-<div class="now-top"><span class="kicker">Now playing</span><span class="sample" data-sample-label>Sample, not live</span></div>
-<a class="now-body" href="https://open.spotify.com/user/ibaldie" rel="noopener" data-link>
-<span class="cover" aria-hidden="true"><span class="cover-art" data-cover><i class="c-sky"></i><i class="c-sun"></i><i class="c-road"></i></span></span>
-<span class="now-meta"><span class="now-title" data-title>Night Drive</span><span class="now-artist" data-artist>Example Artist</span><span class="now-album" data-album>Placeholder</span></span>
-<span class="pulse" aria-hidden="true"><i></i><i></i><i></i></span>
+<aside class="now" id="now-playing" aria-label="Spotify" data-live="true" data-state="listen" data-endpoint="/api/now-playing">
+<div class="now-top"><span class="kicker">Spotify</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+<a class="now-body" href="https://open.spotify.com/user/ibaldie" rel="noopener" data-link hidden>
+<span class="cover" aria-hidden="true"><span class="cover-art" data-cover></span></span>
+<span class="now-meta"><span class="now-title" data-title></span><span class="now-artist" data-artist></span><span class="now-album" data-album></span></span>
 </a>
+<div class="playlists" data-playlists hidden></div>
+<a class="listen" data-listen href="https://open.spotify.com/user/ibaldie" rel="noopener">Listen on Spotify</a>
 </aside>
 <div class="meta">
 <nav class="links" aria-label="Elsewhere">
@@ -52,6 +53,7 @@
 <p class="copy">© 2026 Liam Baldwin</p>
 </div>
 </footer>
+<section class="news" aria-label="Recently"><h2>Recently</h2><ol><li><a href="https://www.gelato.com/connect/blog/ai-printing-industry-gelatoconnect-skills" rel="noopener"><span class="when">Gelato · 20 Nov 2026</span><span class="ttl">AI in the printing industry: what three print shops built with GelatoConnect Skills in two weeks</span></a></li></ol></section>
 </div>
 <script src="/assets/now-playing.js" defer></script>
 </body>

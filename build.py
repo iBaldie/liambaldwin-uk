@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Generates the static pages. Run: python3 build.py  (outputs are committed; Netlify just serves the repo root)."""
 import os, html, json
+from datetime import date
 SITE="https://liambaldwin.uk"
 DMG_URL="https://github.com/iBaldie/liambaldwin-uk/releases/download/loupe-v1.0.0/Loupe-1.0.0.dmg"
 DMG_BYTES="52,477,959"; DMG_SIZE="52.5 MB"
@@ -25,8 +26,17 @@ SHOW_PLACEHOLDERS = False
 NOW_PLAYING = {
     "live": True,
     "endpoint": "/api/now-playing",
-    "sample": {"title": "Night Drive", "artist": "Example Artist", "album": "Placeholder"},
+    "profile": "https://open.spotify.com/user/ibaldie",
 }
+# Press / articles. Hidden if empty. Newest first. Title and date taken from the page, not guessed.
+NEWS = [
+    {
+        "title": "AI in the printing industry: what three print shops built with GelatoConnect Skills in two weeks",
+        "source": "Gelato",
+        "date": "2026-11-20",
+        "url": "https://www.gelato.com/connect/blog/ai-printing-industry-gelatoconnect-skills",
+    },
+]
 # About: not part of the chosen design. If wanted later it must come from Liam's confirmed public LinkedIn only.
 
 REG='<svg class="reg {c}" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><circle cx="17" cy="17" r="8"/><path d="M17 1v32M1 17h32"/></svg>'
@@ -90,16 +100,36 @@ def social_links():
     return "\n".join(out)
 
 def now_playing():
-    s_ = NOW_PLAYING["sample"]
     live = "true" if NOW_PLAYING["live"] else "false"
-    return f"""<aside class="now" id="now-playing" aria-label="Now playing" data-live="{live}" data-state="sample" data-endpoint="{NOW_PLAYING['endpoint']}">
-<div class="now-top"><span class="kicker">Now playing</span><span class="sample" data-sample-label>Sample, not live</span></div>
-<a class="now-body" href="https://open.spotify.com/user/ibaldie" rel="noopener" data-link>
-<span class="cover" aria-hidden="true"><span class="cover-art" data-cover><i class="c-sky"></i><i class="c-sun"></i><i class="c-road"></i></span></span>
-<span class="now-meta"><span class="now-title" data-title>{html.escape(s_["title"])}</span><span class="now-artist" data-artist>{html.escape(s_["artist"])}</span><span class="now-album" data-album>{html.escape(s_["album"])}</span></span>
-<span class="pulse" aria-hidden="true"><i></i><i></i><i></i></span>
+    profile = NOW_PLAYING["profile"]
+    return f"""<aside class="now" id="now-playing" aria-label="Spotify" data-live="{live}" data-state="listen" data-endpoint="{NOW_PLAYING['endpoint']}">
+<div class="now-top"><span class="kicker">Spotify</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+<a class="now-body" href="{profile}" rel="noopener" data-link hidden>
+<span class="cover" aria-hidden="true"><span class="cover-art" data-cover></span></span>
+<span class="now-meta"><span class="now-title" data-title></span><span class="now-artist" data-artist></span><span class="now-album" data-album></span></span>
 </a>
+<div class="playlists" data-playlists hidden></div>
+<a class="listen" data-listen href="{profile}" rel="noopener">Listen on Spotify</a>
 </aside>"""
+
+def news_section():
+    items = sorted((n for n in NEWS if n.get("url") and n.get("title")), key=lambda n: n.get("date") or "", reverse=True)
+    if not items:
+        return ""
+    def fmt(iso):
+        try:
+            d = date.fromisoformat(iso)
+            return f"{d.day} {d.strftime('%b')} {d.year}"
+        except Exception:
+            return iso
+    rows = []
+    for n in items:
+        when = html.escape(" · ".join(x for x in (n.get("source"), fmt(n.get("date") or "")) if x))
+        title = html.escape(n["title"])
+        url = html.escape(n["url"])
+        rows.append(f'<li><a href="{url}" rel="noopener"><span class="when">{when}</span><span class="ttl">{title}</span></a></li>')
+    inner = "".join(rows)
+    return f'<section class="news" aria-label="Recently"><h2>Recently</h2><ol>{inner}</ol></section>'
 
 def home_page():
     title = "Liam Baldwin"
@@ -160,6 +190,7 @@ def home_page():
 <p class="copy">© 2026 Liam Baldwin</p>
 </div>
 </footer>
+{news_section()}
 </div>
 {live_js if NOW_PLAYING["live"] else ""}
 </body>

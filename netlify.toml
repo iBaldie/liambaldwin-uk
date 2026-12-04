@@ -10,6 +10,11 @@
   to = "/.netlify/functions/now-playing"
   status = 200
 
+[[redirects]]
+  from = "/api/spotify-playlists"
+  to = "/.netlify/functions/spotify-playlists"
+  status = 200
+
 [[headers]]
   for = "/*"
   [headers.values]
