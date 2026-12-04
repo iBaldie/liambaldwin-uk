@@ -1,0 +1,1 @@
+Official Gelato wordmark+symbol, downloaded 4 Dec 2026 from https://a.storyblok.com/f/165154/261x55/ecf04f407f/gelato_logo_black.svg (Gelato’s Storyblok CDN, same file the gelato.com site uses). The news tile uses only the symbol path from this SVG, on white.

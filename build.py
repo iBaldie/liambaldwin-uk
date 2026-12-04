@@ -56,7 +56,9 @@ NEWS = [
         "source": "Gelato",
         "date": "2026-11-20",
         "url": "https://www.gelato.com/connect/blog/ai-printing-industry-gelatoconnect-skills",
-        "image": "https://www.gelato.com/hubfs/Email%20hero%2c%20on-demand%201120%C3%97420@2x.png",
+        # Official Gelato symbol from tools/brand/gelato_logo_black.svg (Storyblok CDN).
+        # The article's OG is a wide 1120x420 email banner that crops poorly to the 80px tile.
+        "logo": True,
     },
     {
         "id": "printweek-mail",
@@ -438,6 +440,52 @@ def fetch_news_image(n):
             last = e
     raise last if last else ValueError("no image")
 
+
+GELATO_MARK = "tools/brand/gelato-mark.png"
+
+
+def is_letter_fallback(path, source):
+    """True if path is (or is extremely close to) the litho-dot letter placeholder."""
+    if not (os.path.exists(path) and os.path.getsize(path) > 0):
+        return False
+    import tempfile
+    fd, probe = tempfile.mkstemp(suffix=".webp")
+    os.close(fd)
+    try:
+        make_fallback(source or "News", probe)
+        a = Image.open(path).convert("RGB").resize((80, 80), Image.Resampling.BILINEAR)
+        b = Image.open(probe).convert("RGB").resize((80, 80), Image.Resampling.BILINEAR)
+        err = (
+            sum(abs(pa - pb) for pa, pb in zip(a.tobytes(), b.tobytes()))
+            / float(80 * 80 * 3)
+        )
+        return err < 12
+    finally:
+        try:
+            os.remove(probe)
+        except OSError:
+            pass
+
+def make_brand_logo_thumb(n, path):
+    """Official source logo on a white tile, for when an article has no usable OG image."""
+    source = (n.get("source") or "").strip().lower()
+    if source != "gelato" or not os.path.exists(GELATO_MARK):
+        return False
+    mark = Image.open(GELATO_MARK).convert("RGBA")
+    bbox = mark.getbbox() or mark.split()[-1].getbbox()
+    if bbox:
+        mark = mark.crop(bbox)
+    size = NEWS_THUMB_PX
+    inner = int(round(size * 0.60))
+    mark = mark.resize((inner, inner), Image.Resampling.LANCZOS)
+    tile = Image.new("RGB", (size, size), (255, 255, 255))
+    x = (size - inner) // 2
+    y = (size - inner) // 2
+    tile.paste(mark, (x, y), mark)
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    tile.save(path, "WEBP", quality=90, method=6)
+    return True
+
 def prepare_news_thumbs():
     os.makedirs(NEWS_THUMB_DIR, exist_ok=True)
     # drop leftover thumbs from earlier slug schemes
@@ -451,7 +499,11 @@ def prepare_news_thumbs():
         wanted.add(os.path.basename(dest))
         kind, detail = "fallback", ""
         try:
-            if n["url"].startswith("/loupe"):
+            if n.get("logo"):
+                if not make_brand_logo_thumb(n, dest):
+                    raise ValueError("official source logo missing")
+                kind, detail = "logo", "official %s logo" % (n.get("source") or "source")
+            elif n["url"].startswith("/loupe"):
                 make_loupe_thumb(dest)
                 kind, detail = "icon", "current Loupe icon"
             else:
@@ -462,18 +514,22 @@ def prepare_news_thumbs():
                 save_thumb(square_crop(im, focal), dest)
                 kind, detail = "og", src
         except Exception as e:
-            if os.path.exists(dest) and os.path.getsize(dest) > 0:
-                # Keep the last good file — some CDNs (Gelato especially) intermittently 403.
+            # Prefer a kept OG/editorial thumb over a logo; only use the official
+            # source mark when there is no good file, or the file is the letter placeholder.
+            src_name = n.get("source") or "News"
+            existing = os.path.exists(dest) and os.path.getsize(dest) > 0
+            if existing and not is_letter_fallback(dest, src_name):
                 kind, detail = n.get("thumb_kind") or "kept", "kept existing thumb (%s)" % e
-                # Infer kind from whether this was previously an OG/icon if possible: leave as kept;
-                # callers only need the path. Mark icon for /loupe, else if we had an image URL and
-                # the file isn't a freshly written fallback, call it og when the file predates this run.
                 if n["url"].startswith("/loupe"):
                     kind = "icon"
                 elif n.get("image"):
                     kind = "og"
+            elif make_brand_logo_thumb(n, dest):
+                kind, detail = "logo", "official %s logo (OG unavailable: %s)" % (n.get("source") or "source", e)
+            elif existing:
+                kind, detail = n.get("thumb_kind") or "kept", "kept existing thumb (%s)" % e
             else:
-                make_fallback(n.get("source") or "News", dest)
+                make_fallback(src_name, dest)
                 kind, detail = "fallback", str(e)
         n["thumb"] = "/assets/img/news/" + slug + ".webp"
         n["thumb_kind"] = kind
