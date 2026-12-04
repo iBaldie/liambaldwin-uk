@@ -191,7 +191,7 @@ td:first-child{color:var(--ink)}
 
 /* ============ Demo cards: cropped sections of Loupe's real UI, rebuilt in code ============ */
 .demos{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
-.dcard{--ui-h:25rem;position:relative;display:flex;flex-direction:column;border-radius:24px;border:1px solid rgba(255,255,255,.085);background:linear-gradient(180deg,#101112 0%,#0b0b0c 100%);overflow:hidden;isolation:isolate;transition:border-color .5s var(--ease),box-shadow .5s var(--ease)}
+.dcard{--ui-h:27rem;position:relative;display:flex;flex-direction:column;border-radius:24px;border:1px solid rgba(255,255,255,.085);background:linear-gradient(180deg,#101112 0%,#0b0b0c 100%);overflow:hidden;isolation:isolate;transition:border-color .5s var(--ease),box-shadow .5s var(--ease)}
 .dcard:hover{border-color:rgba(255,255,255,.15);box-shadow:0 30px 70px -30px rgba(0,0,0,.8),0 0 60px -30px rgba(10,108,255,.35)}
 /* Standing fade rule: the UI dissolves into the card with a gradient mask, never a hard edge. */
 .dui{position:relative;height:var(--ui-h);padding:1.15rem 1.15rem 0;overflow:hidden;
@@ -282,7 +282,7 @@ section#demos>.wrap>.note{margin-top:1.6rem}
 .tb-title b{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tb-title small{font-size:8px;white-space:nowrap}
 .tb-sp{flex:1}
-.wbody{display:grid;grid-template-columns:3.6rem minmax(0,1fr);height:15.4rem}
+.wbody{display:grid;grid-template-columns:3.6rem minmax(0,1fr);height:19.4rem}
 .thumbs{display:flex;flex-direction:column;gap:6px;padding:8px 8px;background:#1b1f20;border-right:1px solid rgba(255,255,255,.05);overflow:hidden}
 .th{display:block;aspect-ratio:16/10;border-radius:3px;background:url(/assets/img/demo-page-rgb.webp) 0 0/230% auto;opacity:.75;box-shadow:0 0 0 1px rgba(255,255,255,.06);transition:opacity .3s,box-shadow .3s}
 .th.on{opacity:1;box-shadow:0 0 0 2px #0a6cff}
@@ -509,7 +509,7 @@ section#demos>.wrap>.note{margin-top:1.6rem}
 .cres.on{display:flex;animation:fadein .5s var(--ease) both}
 .cres .tiles{gap:5px}
 
-.dcard[data-demo="reports"],.dcard[data-demo="arrange"]{--ui-h:19.5rem}
+.dcard[data-demo="reports"],.dcard[data-demo="arrange"]{--ui-h:21.5rem}
 .plate.off .pn,.plate.off .pc,.plate.off .chip{opacity:.42}
 .plate .pn,.plate .pc,.plate .chip{transition:opacity .3s var(--ease)}
 
@@ -522,9 +522,9 @@ section#demos>.wrap>.note{margin-top:1.6rem}
   .panel{max-width:none}
   .dcard[data-demo="toolbar"]{--ui-h:21rem}
   .app>.pg{margin-top:0}
-  .dcard[data-demo="reports"]{--ui-h:19.5rem}
-  .dcard[data-demo="arrange"]{--ui-h:19.5rem}
-  .dcard[data-demo="compare"]{--ui-h:24rem}
+  .dcard[data-demo="reports"]{--ui-h:21rem}
+  .dcard[data-demo="arrange"]{--ui-h:21rem}
+  .dcard[data-demo="compare"]{--ui-h:22rem}
   .dcard[data-demo="callas"]{--ui-h:38rem}
   .dcard[data-demo="seps"]{--ui-h:41rem}
   .dcard[data-demo="boxes"]{--ui-h:38rem}
