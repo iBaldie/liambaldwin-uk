@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
-"""Generates the static pages. Run: python3 build.py  (outputs are committed; Netlify just serves the repo root)."""
-import os, html, json
+"""Generates the static pages. Run: python3 build.py  (outputs are committed; Netlify just serves the repo root).
+News thumbnails are downloaded or generated at build time (needs Pillow) and written to public/assets/img/news/.
+"""
+import os, html, json, re, io, math, urllib.parse, urllib.request, urllib.error
 from datetime import date
+from pathlib import Path
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
 SITE="https://liambaldwin.uk"
 DMG_URL="https://github.com/iBaldie/liambaldwin-uk/releases/download/loupe-v1.0.0/Loupe-1.0.0.dmg"
 DMG_BYTES="52,477,959"; DMG_SIZE="52.5 MB"
@@ -31,55 +35,72 @@ NOW_PLAYING = {
 # Press / articles. Hidden if empty. Newest first. Title and date taken from the page, not guessed.
 NEWS = [
     {
+        "id": "loupe",
         "title": "Loupe 1.0 for Mac is out",
         "source": "liambaldwin.uk",
         "date": "2026-12-04",
         "url": "/loupe/",
     },
     {
+        "id": "gelato-print-site",
         "title": "How Print Evolved got a new print site live in hours with GelatoConnect Skills",
         "source": "Gelato",
         "date": "2026-11-20",
         "url": "https://www.gelato.com/connect/blog/print-evolved-new-print-site-in-hours-with-ai",
+        # Verified page image; Gelato's CDN currently challenges automated fetches, so the build falls back.
+        "image": "https://www.gelato.com/hubfs/Print-Evolved-16x9.png",
     },
     {
+        "id": "gelato-ai-printing",
         "title": "AI in the printing industry: what three print shops built with GelatoConnect Skills in two weeks",
         "source": "Gelato",
         "date": "2026-11-20",
         "url": "https://www.gelato.com/connect/blog/ai-printing-industry-gelatoconnect-skills",
+        "image": "https://www.gelato.com/hubfs/Email%20hero%2c%20on-demand%201120%C3%97420@2x.png",
     },
     {
+        "id": "printweek-mail",
         "title": "Print Evolved transforms its mail fulfilment operations",
         "source": "Printweek",
         "date": "2026-03-30",
         "url": "https://www.printweek.com/content/news/print-evolved-transforms-its-mail-fulfilment-operations",
+        "image": "https://www.printweek.com/media/a25g3uz2/liam-adam-1-print-evolved.jpg?rxy=0.2279697663947077,0.22657781079117703&width=1002&height=564&v=1dcb55726f64c10",
     },
     {
+        "id": "digital-printer-mail",
         "title": "Print Evolved launches mail fulfilment centre with Quadient partnership",
         "source": "Digital Printer",
         "date": "2026-03-10",
         "url": "https://www.digitalprintermag.co.uk/news/129742/print-evolved-launches-mail-fulfilment-centre-with-quadient-partnership/",
+        "image": "https://www.digitalprintermag.co.uk/wp-content/uploads/The-Print-Evolved-fulfilment-facility-from-Quadient.png",
     },
     {
+        "id": "print-monthly-mail",
         "title": "Print Evolved and Quadient launch new intelligent mail fulfilment centre",
         "source": "Print Monthly",
         "date": "2026-03-05",
         "url": "https://www.printmonthly.co.uk/news/kit-consumables/print-evolved-and-quadient-launch-new-intelligent-mail-fulfilment-centre/",
+        "image": "https://www.printmonthly.co.uk/wp-content/uploads/2026/03/KIT-CON_evolved-main.jpg",
     },
     {
+        "id": "printweek-kingsline",
         "title": "60 seconds with Kingsline",
         "source": "Printweek",
         "date": "2015-06-29",
         "url": "https://www.printweek.com/content/features/60-seconds-with-kingsline",
+        "image": "https://www.printweek.com/media/op1lpjnf/comm-kingsline-staff-lineup.jpg?width=1002&height=564&v=1d9e8375fc06570",
     },
     {
+        "id": "digital-printer-awards",
         "title": "The Digital Printer Awards honour the best of digital print",
         "source": "Digital Printer",
         "date": "2013-10-04",
         "url": "https://www.digitalprintermag.co.uk/news/31030/the-digital-printer-awards-honour-the-best-of-digital-print/",
         "award": "Supreme Winner",
+        # No usable article hero (no og:image; the page image is a wide logo). Fallback is used.
     },
 ]
+
 # About: not part of the chosen design. If wanted later it must come from Liam's confirmed public LinkedIn only.
 
 REG='<svg class="reg {c}" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><circle cx="17" cy="17" r="8"/><path d="M17 1v32M1 17h32"/></svg>'
@@ -156,6 +177,317 @@ def now_playing():
 <a class="listen" data-listen href="{profile}" rel="noopener">Listen on Spotify</a>
 </aside>"""
 
+
+# ---------------- News thumbnails (downloaded at build time, self-hosted WebP) ----------------
+NEWS_THUMB_DIR = "public/assets/img/news"
+NEWS_THUMB_PX = 160
+NEWS_FETCH_UA = (
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
+)
+LOUPE_ICON = "public/assets/img/loupe-icon.webp"
+INTER_FONT = "/usr/share/fonts/truetype/sand-box/google/Inter/Inter-VariableFont_opsz,wght.ttf"
+COVER_BG = (20, 17, 14)  # #14110e, same as .cover
+SOURCE_MARK = {
+    "gelato": "G",
+    "printweek": "PW",
+    "liambaldwin.uk": "LB",
+    "digital printer": "DP",
+    "print monthly": "PM",
+}
+SKIP_IMAGE_HOSTS = ("gravatar.com", "ggpht.com", "googleusercontent.com", "facebook.com", "fbcdn.net")
+
+def _slugify(s, n=48):
+    s = re.sub(r"[^a-z0-9]+", "-", (s or "").lower()).strip("-")
+    return s[:n].strip("-") or "item"
+
+def news_slug(n):
+    if n.get("id"):
+        return _slugify(f"{n.get('date') or 'undated'}-{n['id']}", 72)
+    return _slugify(f"{n.get('date') or 'undated'}-{n.get('source') or 'news'}-{n.get('title') or 'item'}", 72)
+
+def source_mark(source):
+    key = (source or "").strip().lower()
+    if key in SOURCE_MARK:
+        return SOURCE_MARK[key]
+    raw = re.sub(r"[^A-Za-z0-9 ]+", " ", (source or "")).strip()
+    parts = [p for p in raw.split() if p]
+    if not parts:
+        return "N"
+    if len(parts) == 1:
+        return parts[0][0].upper()
+    return "".join(p[0] for p in parts[:2]).upper()
+
+def _http_get(url, timeout=25, max_bytes=8_000_000, accept="text/html,image/*,*/*;q=0.8", referer=None):
+    headers = {
+        "User-Agent": NEWS_FETCH_UA,
+        "Accept": accept,
+        "Accept-Language": "en-GB,en;q=0.9",
+    }
+    if referer:
+        headers["Referer"] = referer
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        ctype = (r.headers.get("Content-Type") or "").split(";")[0].strip().lower()
+        data = r.read(max_bytes + 1)
+        final = r.geturl()
+    if len(data) > max_bytes:
+        raise ValueError("response too large")
+    return data, ctype, final
+
+def _abs_url(src, base):
+    return urllib.parse.urljoin(base, html.unescape(src.strip()))
+
+def _focal_from_url(url):
+    q = urllib.parse.parse_qs(urllib.parse.urlparse(url).query)
+    if "rxy" in q:
+        try:
+            parts = q["rxy"][0].split(",")
+            return float(parts[0]), float(parts[1])
+        except Exception:
+            return None
+    return None
+
+def _looks_like_image_url(u):
+    host = urllib.parse.urlparse(u).netloc.lower()
+    if any(h in host for h in SKIP_IMAGE_HOSTS):
+        return False
+    path = urllib.parse.urlparse(u).path.lower()
+    return bool(re.search(r"\.(jpe?g|png|webp|gif|avif)(?:$|\?)", path) or "media/" in path or "uploads/" in path or "hubfs" in path)
+
+def extract_og_image(page_html, base_url):
+    patterns = [
+        r'<meta[^>]+property=["\']og:image(?::secure_url|:url)?["\'][^>]+content=["\']([^"\']+)',
+        r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image(?::secure_url|:url)?["\']',
+        r'<meta[^>]+name=["\']twitter:image(?::src)?["\'][^>]+content=["\']([^"\']+)',
+        r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+name=["\']twitter:image(?::src)?["\']',
+    ]
+    candidates = []
+    for pat in patterns:
+        candidates.extend(re.findall(pat, page_html, re.I))
+    article_types = {"article", "newsarticle", "blogposting", "webpage", "imageobject"}
+    for block in re.findall(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', page_html, re.I | re.S):
+        try:
+            data = json.loads(block.strip())
+        except Exception:
+            continue
+        nodes = data if isinstance(data, list) else data.get("@graph", [data]) if isinstance(data, dict) else []
+        for node in nodes:
+            if not isinstance(node, dict):
+                continue
+            typ = node.get("@type")
+            typ = typ if isinstance(typ, str) else (typ[0] if isinstance(typ, list) and typ else "")
+            if typ.lower() not in article_types and typ.lower() not in {"reportagenewsarticle"}:
+                continue
+            for key in ("image", "primaryImageOfPage"):
+                val = node.get(key)
+                if isinstance(val, str):
+                    candidates.append(val)
+                elif isinstance(val, dict) and val.get("url"):
+                    candidates.append(val["url"])
+                elif isinstance(val, list):
+                    for it in val:
+                        if isinstance(it, str):
+                            candidates.append(it)
+                        elif isinstance(it, dict) and it.get("url"):
+                            candidates.append(it["url"])
+    seen, urls = set(), []
+    page_path = urllib.parse.urlparse(base_url).path.rstrip("/")
+    for c in candidates:
+        u = _abs_url(c, base_url)
+        if u in seen:
+            continue
+        seen.add(u)
+        if urllib.parse.urlparse(u).path.rstrip("/") == page_path:
+            continue
+        urls.append(u)
+    chosen = next((u for u in urls if _looks_like_image_url(u)), None)
+    if not chosen:
+        return None, None
+    return chosen, _focal_from_url(chosen)
+
+def decode_image(data):
+    im = Image.open(io.BytesIO(data))
+    im.load()
+    if im.mode in ("P", "RGBA", "LA"):
+        bg = Image.new("RGBA", im.size, COVER_BG + (255,))
+        im = Image.alpha_composite(bg, im.convert("RGBA")).convert("RGB")
+    else:
+        im = im.convert("RGB")
+    return im
+
+def reasonable_editorial(im):
+    w, h = im.size
+    if min(w, h) < 200:
+        return False
+    if max(w, h) / min(w, h) > 3.2:
+        return False
+    return True
+
+def square_crop(im, focal=None):
+    w, h = im.size
+    side = min(w, h)
+    if focal:
+        fx, fy = focal
+        left = int(round(fx * w - side / 2))
+        top = int(round(fy * h - side / 2))
+        left = max(0, min(left, w - side))
+        top = max(0, min(top, h - side))
+    else:
+        left = (w - side) // 2
+        top = (h - side) // 2
+    return im.crop((left, top, left + side, top + side))
+
+def save_thumb(im, path):
+    im = im.resize((NEWS_THUMB_PX, NEWS_THUMB_PX), Image.Resampling.LANCZOS)
+    im = im.filter(ImageFilter.UnsharpMask(radius=0.6, percent=80, threshold=2))
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    im.save(path, "WEBP", quality=82, method=6)
+    return path
+
+def make_fallback(source, path):
+    scale = 2
+    S = NEWS_THUMB_PX * scale
+    im = Image.new("RGB", (S, S), (8, 8, 8))
+    px = im.load()
+    layers = [
+        ((0, 163, 224), 22, 0.00, 0.00, 0.34),
+        ((228, 0, 124), 22, 8, 5, 0.26),
+        ((255, 209, 0), 22, 4, 11, 0.20),
+        ((90, 90, 88), 22, 11, 2, 0.16),
+    ]
+    radius = 2.6
+    for (col, spacing, ox, oy, op) in layers:
+        for y in range(-spacing, S + spacing, spacing):
+            for x in range(-spacing, S + spacing, spacing):
+                cx, cy = x + ox, y + oy
+                r2 = radius * radius
+                xmin, xmax = max(0, int(cx - radius - 1)), min(S, int(cx + radius + 2))
+                ymin, ymax = max(0, int(cy - radius - 1)), min(S, int(cy + radius + 2))
+                for py in range(ymin, ymax):
+                    for px_ in range(xmin, xmax):
+                        d2 = (px_ - cx) ** 2 + (py - cy) ** 2
+                        if d2 <= r2:
+                            a = op * max(0.0, 1.0 - (d2 ** 0.5) / (radius + 0.15))
+                            r, g, b = px[px_, py]
+                            px[px_, py] = (
+                                int(r + (col[0] - r) * a),
+                                int(g + (col[1] - g) * a),
+                                int(b + (col[2] - b) * a),
+                            )
+    mark = source_mark(source)
+    draw = ImageDraw.Draw(im)
+    font_size = 132 if len(mark) == 1 else 100
+    try:
+        font = ImageFont.truetype(INTER_FONT, font_size)
+    except Exception:
+        font = ImageFont.load_default()
+    bbox = draw.textbbox((0, 0), mark, font=font)
+    tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
+    x = (S - tw) / 2 - bbox[0]
+    y = (S - th) / 2 - bbox[1] - 4
+    draw.text((x, y), mark, font=font, fill=(232, 232, 226))
+    save_thumb(im, path)
+
+def make_loupe_thumb(path):
+    icon = Image.open(LOUPE_ICON).convert("RGBA")
+    bg = Image.new("RGBA", (NEWS_THUMB_PX, NEWS_THUMB_PX), COVER_BG + (255,))
+    icon = icon.resize((NEWS_THUMB_PX, NEWS_THUMB_PX), Image.Resampling.LANCZOS)
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    Image.alpha_composite(bg, icon).convert("RGB").save(path, "WEBP", quality=88, method=6)
+
+def _is_blocked_payload(data, ctype):
+    if not data:
+        return True
+    head = data[:80].lstrip().lower()
+    if head.startswith(b"<!doctype") or head.startswith(b"<html") or head.startswith(b"<head"):
+        return True
+    if ctype and "html" in ctype and not (ctype.startswith("image/")):
+        return True
+    return False
+
+def fetch_news_image(n):
+    """Return (bytes, focal, source_url). Prefers a verified image URL, then the article's og/hero."""
+    last = None
+    if n.get("image"):
+        try:
+            referer = n["url"] if str(n.get("url") or "").startswith("http") else None
+            data, ctype, final = _http_get(n["image"], accept="image/avif,image/webp,image/apng,image/*,*/*;q=0.8", referer=referer)
+            if _is_blocked_payload(data, ctype):
+                raise ValueError(f"image blocked ({ctype or 'unknown type'})")
+            return data, _focal_from_url(final) or _focal_from_url(n["image"]), final
+        except Exception as e:
+            last = e
+    url = n.get("url") or ""
+    if url.startswith("http://") or url.startswith("https://"):
+        try:
+            data, ctype, final = _http_get(url, accept="text/html,application/xhtml+xml;q=0.9,*/*;q=0.8")
+            if _is_blocked_payload(data, ctype) and not (ctype or "").startswith("text/html"):
+                raise ValueError(f"article blocked ({ctype})")
+            if (ctype or "").startswith("image/"):
+                return data, _focal_from_url(final), final
+            text = data.decode("utf-8", "replace")
+            img_url, focal = extract_og_image(text, final)
+            if not img_url:
+                raise ValueError("no og/hero image")
+            img, ictype, ifinal = _http_get(img_url, accept="image/avif,image/webp,image/apng,image/*,*/*;q=0.8", referer=final)
+            if _is_blocked_payload(img, ictype):
+                raise ValueError(f"image blocked ({ictype or 'unknown type'})")
+            return img, focal or _focal_from_url(ifinal) or _focal_from_url(img_url), ifinal
+        except Exception as e:
+            last = e
+    raise last if last else ValueError("no image")
+
+def prepare_news_thumbs():
+    os.makedirs(NEWS_THUMB_DIR, exist_ok=True)
+    # drop leftover thumbs from earlier slug schemes
+    wanted = set()
+    report = []
+    for n in NEWS:
+        if not n.get("url") or not n.get("title"):
+            continue
+        slug = news_slug(n)
+        dest = os.path.join(NEWS_THUMB_DIR, slug + ".webp")
+        wanted.add(os.path.basename(dest))
+        kind, detail = "fallback", ""
+        try:
+            if n["url"].startswith("/loupe"):
+                make_loupe_thumb(dest)
+                kind, detail = "icon", "current Loupe icon"
+            else:
+                data, focal, src = fetch_news_image(n)
+                im = decode_image(data)
+                if not reasonable_editorial(im):
+                    raise ValueError(f"not a usable editorial image ({im.size[0]}x{im.size[1]})")
+                save_thumb(square_crop(im, focal), dest)
+                kind, detail = "og", src
+        except Exception as e:
+            make_fallback(n.get("source") or "News", dest)
+            kind, detail = "fallback", str(e)
+        n["thumb"] = "/assets/img/news/" + slug + ".webp"
+        n["thumb_kind"] = kind
+        report.append((kind, n["thumb"], os.path.getsize(dest), n["title"], detail))
+    # clean stale files in the thumbs folder
+    for name in os.listdir(NEWS_THUMB_DIR):
+        if name.endswith(".webp") and name not in wanted:
+            os.remove(os.path.join(NEWS_THUMB_DIR, name))
+    print("news thumbs:")
+    for kind, path, size, title, detail in report:
+        print(f"  {kind:9} {path}  {size}B  {title}  ({detail})")
+    return report
+
+def news_thumb_markup(n, lazy=False):
+    src = n.get("thumb") or ""
+    if not src:
+        return ""
+    alt = html.escape(f"From {n.get('source') or 'the article'}")
+    extra = ' loading="lazy" decoding="async"' if lazy else ' decoding="async"'
+    return (
+        f'<span class="cover"><span class="cover-art">'
+        f'<img src="{html.escape(src)}" width="80" height="80" alt="{alt}"{extra}>'
+        f"</span></span>"
+    )
+
 def news_items():
     return sorted((n for n in NEWS if n.get("url") and n.get("title")), key=lambda n: n.get("date") or "", reverse=True)
 
@@ -184,9 +516,11 @@ def news_section():
     more = ""
     if len(items) > 1:
         more = '<a class="listen" href="/news/">All news <span aria-hidden="true">→</span></a>'
+    thumb = news_thumb_markup(n)
     return f"""<aside class="now news-card" aria-label="Recent news">
 <div class="now-top"><span class="kicker">Recent news</span></div>
 <a class="now-body" {href}>
+{thumb}
 <span class="now-meta"><span class="now-title">{title}</span><span class="now-artist">{source}</span><span class="now-album">{when}</span></span>
 </a>
 {more}
@@ -202,7 +536,8 @@ def news_list_markup(items):
             when = f'{when} <span class="award">{label}</span>'
         title = html.escape(n["title"])
         href = news_link_attrs(n["url"])
-        rows.append(f'<li><a {href}><span class="when">{when}</span><span class="ttl">{title}</span></a></li>')
+        thumb = news_thumb_markup(n, lazy=True)
+        rows.append(f'<li><a {href}>{thumb}<span class="news-copy"><span class="when">{when}</span><span class="ttl">{title}</span></span></a></li>')
     return "".join(rows)
 
 def news_page():
@@ -722,6 +1057,7 @@ nf = f'''
 
 def write(p,s):
     p="public/"+p; os.makedirs(os.path.dirname(p),exist_ok=True); open(p,"w").write(s)
+prepare_news_thumbs()
 write("index.html",home_page())
 write("news/index.html",news_page())
 write("loupe/index.html",dark_page("loupe/index.html","Loupe: a PDF viewer for print production, for Mac","Loupe is a macOS PDF viewer for print production: separations, ink coverage, page boxes, fonts and callas pdfToolbox preflight. Download version 1.0.0 for Apple silicon.",loupe,"loupe",extra_js="/assets/loupe.js"))
