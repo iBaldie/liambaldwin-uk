@@ -56,7 +56,7 @@
       var track = d.trackUrl || d.url;
       link.href = track && /^https:\/\/open\.spotify\.com\//.test(track) ? track : PROFILE;
       link.target = "_blank";
-      link.rel = "noopener";
+      link.rel = "noopener noreferrer";
     }
     if (d.albumArt && /^https:\/\//.test(d.albumArt)) {
       var art = q("[data-cover]");
@@ -83,7 +83,7 @@
       a.className = "pl";
       a.href = p.url;
       a.target = "_blank";
-      a.rel = "noopener";
+      a.rel = "noopener noreferrer";
       if (p.image && /^https:\/\//.test(p.image)) {
         var img = document.createElement("img");
         img.src = p.image;

@@ -793,35 +793,9 @@ def dark_page(path, title, desc, body, current="loupe", og="/assets/og-loupe.png
 """
 
 # ---------------- Loupe ----------------
-_CARD_ICO = {
-    "seps": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4.5" width="14" height="9.5" rx="1.4"/><path d="M5 16.2h14"/><path d="M5 19.5h14"/></svg>',
-    "ink": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.4" cy="10.4" r="5.6"/><path d="M14.6 14.6L19.2 19.2"/><path d="M10.4 8.2v4.4M8.2 10.4h4.4"/></svg>',
-    "boxes": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.8" y="4.2" width="16.4" height="15.6" rx="1.4"/><rect x="6.8" y="7.2" width="10.4" height="9.6" rx="0.8"/></svg>',
-    "fonts": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18.5L12 5.2l6 13.3"/><path d="M8.6 13.2h6.8"/></svg>',
-    "preflight": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.6" width="14" height="16.8" rx="2"/><path d="M8.4 9.6l2 2 4.2-4.2"/><path d="M8.4 16.2h7.2"/></svg>',
-    "reports": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.6h7.2L18.4 8v12.4H7z"/><path d="M14.2 3.6V8h4.2"/><path d="M9.4 12.6h5.4M9.4 16h3.8"/></svg>',
-    "swap": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.2 8.5H17l-2.4-2.4"/><path d="M16.8 15.5H7l2.4 2.4"/></svg>',
-    "convert": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.8" y="6.2" width="6.8" height="11.6" rx="1.2"/><rect x="13.4" y="6.2" width="6.8" height="11.6" rx="1.2"/><path d="M11.2 12h1.6"/></svg>',
-    "find": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.2" cy="10.2" r="5.4"/><path d="M14.2 14.2L19 19"/><path d="M10.2 8.4v3.6"/></svg>',
-    "pick": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.6 4.8l4.6 4.6-8.1 8.1-3.2.8.8-3.2z"/><path d="M13.2 6.2l4.6 4.6"/></svg>',
-}
-def feat(cls,title,text,icon):
-    ink = cls or "c"
-    return f'<div class="card ink-{ink}"><h3><span class="ico" aria-hidden="true">{_CARD_ICO[icon]}</span>{title}</h3><p>{text}</p></div>'
-features = "".join([
- feat("c","Separations","An output preview rendered by MuPDF into CMYK plus one channel for every spot colour, with overprint simulation. Each plate has its own toggle, and there are All, Process and Spots presets.","seps"),
- feat("m","Ink readout &amp; TAC","See the ink percentage of every plate under the pointer, the total ink, and the page’s maximum total area coverage against a limit you set (300 % by default), with over-limit areas optionally highlighted.","ink"),
- feat("y","Page boxes","Media, Crop, Bleed, Trim and Art boxes drawn in distinct colours with sizes in millimetres. Edit them in mm or drag them on the page, then save a copy. Saves are incremental, so the original bytes are untouched.","boxes"),
- feat("k","Fonts","Per page or whole document: font name, type, whether it is embedded, subset or missing, plus encoding, object number and the pages it is used on.","fonts"),
- feat("c","Preflight","Spot colours with their alternates, overprint use, image resolution (effective ppi), output intent and PDF/X version, rich black, hairlines, bleed and box sanity, RGB images and non-embedded fonts.","preflight"),
- feat("m","Reports","Export an HTML report, a paginated A4 PDF and a JSON file next to the PDF. The app also carries a small command-line helper, <code>ppvcli</code>.","reports"),
-])
-edit_cards = "".join([
- feat("c","Swap colour","Replace a spot or CMYK colour with another across the whole document or just one page. It also works for colours inside DeviceN spaces.","swap"),
- feat("m","Convert to CMYK","Convert RGB, grey and other colours to CMYK. Spot colours are kept by default, and neutral greys and black can come out as black only.","convert"),
- feat("y","Find &amp; replace text","For small fixes such as a typo or a date. If the embedded font is missing a character, Loupe adds it from the same font installed on your Mac, or the closest match, and tells you which one it used.","find"),
- feat("k","Pick &amp; recolour","Click an object on the page and change its fill or stroke colour.","pick"),
-])
+import sys
+sys.path.insert(0, str(Path(__file__).parent / 'tools'))
+from loupe_demos import demos_section
 
 loupe = f'''
 <section class="hero">
@@ -838,157 +812,10 @@ loupe = f'''
 <div class="actions">
 <a class="btn" href="{DMG_URL}" download>{DL_ICON}Download for Mac <small>1.0.0 &middot; {DMG_SIZE}</small></a>
 </div>
+<p class="hint">Won&rsquo;t open the first time? <a href="#first-launch">Here&rsquo;s the one-line fix</a></p>
 </section>
 
-<section class="section" id="features">
-<div class="litho" aria-hidden="true"><span class="dots c"></span><span class="dots y"></span></div>
-<div class="wrap">
-<div class="section-head reveal"><h2>See what the printer will see</h2>
-<p>Loupe is a native macOS app built with SwiftUI. PDFKit draws the normal view, and MuPDF does the print-accurate work.</p></div>
-<div class="cards reveal">{features}</div>
-</div>
-</section>
-
-<section class="section" id="demos">
-<div class="wrap">
-<div class="section-head reveal"><h2>Inside the app</h2>
-<p>Generated from Loupe&rsquo;s real UI &mdash; the toolbar, inspector and canvas, not screenshots.</p></div>
-<div class="demos">
-
-<article class="demo reveal" data-demo="toolbar">
-<h3>Toolbar</h3>
-<p>Previous Page, Next Page, zoom, Fit Page, Output Preview, Page Boxes and Inspector.</p>
-<div class="stage" aria-hidden="true">
-  <div class="win">
-    <div class="tb">
-      <span class="cluster"><i class="ico chev-up"></i><i class="ico chev-dn"></i><em class="pg">1 / 8</em></span>
-      <span class="cluster"><i class="ico minus"></i><em class="zm">100%</em><i class="ico plus"></i></span>
-      <span class="cluster grow">
-        <b>Fit Page</b>
-        <b class="op">Output Preview</b>
-        <b class="bx">Page Boxes</b>
-        <b class="on">Inspector</b>
-      </span>
-    </div>
-    <div class="body">
-      <div class="paper scene"><span class="pl c"></span><span class="pl m"></span><span class="pl y"></span><span class="pl k"></span></div>
-    </div>
-  </div>
-</div>
-</article>
-
-<article class="demo reveal" data-demo="ink">
-<h3>Ink readout</h3>
-<p>Move the pointer over the page to read ink percentages.</p>
-<div class="stage" aria-hidden="true">
-  <div class="win">
-    <div class="tb"><span class="cluster"><em>1 / 8</em></span><span class="cluster grow"><b class="on">Inspector</b></span></div>
-    <div class="body ink-body">
-      <div class="paper scene"><span class="pl c"></span><span class="pl m"></span><span class="pl y"></span><span class="pl k"></span>
-        <span class="glass"><span class="glass-in"></span></span>
-      </div>
-      <div class="pill">
-        <span class="xy">x 28.4 &nbsp; y 31.2 mm</span>
-        <span class="sw c"></span>C <em data-ink="C">18</em>%
-        <span class="sw m"></span>M <em data-ink="M">42</em>%
-        <span class="sw y"></span>Y <em data-ink="Y">55</em>%
-        <span class="sw k"></span>K <em data-ink="K">4</em>%
-        <strong>TAC <em data-ink="T">119</em>%</strong>
-        <span class="flag">Example</span>
-      </div>
-    </div>
-  </div>
-</div>
-</article>
-
-<article class="demo reveal" data-demo="seps">
-<h3>Separations</h3>
-<p>Each plate has its own toggle, and there are All, Process and Spots presets.</p>
-<div class="stage" aria-hidden="true">
-  <div class="win">
-    <div class="tb"><span class="cluster"><em>1 / 8</em></span><span class="cluster grow"><b class="on op">Output Preview</b><b class="on">Inspector</b></span></div>
-    <div class="body with-side">
-      <div class="paper scene seps-page"><span class="pl c"></span><span class="pl m"></span><span class="pl y"></span><span class="pl k"></span></div>
-      <aside class="insp">
-        <div class="insp-title">Separations</div>
-        <div class="presets"><b class="all on">All</b><b class="proc">Process</b><b class="spots">Spots</b></div>
-        <ul class="plates">
-          <li data-plate="c" class="on"><i class="sw c"></i><span>Cyan</span><em>Process</em><b></b></li>
-          <li data-plate="m" class="on"><i class="sw m"></i><span>Magenta</span><em>Process</em><b></b></li>
-          <li data-plate="y" class="on"><i class="sw y"></i><span>Yellow</span><em>Process</em><b></b></li>
-          <li data-plate="k" class="on"><i class="sw k"></i><span>Black</span><em>Process</em><b></b></li>
-        </ul>
-      </aside>
-    </div>
-  </div>
-</div>
-</article>
-
-<article class="demo reveal" data-demo="boxes">
-<h3>Page Boxes</h3>
-<p>Media, Crop, Bleed, Trim and Art boxes drawn in distinct colours with sizes in millimetres.</p>
-<div class="stage" aria-hidden="true">
-  <div class="win">
-    <div class="tb"><span class="cluster"><em>1 / 8</em></span><span class="cluster grow"><b class="on bx">Page Boxes</b><b class="on">Inspector</b></span></div>
-    <div class="body">
-      <div class="paper scene boxes-page">
-        <span class="box media"><label>Media &nbsp; 303 &times; 216 mm</label></span>
-        <span class="box bleed"><label>Bleed &nbsp; 303 &times; 216 mm</label></span>
-        <span class="box crop"><label>Crop &nbsp; 297 &times; 210 mm</label></span>
-        <span class="box trim"><label>Trim &nbsp; 297 &times; 210 mm</label></span>
-        <span class="box art"><label>Art &nbsp; 287 &times; 200 mm</label></span>
-      </div>
-    </div>
-  </div>
-</div>
-</article>
-
-<article class="demo reveal preview-on" data-demo="output">
-<h3>Output Preview</h3>
-<p>Output preview: separations + overprint simulation (MuPDF)</p>
-<div class="stage" aria-hidden="true">
-  <div class="win">
-    <div class="tb"><span class="cluster"><em>1 / 8</em></span><span class="cluster grow"><b class="op">Output Preview</b></span></div>
-    <div class="body">
-      <div class="paper scene out-page">
-        <span class="pl c"></span><span class="pl m"></span><span class="pl y"></span><span class="pl k"></span>
-        <span class="type">SOLID</span>
-      </div>
-      <div class="pill"><span class="flag">Output preview</span></div>
-    </div>
-  </div>
-</div>
-</article>
-
-<article class="demo reveal done" data-demo="callas">
-<h3>Callas</h3>
-<p>Run a profile, then read Errors, Warnings, Info and Fixes applied.</p>
-<div class="stage" aria-hidden="true">
-  <div class="win">
-    <div class="tb"><span class="cluster"><em>1 / 8</em></span><span class="cluster grow"><b class="on">Inspector</b></span></div>
-    <div class="body callas-body">
-      <aside class="insp wide">
-        <div class="insp-title">Callas</div>
-        <div class="runbar"><button type="button" tabindex="-1" class="run">Run</button><span class="status">Ready</span></div>
-        <div class="bar"><i></i></div>
-        <div class="results">
-          <div class="insp-title">Results</div>
-          <div class="pills"><span class="pe">Errors 0</span><span class="pw">Warnings 2</span><span class="pi">Info 1</span></div>
-          <ul class="findings">
-            <li class="w"><b>Warning</b> No output intent (no destination profile / print condition).</li>
-            <li class="w"><b>Warning</b> No TrimBox (defaults to CropBox).</li>
-            <li class="i"><b>Info</b> No PDF/X version declared (PDF 1.7).</li>
-          </ul>
-        </div>
-      </aside>
-    </div>
-  </div>
-</div>
-</article>
-
-</div>
-</div>
-</section>
+{demos_section()}
 
 <section class="section" id="keys">
 <div class="wrap">
@@ -1010,58 +837,6 @@ loupe = f'''
 <div class="keyrow"><span>Run a pdfToolbox profile</span><kbd class="combo"><kbd class="key">&#8997;</kbd><kbd class="key">&#8984;</kbd><kbd class="key">R</kbd></kbd></div>
 <div class="keyrow"><span>Export preflight report</span><kbd class="combo"><kbd class="key">&#8679;</kbd><kbd class="key">&#8984;</kbd><kbd class="key">E</kbd></kbd></div>
 </div>
-</div>
-</section>
-
-<section class="section" id="callas">
-<div class="litho" aria-hidden="true"><span class="dots m"></span></div>
-<div class="wrap split">
-<div class="reveal">
-<h2>callas pdfToolbox, built in</h2>
-<p class="lede" style="margin-top:1rem;color:var(--dim)">Run your pdfToolbox profiles from the Callas tab and see the result straight away.</p>
-</div>
-<div class="reveal">
-<ul class="ticks">
-<li>Open <code>.kfpx</code> files or scan a folder. They are organised by type (profiles, fixups, process plans), by folder, or into your own groups.</li>
-<li>Profiles run as checks and produce a report. Fixups and pdfToolbox 16 process plans produce a new PDF, which opens in its own window next to the original for a before and after view.</li>
-<li>If a profile asks for variables, Loupe asks you for the values before it runs.</li>
-<li>If a plan stops or skips a step, Loupe says which step and why.</li>
-<li>The original is never changed. Results are written beside it, or to an output folder you choose.</li>
-</ul>
-<p class="note"><strong>You need your own pdfToolbox.</strong> callas pdfToolbox is a separate commercial product from callas software. It is not included with Loupe. Loupe finds an installed pdfToolbox command-line tool and needs a valid pdfToolbox licence to run profiles and fixups. Everything else in Loupe works without it.</p>
-</div>
-</div>
-</section>
-
-<section class="section" id="edit">
-<div class="wrap">
-<div class="section-head reveal"><h2>Small fixes, safely</h2>
-<p>The Edit tab handles quick corrections without a round trip to the design app. Edits are queued and replayed from the original file, never applied in place.</p></div>
-<div class="cards four reveal">{edit_cards}</div>
-<div class="split" style="margin-top:2.5rem;align-items:center">
-<div class="demo reveal" data-demo="compare" style="margin:0">
-<div class="stage" aria-hidden="true">
-  <div class="win compare-win">
-    <div class="tb"><span class="cluster"><strong>Before / after</strong></span></div>
-    <div class="body compare-body">
-      <div class="pane"><em>Original (unchanged)</em><div class="paper scene small"><span class="pl c"></span><span class="pl m"></span><span class="pl y"></span><span class="pl k"></span><span class="swatch old"></span></div></div>
-      <div class="pane"><em>Edited (preview)</em><div class="paper scene small"><span class="pl c"></span><span class="pl m"></span><span class="pl y"></span><span class="pl k"></span><span class="swatch new"></span><i class="outline"></i></div></div>
-    </div>
-    <ul class="summary">
-      <li>Visible changes on 1 page: 1</li>
-      <li>Page boxes unchanged.</li>
-      <li>Output intent and PDF/X unchanged.</li>
-      <li>Changed area on page 1: 24.0 &times; 8.0 mm (3.2% of the page), outlined in pink.</li>
-    </ul>
-  </div>
-</div>
-</div>
-<div class="reveal">
-<h3 style="font-weight:500;font-size:1.5rem;letter-spacing:-.03em">Preview &amp; compare before you save</h3>
-<p style="color:var(--dim);margin-top:.7rem">A before and after sheet shows the original and the edited page side by side with the changed area outlined, and lists what changed: visible changes, new plates, whether page boxes, output intent and PDF/X are unchanged, and the file size.</p>
-<p style="color:var(--dim);margin-top:.7rem">Everything is saved with <b>Save As&hellip;</b> into a new file. The original PDF is never changed.</p>
-<p class="fine" style="margin-top:.8rem">Also in the app: an Arrange sidebar to reorder, rotate, delete and insert pages from other PDFs, also saved as a new file.</p>
-</div></div>
 </div>
 </section>
 
@@ -1091,13 +866,15 @@ loupe = f'''
 
 <div id="first-launch" class="reveal" style="margin-top:3.2rem">
 <h3 style="font-weight:500;font-size:1.4rem;letter-spacing:-.03em">First launch</h3>
-<p style="color:var(--dim);max-width:46rem;margin-top:.7rem">Loupe is not notarised by Apple, so macOS will warn you the first time you open it. This is expected. To open it:</p>
+<p style="color:var(--dim);max-width:46rem;margin-top:.7rem">Loupe is not notarised by Apple, so after a web download macOS shows a &ldquo;Loupe&rdquo; Not Opened message saying Apple could not verify it. This is expected. To open it:</p>
 <ol class="steps" style="max-width:46rem">
 <li>Open the disk image and drag <b>Loupe</b> into your <b>Applications</b> folder.</li>
-<li>In Applications, <b>right-click</b> (or Control-click) Loupe and choose <b>Open</b>, then click <b>Open</b> in the dialog.</li>
-<li>If macOS only offers Done or Move to Bin, open <b>System Settings &rarr; Privacy &amp; Security</b>, scroll to the message about Loupe and click <b>Open Anyway</b>.</li>
+<li>Open <b>Terminal</b> (Applications &rarr; Utilities), paste this command and press Return:
+<div class="cmd"><code id="quarantine-cmd">xattr -dr com.apple.quarantine /Applications/Loupe.app</code><button type="button" class="copy" hidden aria-label="Copy the command">Copy</button><span class="copied" role="status" aria-live="polite"></span></div></li>
+<li>Open <b>Loupe</b> from Applications.</li>
 </ol>
-<p class="fine" style="margin-top:1rem">You only need to do this once. Only open software you trust: check the checksum above against the file you downloaded.</p>
+<p style="color:var(--dim);max-width:46rem;margin-top:1.1rem"><b style="color:var(--ink);font-weight:500">Prefer not to use Terminal?</b> Open Loupe once and click Done, then open <b>System Settings &rarr; Privacy &amp; Security</b>, scroll to the message about Loupe and click <b>Open Anyway</b>.</p>
+<p class="fine" style="margin-top:1rem;max-width:46rem">The command removes the quarantine flag macOS puts on downloaded files, so Loupe opens normally. You only need to do this once. Only run it on software you trust: check the checksum above against the file you downloaded.</p>
 </div>
 </div>
 </section>
@@ -1151,7 +928,31 @@ nf = f'''
 </section>
 '''
 
+import re as _re
+EXT_LINKS_CHANGED = 0
+_A_TAG = _re.compile(r"<a\b([^>]*?)>", _re.I | _re.S)
+def _externalise_tag(m):
+    """Every link to another host opens in a new tab with rel=noopener noreferrer. Internal links are left alone."""
+    global EXT_LINKS_CHANGED
+    attrs = m.group(1)
+    h = _re.search(r'\bhref\s*=\s*"(https?://([^/"?#:]+)[^"]*)"', attrs, _re.I)
+    if not h or h.group(2).lower().removeprefix("www.") == "liambaldwin.uk" or _re.search(r'\sdownload\b', attrs, _re.I):
+        return m.group(0)  # internal links and file downloads (the DMG button) are left alone
+    new = attrs
+    t = _re.search(r'\starget\s*=\s*"[^"]*"', new, _re.I)
+    if t: new = new.replace(t.group(0), ' target="_blank"')
+    else: new += ' target="_blank"'
+    r = _re.search(r'\srel\s*=\s*"([^"]*)"', new, _re.I)
+    toks = r.group(1).split() if r else []
+    for tk in ("noopener", "noreferrer"):
+        if tk not in toks: toks.append(tk)
+    if r: new = new.replace(r.group(0), ' rel="%s"' % " ".join(toks))
+    else: new += ' rel="%s"' % " ".join(toks)
+    if new != attrs: EXT_LINKS_CHANGED += 1
+    return "<a" + new + ">"
+
 def write(p,s):
+    if p.endswith(".html"): s = _A_TAG.sub(_externalise_tag, s)
     p="public/"+p; os.makedirs(os.path.dirname(p),exist_ok=True); open(p,"w").write(s)
 prepare_news_thumbs()
 write("index.html",home_page())
@@ -1159,4 +960,4 @@ write("news/index.html",news_page())
 write("loupe/index.html",dark_page("loupe/index.html","Loupe: a PDF viewer for print production, for Mac","Loupe is a macOS PDF viewer for print production: separations, ink coverage, page boxes, fonts and callas pdfToolbox preflight. Download version 1.0.0 for Apple silicon.",loupe,"loupe",extra_js="/assets/loupe.js"))
 write("loupe/licences/index.html",dark_page("loupe/licences/index.html","Loupe licences & credits","Licences and credits for Loupe, including MuPDF (AGPL-3.0) and the other bundled libraries.",lic,"lic",extra_js="/assets/loupe.js"))
 write("404.html",dark_page("404.html","Page not found","Page not found.",nf,""))
-print("ok")
+print("ok; external links set to new tab:", EXT_LINKS_CHANGED)

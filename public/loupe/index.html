@@ -46,155 +46,131 @@
 <div class="actions">
 <a class="btn" href="https://github.com/iBaldie/liambaldwin-uk/releases/download/loupe-v1.0.0/Loupe-1.0.0.dmg" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>Download for Mac <small>1.0.0 &middot; 50.4 MB</small></a>
 </div>
-</section>
-
-<section class="section" id="features">
-<div class="litho" aria-hidden="true"><span class="dots c"></span><span class="dots y"></span></div>
-<div class="wrap">
-<div class="section-head reveal"><h2>See what the printer will see</h2>
-<p>Loupe is a native macOS app built with SwiftUI. PDFKit draws the normal view, and MuPDF does the print-accurate work.</p></div>
-<div class="cards reveal"><div class="card ink-c"><h3><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4.5" width="14" height="9.5" rx="1.4"/><path d="M5 16.2h14"/><path d="M5 19.5h14"/></svg></span>Separations</h3><p>An output preview rendered by MuPDF into CMYK plus one channel for every spot colour, with overprint simulation. Each plate has its own toggle, and there are All, Process and Spots presets.</p></div><div class="card ink-m"><h3><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.4" cy="10.4" r="5.6"/><path d="M14.6 14.6L19.2 19.2"/><path d="M10.4 8.2v4.4M8.2 10.4h4.4"/></svg></span>Ink readout &amp; TAC</h3><p>See the ink percentage of every plate under the pointer, the total ink, and the page’s maximum total area coverage against a limit you set (300 % by default), with over-limit areas optionally highlighted.</p></div><div class="card ink-y"><h3><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.8" y="4.2" width="16.4" height="15.6" rx="1.4"/><rect x="6.8" y="7.2" width="10.4" height="9.6" rx="0.8"/></svg></span>Page boxes</h3><p>Media, Crop, Bleed, Trim and Art boxes drawn in distinct colours with sizes in millimetres. Edit them in mm or drag them on the page, then save a copy. Saves are incremental, so the original bytes are untouched.</p></div><div class="card ink-k"><h3><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18.5L12 5.2l6 13.3"/><path d="M8.6 13.2h6.8"/></svg></span>Fonts</h3><p>Per page or whole document: font name, type, whether it is embedded, subset or missing, plus encoding, object number and the pages it is used on.</p></div><div class="card ink-c"><h3><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.6" width="14" height="16.8" rx="2"/><path d="M8.4 9.6l2 2 4.2-4.2"/><path d="M8.4 16.2h7.2"/></svg></span>Preflight</h3><p>Spot colours with their alternates, overprint use, image resolution (effective ppi), output intent and PDF/X version, rich black, hairlines, bleed and box sanity, RGB images and non-embedded fonts.</p></div><div class="card ink-m"><h3><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.6h7.2L18.4 8v12.4H7z"/><path d="M14.2 3.6V8h4.2"/><path d="M9.4 12.6h5.4M9.4 16h3.8"/></svg></span>Reports</h3><p>Export an HTML report, a paginated A4 PDF and a JSON file next to the PDF. The app also carries a small command-line helper, <code>ppvcli</code>.</p></div></div>
-</div>
+<p class="hint">Won&rsquo;t open the first time? <a href="#first-launch">Here&rsquo;s the one-line fix</a></p>
 </section>
 
 <section class="section" id="demos">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-sideL" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="2.2"/><path d="M6 3v10"/></symbol>
+<symbol id="i-sideR" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="2.2"/><path d="M10 3v10"/></symbol>
+<symbol id="i-doc" viewBox="0 0 16 16"><path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3"/></symbol>
+<symbol id="i-stack" viewBox="0 0 16 16"><rect x="3" y="5" width="10" height="8" rx="1.5"/><path d="M5 3h6"/></symbol>
+<symbol id="i-book" viewBox="0 0 16 16"><path d="M2 4h5.5v9H2zM8.5 4H14v9H8.5z"/></symbol>
+<symbol id="i-two" viewBox="0 0 16 16"><rect x="2.5" y="3" width="4.5" height="10" rx="1"/><rect x="9" y="3" width="4.5" height="10" rx="1"/></symbol>
+<symbol id="i-grid" viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1"/><rect x="9" y="9" width="4.5" height="4.5" rx="1"/></symbol>
+<symbol id="i-minus" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.6"/><path d="M5 7h4M10.4 10.4L14 14"/></symbol>
+<symbol id="i-plus" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.6"/><path d="M5 7h4M7 5v4M10.4 10.4L14 14"/></symbol>
+<symbol id="i-fit" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.6"/><path d="M5.3 5.3h3.4v3.4H5.3zM10.4 10.4L14 14"/></symbol>
+<symbol id="i-up" viewBox="0 0 16 16"><path d="M4 10l4-4 4 4"/></symbol>
+<symbol id="i-dn" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></symbol>
+<symbol id="i-half" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.4"/><path d="M8 2.6a5.4 5.4 0 0 1 0 10.8z" fill="currentColor"/></symbol>
+<symbol id="i-boxes" viewBox="0 0 16 16"><rect x="2.5" y="3" width="11" height="10" rx="1.6" stroke-dasharray="2 1.6"/><rect x="5" y="5.4" width="6" height="5.2" rx=".8"/></symbol>
+<symbol id="i-crop" viewBox="0 0 16 16"><path d="M5 2v9h9M2 5h9v9"/></symbol>
+<symbol id="i-layers" viewBox="0 0 16 16"><path d="M8 2.2l5.8 3L8 8.2l-5.8-3zM2.2 8L8 11l5.8-3M2.2 10.8L8 13.8l5.8-3"/></symbol>
+<symbol id="i-drop" viewBox="0 0 16 16"><path d="M8 2.2s4 4.4 4 7a4 4 0 0 1-8 0c0-2.6 4-7 4-7z"/></symbol>
+<symbol id="i-cross" viewBox="0 0 16 16"><circle cx="8" cy="8" r="4.6"/><path d="M8 1.6v3M8 11.4v3M1.6 8h3M11.4 8h3"/></symbol>
+<symbol id="i-warn" viewBox="0 0 16 16"><path d="M8 2.4l6 10.6H2z"/><path d="M8 6.6v3M8 11.3v.1"/></symbol>
+<symbol id="i-info" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M8 7.2v3.6M8 5v.1"/></symbol>
+<symbol id="i-check" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M5.4 8.2l1.9 1.9 3.4-3.7"/></symbol>
+<symbol id="i-eyeoff" viewBox="0 0 16 16"><path d="M2 8s2.2-4 6-4 6 4 6 4-2.2 4-6 4-6-4-6-4zM3 13L13 3"/></symbol>
+<symbol id="i-folder" viewBox="0 0 16 16"><path d="M2 4.6h4l1.4 1.6H14v6.6H2z"/></symbol>
+<symbol id="i-gear" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.2"/><path d="M8 2v1.8M8 12.2V14M2 8h1.8M12.2 8H14M3.8 3.8l1.3 1.3M10.9 10.9l1.3 1.3M12.2 3.8l-1.3 1.3M5.1 10.9l-1.3 1.3"/></symbol>
+<symbol id="i-swap" viewBox="0 0 16 16"><path d="M3 5.5h9l-2-2M13 10.5H4l2 2"/></symbol>
+<symbol id="i-pick" viewBox="0 0 16 16"><path d="M3 3l4 10 1.6-4.2L13 7.2z"/></symbol>
+<symbol id="i-trash" viewBox="0 0 16 16"><path d="M3.5 4.5h9M6 4.5V3h4v1.5M5 4.5l.5 8.5h5l.5-8.5"/></symbol>
+<symbol id="i-rot" viewBox="0 0 16 16"><path d="M13 8a5 5 0 1 1-1.6-3.7M13 2.5v2.4h-2.4"/></symbol>
+<symbol id="i-ins" viewBox="0 0 16 16"><rect x="3" y="3" width="8" height="10" rx="1.4"/><path d="M13 6v4M11 8h4"/></symbol>
+<symbol id="i-play" viewBox="0 0 16 16"><path d="M5 3.5l7 4.5-7 4.5z" fill="currentColor"/></symbol>
+<symbol id="i-fix" viewBox="0 0 16 16"><path d="M3.5 12.5l6-6M9 3l1.4 2.6L13 7l-2.6 1.4L9 11 7.6 8.4 5 7l2.6-1.4z"/></symbol>
+</defs></svg>
 <div class="wrap">
-<div class="section-head reveal"><h2>Inside the app</h2>
-<p>Generated from Loupe&rsquo;s real UI &mdash; the toolbar, inspector and canvas, not screenshots.</p></div>
+<div class="section-head reveal"><h2>Everything a print check needs</h2>
+<p>Each panel is Loupe&rsquo;s real interface rebuilt in code, not a screenshot. Values shown are examples.</p></div>
 <div class="demos">
-
-<article class="demo reveal" data-demo="toolbar">
-<h3>Toolbar</h3>
-<p>Previous Page, Next Page, zoom, Fit Page, Output Preview, Page Boxes and Inspector.</p>
-<div class="stage" aria-hidden="true">
-  <div class="win">
-    <div class="tb">
-      <span class="cluster"><i class="ico chev-up"></i><i class="ico chev-dn"></i><em class="pg">1 / 8</em></span>
-      <span class="cluster"><i class="ico minus"></i><em class="zm">100%</em><i class="ico plus"></i></span>
-      <span class="cluster grow">
-        <b>Fit Page</b>
-        <b class="op">Output Preview</b>
-        <b class="bx">Page Boxes</b>
-        <b class="on">Inspector</b>
-      </span>
-    </div>
-    <div class="body">
-      <div class="paper scene"><span class="pl c"></span><span class="pl m"></span><span class="pl y"></span><span class="pl k"></span></div>
-    </div>
-  </div>
+<article class="dcard  reveal" data-demo="toolbar" ><div class="dui" aria-hidden="true"><div class="app"><div class="win">
+<div class="tbar"><span class="lights"><i></i><i></i><i></i></span><span class="tb-ic"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-sideL"/></svg></span>
+<span class="tb-pill pgno" data-tb="pg">1 / 12</span>
+<span class="tb-title"><b>sample-business-cards.pdf</b><small>12 pages · PDF 1.4 · CMYK + 2 spots</small></span>
+<span class="tb-group views"><span class="on"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-doc"/></svg></span><span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-stack"/></svg></span><span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-two"/></svg></span><span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-book"/></svg></span></span>
+<span class="tb-pill zoom"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-minus"/></svg><em data-tb="zm">153 %</em><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-plus"/></svg></span>
+<span class="tb-sp"></span>
+<span class="tb-group nav"><span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-up"/></svg></span><span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-dn"/></svg></span></span>
+<span class="tb-group"><span data-tb="op"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-half"/></svg></span><span data-tb="bx"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-boxes"/></svg></span><span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-crop"/></svg></span><span class="on"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-sideR"/></svg></span></span></div>
+<div class="wbody"><div class="thumbs">
+<i class="th on" style="background-position:0 0"></i><i class="th" style="background-position:100% 30%"></i><i class="th" style="background-position:30% 100%"></i><i class="th" style="background-position:100% 100%"></i></div>
+<div class="stagepg"><div class="pgwrap" data-tb="page"><div class="pg "><img src="/assets/img/demo-page-rgb.webp" alt="" width="960" height="600" loading="lazy" decoding="async"><div class="stack"><img class="pl" src="/assets/img/demo-plate-c.webp" alt="" loading="lazy" decoding="async"><img class="pl" src="/assets/img/demo-plate-m.webp" alt="" loading="lazy" decoding="async"><img class="pl" src="/assets/img/demo-plate-y.webp" alt="" loading="lazy" decoding="async"><img class="pl" src="/assets/img/demo-plate-k.webp" alt="" loading="lazy" decoding="async"><img class="pl" src="/assets/img/demo-plate-violet.webp" alt="" loading="lazy" decoding="async"><img class="pl" src="/assets/img/demo-plate-orange.webp" alt="" loading="lazy" decoding="async"></div><div class="bxs"><i class="b-trim"></i><i class="b-bleed"></i></div></div></div>
+<div class="statpill">Page <span data-tb="pg2">1</span> of 12 · Trim 90.00 × 54.00 mm</div></div></div>
+</div><i class="ptr"></i></div></div><div class="dcap"><h3>Toolbar</h3><p>Previous Page, Next Page, zoom, Fit Page, Output Preview, Page Boxes and Inspector.</p></div></article><article class="dcard  reveal" data-demo="seps" ><div class="dui" aria-hidden="true"><div class="app"><div class="pg seps-pg"><img src="/assets/img/demo-page-rgb.webp" alt="" width="960" height="600" loading="lazy" decoding="async"><div class="stack" data-stack><img class="pl" data-pl="c" src="/assets/img/demo-plate-c.webp" alt="" loading="lazy" decoding="async"><img class="pl" data-pl="m" src="/assets/img/demo-plate-m.webp" alt="" loading="lazy" decoding="async"><img class="pl" data-pl="y" src="/assets/img/demo-plate-y.webp" alt="" loading="lazy" decoding="async"><img class="pl" data-pl="k" src="/assets/img/demo-plate-k.webp" alt="" loading="lazy" decoding="async"><img class="pl" data-pl="violet" src="/assets/img/demo-plate-violet.webp" alt="" loading="lazy" decoding="async"><img class="pl" data-pl="orange" src="/assets/img/demo-plate-orange.webp" alt="" loading="lazy" decoding="async"></div></div>
+<div class="panel"><div class="seg tabs"><b class="on">Separations</b><b class="">Boxes</b><b class="">Fonts</b><b class="">Preflight</b><b class="">Callas</b><b class="">Edit</b></div>
+<div class="ptitle">Separations</div>
+<div class="grp"><div class="gh"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-half"/></svg><span>Output preview</span></div><div class="r2"><div><b>Simulate separations &amp; overprint</b><small>MuPDF 1.27.2 · CMYK + spot channels</small></div><i class="sw" data-sw="sim"></i></div></div>
+<div class="grp"><div class="gh"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-layers"/></svg><span>Plates · page 1</span></div><div class="plate" data-plate="c"><i class="chip c-c"></i><div class="pn"><b>Cyan</b><em class="bdg process">Process</em><small>Coverage 32.10 %</small></div><span class="pc">23%</span><i class="sw"></i></div><div class="plate" data-plate="m"><i class="chip c-m"></i><div class="pn"><b>Magenta</b><em class="bdg process">Process</em><small>Coverage 24.60 %</small></div><span class="pc">19%</span><i class="sw"></i></div><div class="plate" data-plate="y"><i class="chip c-y"></i><div class="pn"><b>Yellow</b><em class="bdg process">Process</em><small>Coverage 40.00 %</small></div><span class="pc">46%</span><i class="sw"></i></div><div class="plate" data-plate="k"><i class="chip c-k"></i><div class="pn"><b>Black</b><em class="bdg process">Process</em><small>Coverage 7.30 %</small></div><span class="pc">7%</span><i class="sw"></i></div><div class="plate" data-plate="violet"><i class="chip c-violet"><svg class="ic eo" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-eyeoff"/></svg></i><div class="pn"><b>Violet</b><em class="bdg spot">Spot</em><small>DeviceN → DeviceCMYK C25 M55 Y0 K0 · 2.90 %</small></div><span class="pc">0%</span><i class="sw"></i></div><div class="plate" data-plate="orange"><i class="chip c-orange"></i><div class="pn"><b>Orange</b><em class="bdg spot">Spot</em><small>DeviceN → DeviceCMYK C0 M42 Y93 K0 · 1.70 %</small></div><span class="pc">18%</span><i class="sw"></i></div>
+<div class="btns"><b class="on" data-preset="all">All</b><b data-preset="proc">Process</b><b data-preset="spots">Spots</b></div></div></div><i class="ptr"></i></div></div><div class="dcap"><h3>Separations</h3><p>An output preview rendered by MuPDF into CMYK plus one channel for every spot colour. Each plate has its own toggle, with All, Process and Spots presets.</p></div></article><article class="dcard  reveal" data-demo="ink" data-ink-data='{"limit":160,"pageMax":199,"over":0.224,"points":[{"fx":0.17,"fy":0.16,"x":16.3,"y":9.6,"v":{"c":1.2,"m":8.8,"y":27.8,"k":0.0,"orange":0.0,"violet":24.6},"tac":62.4},{"fx":0.5,"fy":0.3,"x":48.0,"y":18.0,"v":{"c":8.9,"m":7.0,"y":26.9,"k":0.0,"orange":22.5,"violet":0.0},"tac":65.3},{"fx":0.3,"fy":0.52,"x":28.8,"y":31.2,"v":{"c":23.2,"m":18.6,"y":45.5,"k":6.7,"orange":18.3,"violet":0.0},"tac":112.3},{"fx":0.78,"fy":0.5,"x":74.9,"y":30.0,"v":{"c":23.9,"m":28.8,"y":84.5,"k":10.2,"orange":0.0,"violet":0.0},"tac":147.3},{"fx":0.55,"fy":0.9,"x":52.8,"y":54.0,"v":{"c":40.1,"m":31.2,"y":84.0,"k":11.9,"orange":0.0,"violet":0.0},"tac":167.2},{"fx":0.12,"fy":0.8,"x":11.5,"y":48.0,"v":{"c":20.8,"m":12.9,"y":9.6,"k":0.0,"orange":0.0,"violet":0.0},"tac":43.3}]}'><div class="dui" aria-hidden="true"><div class="app"><div class="pg ink-pg"><img src="/assets/img/demo-page-sim.webp" alt="" width="960" height="600" loading="lazy" decoding="async"><img class="over" src="/assets/img/demo-overlimit.webp" alt="" loading="lazy" decoding="async"><i class="xh"></i><div class="statpill hov" data-ink="pill"></div></div>
+<div class="panel"><div class="ptitle">Separations</div>
+<div class="grp"><div class="gh"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-drop"/></svg><span>Total area coverage</span></div>
+<div class="big"><strong>199%</strong><em>page max</em><span class="lim ok" data-ink="status"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-check"/></svg>Within limit</span></div>
+<div class="gauge"><i style="left:49.8%"></i></div>
+<div class="r3"><span>Limit</span><span class="fld" data-ink="limit">300</span><span>%</span><span class="stp"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-up"/></svg><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-dn"/></svg></span><span class="sp"></span><span>Highlight</span><i class="sw off" data-sw="hl"></i></div>
+<div class="fineline" data-ink="exceeds"></div></div>
+<div class="grp"><div class="gh"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-cross"/></svg><span>Under cursor</span></div><div class="fineline" data-ink="where"></div><div data-ink="bars"></div><div class="fineline" data-ink="zeros"></div><div class="tot"><span>Total ink (TAC)</span><b data-ink="tac"></b></div></div></div><i class="ptr"></i></div></div><div class="dcap"><h3>Ink readout &amp; TAC</h3><p>The ink percentage of every plate under the pointer, the total ink, and the page’s maximum total area coverage against a limit you set (300 % by default).</p></div></article><article class="dcard  reveal" data-demo="boxes" ><div class="dui" aria-hidden="true"><div class="app"><div class="pg boxes-pg"><img src="/assets/img/demo-page-rgb.webp" alt="" width="960" height="600" loading="lazy" decoding="async"><div class="bxs"><i class="b b-media"></i><i class="b b-crop"></i><i class="b b-bleed"></i><i class="b b-trim"></i><i class="b b-art"></i></div><div class="blabels"><span class="l-trim" data-bl="Trim">Trim  90.00 × 54.00 mm</span><span class="l-bleed">Bleed  94.00 × 58.00 mm</span><span class="l-media">Media  96.00 × 60.00 mm</span><span class="l-crop">Crop  93.00 × 57.00 mm</span><span class="l-art">Art  84.00 × 48.00 mm</span></div></div>
+<div class="panel"><div class="seg tabs"><b class="">Separations</b><b class="on">Boxes</b><b class="">Fonts</b><b class="">Preflight</b><b class="">Callas</b><b class="">Edit</b></div><div class="ptitle">Boxes</div>
+<div class="grp"><div class="gh"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-crop"/></svg><span>Editing</span></div><div class="r2 s"><b>Show boxes on canvas</b><i class="sw" data-sw="show"></i></div><div class="r2 s"><b>Drag edges on canvas</b><i class="sw" data-sw="drag"></i></div></div>
+<div class="grp bgrp" data-box="MediaBox"><div class="bh"><i class="bsw media"></i><b>MediaBox</b><span data-bsize="MediaBox">96.00 × 60.00 mm</span><i class="ck on"></i></div><div class="bf"><span class="fl"><small>Left</small><em data-bv="MediaBox0">0.00</em></span><span class="fl"><small>Bottom</small><em data-bv="MediaBox1">0.00</em></span><span class="fl"><small>Right</small><em data-bv="MediaBox2">96.00</em></span><span class="fl"><small>Top</small><em data-bv="MediaBox3">60.00</em></span></div></div>
+<div class="grp bgrp" data-box="CropBox"><div class="bh"><i class="bsw crop"></i><b>CropBox</b><span data-bsize="CropBox">93.00 × 57.00 mm</span><i class="ck on"></i></div><div class="bf"><span class="fl"><small>Left</small><em data-bv="CropBox0">1.50</em></span><span class="fl"><small>Bottom</small><em data-bv="CropBox1">1.50</em></span><span class="fl"><small>Right</small><em data-bv="CropBox2">94.50</em></span><span class="fl"><small>Top</small><em data-bv="CropBox3">58.50</em></span></div></div>
+<div class="grp bgrp" data-box="BleedBox"><div class="bh"><i class="bsw bleed"></i><b>BleedBox</b><span data-bsize="BleedBox">94.00 × 58.00 mm</span><i class="ck on"></i></div><div class="bf"><span class="fl"><small>Left</small><em data-bv="BleedBox0">1.00</em></span><span class="fl"><small>Bottom</small><em data-bv="BleedBox1">1.00</em></span><span class="fl"><small>Right</small><em data-bv="BleedBox2">95.00</em></span><span class="fl"><small>Top</small><em data-bv="BleedBox3">59.00</em></span></div></div>
+<div class="grp bgrp" data-box="TrimBox"><div class="bh"><i class="bsw trim"></i><b>TrimBox</b><span data-bsize="TrimBox">90.00 × 54.00 mm</span><i class="ck on"></i></div><div class="bf"><span class="fl"><small>Left</small><em data-bv="TrimBox0">3.00</em></span><span class="fl"><small>Bottom</small><em data-bv="TrimBox1">3.00</em></span><span class="fl"><small>Right</small><em data-bv="TrimBox2">93.00</em></span><span class="fl"><small>Top</small><em data-bv="TrimBox3">57.00</em></span></div></div>
+<div class="grp bgrp" data-box="ArtBox"><div class="bh"><i class="bsw art"></i><b>ArtBox</b><span data-bsize="ArtBox">84.00 × 48.00 mm</span><i class="ck on"></i></div><div class="bf"><span class="fl"><small>Left</small><em data-bv="ArtBox0">6.00</em></span><span class="fl"><small>Bottom</small><em data-bv="ArtBox1">6.00</em></span><span class="fl"><small>Right</small><em data-bv="ArtBox2">90.00</em></span><span class="fl"><small>Top</small><em data-bv="ArtBox3">54.00</em></span></div></div></div><i class="ptr"></i></div></div><div class="dcap"><h3>Page boxes</h3><p>Media, Crop, Bleed, Trim and Art boxes in distinct colours, with sizes in millimetres. Edit them in mm or drag them on the page, then save a copy.</p></div></article><article class="dcard  reveal" data-demo="fonts" ><div class="dui" aria-hidden="true"><div class="app"><div class="pg fonts-pg"><img src="/assets/img/demo-page-rgb.webp" alt="" width="960" height="600" loading="lazy" decoding="async"><div class="poster"><b>Summer launch</b><span class="pdate">12 May 2026</span></div></div>
+<div class="panel"><div class="seg tabs"><b class="">Separations</b><b class="">Boxes</b><b class="on">Fonts</b><b class="">Preflight</b><b class="">Callas</b><b class="">Edit</b></div><div class="ptitle">Fonts</div>
+<div class="seg two"><b class="on" data-fscope="page">Page 2</b><b data-fscope="doc">Whole document</b></div>
+<div class="chips"><em class="ch g" data-fc="n">4 fonts</em><em class="ch g" data-fc="e">4 embedded</em><em class="ch g" data-fc="s">4 subset</em><em class="ch g" data-fc="m">0 missing</em></div>
+<div class="flist"><div class="frow s1" data-fs="1"><svg class="ic ok" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-check"/></svg><div><div class="fn"><span>RPTVVK+</span><b>Free3of9Regular</b></div><div class="fc"><em class="ch tt">TrueType</em><em class="ch em">Embedded</em><em class="ch ss">Subset</em></div><small>WinAnsiEncoding · obj 45 · TT0</small></div></div><div class="frow s1" data-fs="1"><svg class="ic ok" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-check"/></svg><div><div class="fn"><span>RPTVVK+</span><b>Helvetica</b></div><div class="fc"><em class="ch tt">TrueType</em><em class="ch em">Embedded</em><em class="ch ss">Subset</em></div><small>WinAnsiEncoding · obj 72 · TT1</small></div></div><div class="frow s1" data-fs="1"><svg class="ic ok" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-check"/></svg><div><div class="fn"><span>RPTVVK+</span><b>ChubbPublicoBold70</b></div><div class="fc"><em class="ch tt">TrueType</em><em class="ch em">Embedded</em><em class="ch ss">Subset</em></div><small>WinAnsiEncoding · obj 54 · TT2</small></div></div><div class="frow s1" data-fs="1"><svg class="ic ok" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-check"/></svg><div><div class="fn"><span>RPTVVK+</span><b>ChubbPublicoRegular70</b></div><div class="fc"><em class="ch tt">TrueType</em><em class="ch em">Embedded</em><em class="ch ss">Subset</em></div><small>WinAnsiEncoding · obj 50 · TT3</small></div></div><div class="frow s2" data-fs="2"><svg class="ic ok" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-check"/></svg><div><div class="fn"><span>RPTVVK+</span><b>ChubbPublicoMedium70</b></div><div class="fc"><em class="ch tt">TrueType</em><em class="ch em">Embedded</em><em class="ch ss">Subset</em></div><small>WinAnsiEncoding · obj 61 · TT4</small></div></div><div class="frow s2" data-fs="2"><svg class="ic wn" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-warn"/></svg><div><div class="fn"><span></span><b>Univers-Light</b></div><div class="fc"><em class="ch tt">Type 1</em><em class="ch ms">Missing</em></div><small>StandardEncoding · obj 88 · F7</small></div></div></div></div><i class="ptr"></i></div></div><div class="dcap"><h3>Fonts</h3><p>Per page or whole document: font name, type, whether it is embedded, subset or missing, plus encoding, object number and the pages it is used on.</p></div></article><article class="dcard  reveal" data-demo="preflight" ><div class="dui" aria-hidden="true"><div class="app"><div class="pg pf-pg"><img src="/assets/img/demo-page-rgb.webp" alt="" width="960" height="600" loading="lazy" decoding="async"><i class="pfbox"></i></div>
+<div class="panel"><div class="seg tabs"><b class="">Separations</b><b class="">Boxes</b><b class="">Fonts</b><b class="on">Preflight</b><b class="">Callas</b><b class="">Edit</b></div><div class="ptitle">Preflight</div>
+<div class="tiles"><div class="tile e"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-warn"/></svg><b data-pf="e">0</b><small>Errors</small></div><div class="tile w"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-warn"/></svg><b data-pf="w">3</b><small>Warnings</small></div><div class="tile i"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-info"/></svg><b data-pf="i">2</b><small>Info</small></div></div>
+<div class="grp"><div class="gh"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-check"/></svg><span>Findings</span></div><div class="fnds"><div class="fnd warn"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-warn"/></svg><div><small>Output intent</small><span>No output intent (no destination profile / print condition).</span></div></div><div class="fnd warn"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-warn"/></svg><div><small>Boxes · p1–12</small><span>Bleed is only 1.50 mm (minimum 3.0 mm).</span></div></div><div class="fnd warn"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-warn"/></svg><div><small>Images · p1</small><span>1 RGB image at 142 effective ppi (below 150).</span></div></div><div class="fnd info"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-info"/></svg><div><small>PDF/X</small><span>No PDF/X version declared (PDF 1.4).</span></div></div><div class="fnd info"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-info"/></svg><div><small>Spot colour</small><span>Violet: DeviceN, alternate DeviceCMYK ≈ C24.6 M55.1 Y0.0 K0.0; pages 1–12.</span></div></div><div class="fnd ok"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-check"/></svg><div><small>Fonts</small><span>All 5 font(s) embedded.</span></div></div></div></div></div><i class="ptr"></i></div></div><div class="dcap"><h3>Preflight</h3><p>Spot colours and alternates, overprint, image resolution, output intent, PDF/X, rich black, hairlines, bleed and box sanity, RGB images and non-embedded fonts.</p></div></article><article class="dcard wide1 reveal" data-demo="reports" ><div class="dui" aria-hidden="true"><div class="app"><div class="finder">
+<div class="fbar"><span class="lights"><i></i><i></i><i></i></span><b>Print jobs</b><span class="fexp" data-rp="exp"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-doc"/></svg>Export preflight report <kbd>⇧⌘E</kbd></span></div>
+<div class="fhead"><span>Name</span><span>Kind</span><span>Size</span></div>
+<div class="frows">
+<div class="fr base"><span class="fi pdf">PDF</span><b>sample-business-cards.pdf</b><em>PDF document</em><em>1.2 MB</em></div>
+<div class="fr new" data-rp="1"><span class="fi html">HTML</span><b>sample-business-cards-report.html</b><em>HTML document</em><em>14 KB</em></div>
+<div class="fr new" data-rp="2"><span class="fi pdf">PDF</span><b>sample-business-cards-report.pdf</b><em>PDF document · A4</em><em>38 KB</em></div>
+<div class="fr new" data-rp="3"><span class="fi json">JSON</span><b>sample-business-cards-report.json</b><em>JSON document</em><em>6 KB</em></div>
+<div class="fr ghost"><span class="fi pdf">PDF</span><b>invoice-test.pdf</b><em>PDF document</em><em>59 KB</em></div>
+</div><div class="fstat" data-rp="stat">3 report files written next to the PDF</div></div><i class="ptr"></i></div></div><div class="dcap"><h3>Reports</h3><p>Export an HTML report, a paginated A4 PDF and a JSON file next to the PDF. The app also carries a small command-line helper, <code>ppvcli</code>.</p></div></article><article class="dcard  reveal" data-demo="arrange" ><div class="dui" aria-hidden="true"><div class="app"><div class="arr"><div class="asb"><div class="atools"><span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-rot"/></svg></span><span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-trash"/></svg></span><span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-ins"/></svg></span></div>
+<div class="alist"><div class="ath" data-ap="1"><i class="pic" style="background-position:0 0"></i><small>1</small></div><div class="ath" data-ap="2"><i class="pic" style="background-position:100% 30%"></i><small>2</small></div><div class="ath" data-ap="3"><i class="pic" style="background-position:30% 100%"></i><small>3</small></div><div class="ath" data-ap="4"><i class="pic" style="background-position:70% 60%"></i><small>4</small></div><div class="ath add" data-ap="n"><i class="pic" style="background-position:50% 100%"></i><small>5 <em class="bdg spot">from insert-me p1</em></small></div></div>
+<div class="afoot"><small data-ap="stat">0 deleted, 0 inserted, 0 turned</small><div class="abtns"><b class="pri" data-ap="save">Save As…</b><b>Cancel</b></div><small class="dim">The original file is never changed.</small></div></div>
+<div class="pg arr-pg"><img src="/assets/img/demo-page-rgb.webp" alt="" width="960" height="600" loading="lazy" decoding="async"><div class="statpill">Page 1 of 5 · Trim 90.00 × 54.00 mm</div></div></div><i class="ptr"></i></div></div><div class="dcap"><h3>Arrange pages</h3><p>An Arrange sidebar to reorder, rotate, delete and insert pages from other PDFs, saved as a new file.</p></div></article><article class="dcard  reveal" data-demo="find" ><div class="dui" aria-hidden="true"><div class="app"><div class="pg find-pg"><img src="/assets/img/demo-page-rgb.webp" alt="" width="960" height="600" loading="lazy" decoding="async"><div class="poster"><b>Summer launch</b><span class="pdate">12 May 2026</span></div></div>
+<div class="panel"><div class="seg tabs"><b class="">Separations</b><b class="">Boxes</b><b class="">Fonts</b><b class="">Preflight</b><b class="">Callas</b><b class="on">Edit</b></div><div class="ptitle">Edit</div>
+<div class="grp"><div class="gh"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-doc"/></svg><span>Edit session</span></div><div class="sess" data-fr="sess"><small class="empty">No edits yet. Add one below; each is replayed from the original when you preview or save.</small></div>
+<div class="btns2"><b>Preview &amp; Compare</b><b>Save As…</b></div></div>
+<div class="grp"><div class="gh"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-pick"/></svg><span>Find &amp; replace text</span></div>
+<div class="lbl">Find</div><div class="inp" data-fr="find"></div><div class="lbl">Replace with</div><div class="inp" data-fr="repl"></div>
+<div class="r2 s"><b>All pages</b><i class="sw"></i><b class="add" data-fr="add">Add replacement</b></div>
+<div class="stat g" data-fr="stat"></div></div></div><i class="ptr"></i></div></div><div class="dcap"><h3>Find &amp; replace text</h3><p>For small fixes such as a typo or a date. If the embedded font is missing a character, Loupe adds it from the same font installed on your Mac, or the closest match, and tells you which one it used.</p></div></article><article class="dcard  reveal" data-demo="recolour" ><div class="dui" aria-hidden="true"><div class="app"><div class="pg rc-pg"><img src="/assets/img/demo-page-rgb.webp" alt="" width="960" height="600" loading="lazy" decoding="async"><div class="poster"><b>Summer launch</b><span class="pdate">12 May 2026</span></div><i class="blk orange" data-sq="o"></i><i class="blk blue" data-sq="b"></i><i class="blk line"></i></div>
+<div class="panel"><div class="seg tabs"><b class="">Separations</b><b class="">Boxes</b><b class="">Fonts</b><b class="">Preflight</b><b class="">Callas</b><b class="on">Edit</b></div><div class="ptitle">Edit</div>
+<div class="grp"><div class="gh"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-pick"/></svg><span>Pick &amp; recolour</span></div><div class="r2 s"><span class="cbx on"></span><b>Click an object on the page to select it</b></div>
+<div class="fineline" data-rc="sel">No object selected.</div>
+<div class="seg two sm"><b>Spot</b><b class="on">CMYK</b><b>RGB</b><b>Gray</b></div>
+<div class="inp" data-rc="name">PANTONE 485 C</div>
+<div class="alt"><span class="fld" data-rc="a0">0</span><span class="fld" data-rc="a1">95</span><span class="fld" data-rc="a2">100</span><span class="fld" data-rc="a3">0</span></div></div>
+<div class="grp"><div class="gh"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-swap"/></svg><span>Swap colour (whole document)</span></div><div class="lbl">From</div><div class="inp" data-rc="from">Orange</div><div class="lbl">To</div><div class="inp" data-rc="to">New Spot</div>
+<div class="r2 s"><b class="add" data-rc="swap">Add swap</b></div></div>
+<div class="grp"><div class="gh"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-drop"/></svg><span>Convert to CMYK</span></div><div class="r2 s"><span class="cbx on"></span><b>Keep spot colours</b></div></div></div><i class="ptr"></i></div></div><div class="dcap"><h3>Swap, convert &amp; recolour</h3><p>Swap a colour across the whole document or one page, convert RGB and grey to CMYK (spot colours are kept by default), or click an object on the page to recolour its fill or stroke.</p></div></article><article class="dcard  reveal" data-demo="compare" ><div class="dui" aria-hidden="true"><div class="app"><div class="sheet"><div class="sh-t">Before / after</div><div class="panes"><div class="pane"><small>Original (unchanged)</small><div class="pg cmp-pg"><img src="/assets/img/demo-page-rgb.webp" alt="" width="960" height="600" loading="lazy" decoding="async"><div class="poster"><b>Summer launch</b><span class="pdate">12 May 2026</span></div><i class="outl"></i></div></div><div class="pane"><small>Edited (preview)</small><div class="pg cmp-pg"><img src="/assets/img/demo-page-rgb.webp" alt="" width="960" height="600" loading="lazy" decoding="async"><div class="poster"><b>Summer launch</b><span class="pdate">21 May 2026</span></div><i class="outl"></i></div></div></div>
+<ul class="sum"><li>Visible changes on 1 page: 1</li><li>New plates: none</li><li>Page boxes unchanged.</li><li>Output intent and PDF/X unchanged.</li><li>File size 1.2 MB → 1.2 MB.</li><li>Changed area on page 1: 24.0 × 8.0 mm (3.2% of the page), outlined in pink.</li></ul>
+<div class="sh-b"><b>Close</b><b class="pri" data-cm="save">Save As…</b></div></div><i class="ptr"></i></div></div><div class="dcap"><h3>Preview &amp; compare</h3><p>A before and after sheet shows the original and the edited page with the changed area outlined. Everything is saved with Save As… into a new file; the original PDF is never changed.</p></div></article><article class="dcard  reveal" data-demo="callas" ><div class="dui" aria-hidden="true"><div class="app"><div class="cal-pages"><div class="pg cal-a"><img src="/assets/img/demo-page-rgb.webp" alt="" width="960" height="600" loading="lazy" decoding="async"></div><div class="pg cal-b"><img src="/assets/img/demo-page-rgb.webp" alt="" width="960" height="600" loading="lazy" decoding="async"><i class="fixed"></i></div></div>
+<div class="panel"><div class="seg tabs"><b class="">Separations</b><b class="">Boxes</b><b class="">Fonts</b><b class="">Preflight</b><b class="on">Callas</b><b class="">Edit</b></div><div class="ptitle">Callas</div>
+<div class="grp"><div class="runrow"><b class="runbtn" data-cl="run"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-play"/></svg>Run</b><small data-cl="runname">PPP_Digitalprintingcolor</small></div>
+<div class="cbar"><i></i></div>
+<div class="cres"><div class="tiles"><div class="tile e"><b>0</b><small>Errors</small></div><div class="tile w"><b>1</b><small>Warnings</small></div><div class="tile i"><b>0</b><small>Info</small></div></div><div class="tile fx"><b>12</b><small>Fixes applied</small></div></div>
+<small class="dim" data-cl="note">The original is never changed. Results are written beside it (or in the output folder).</small></div>
+<div class="grp"><div class="gh"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-folder"/></svg><span>Profile library</span></div>
+<div class="btns2"><b>Open…</b><b>Scan folder…</b></div>
+<div class="seg two sm"><b class="on">Type</b><b>Folder</b><b>My groups</b></div>
+<div class="lh"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-dn"/></svg>Profiles <em>2</em></div><div class="cli on" data-cl="a"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-check"/></svg><div><b>PPP_Digitalprintingcolor</b><small>PPP_Digitalprintingcolor</small></div><svg class="ic ck" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-check"/></svg></div><div class="cli" data-cl="b"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-check"/></svg><div><b>Sample Check</b><small>Synthetic profile for Loupe tests</small></div></div>
+<div class="lh"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-dn"/></svg>Fixups <em>2</em></div><div class="cli" data-cl="c"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-fix"/></svg><div><b>Remove Prepress Note</b><small>Duplo 648 Tagger.kfpx</small></div></div><div class="cli" data-cl="d"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-fix"/></svg><div><b>Sample Fixup</b><small>Synthetic fixup package for Loupe tests</small></div></div>
+<div class="lh"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-dn"/></svg>Process plans <em>1</em></div><div class="cli" data-cl="e"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-swap"/></svg><div><b>Sample Process Plan</b><small>Synthetic process plan for Loupe tests</small></div></div></div></div>
+<i class="ptr"></i></div></div><div class="dcap"><h3>callas pdfToolbox</h3><p>Run your pdfToolbox profiles, fixups and process plans from the Callas tab. The original is never changed; results are written beside it.</p></div></article>
 </div>
-</article>
-
-<article class="demo reveal" data-demo="ink">
-<h3>Ink readout</h3>
-<p>Move the pointer over the page to read ink percentages.</p>
-<div class="stage" aria-hidden="true">
-  <div class="win">
-    <div class="tb"><span class="cluster"><em>1 / 8</em></span><span class="cluster grow"><b class="on">Inspector</b></span></div>
-    <div class="body ink-body">
-      <div class="paper scene"><span class="pl c"></span><span class="pl m"></span><span class="pl y"></span><span class="pl k"></span>
-        <span class="glass"><span class="glass-in"></span></span>
-      </div>
-      <div class="pill">
-        <span class="xy">x 28.4 &nbsp; y 31.2 mm</span>
-        <span class="sw c"></span>C <em data-ink="C">18</em>%
-        <span class="sw m"></span>M <em data-ink="M">42</em>%
-        <span class="sw y"></span>Y <em data-ink="Y">55</em>%
-        <span class="sw k"></span>K <em data-ink="K">4</em>%
-        <strong>TAC <em data-ink="T">119</em>%</strong>
-        <span class="flag">Example</span>
-      </div>
-    </div>
-  </div>
-</div>
-</article>
-
-<article class="demo reveal" data-demo="seps">
-<h3>Separations</h3>
-<p>Each plate has its own toggle, and there are All, Process and Spots presets.</p>
-<div class="stage" aria-hidden="true">
-  <div class="win">
-    <div class="tb"><span class="cluster"><em>1 / 8</em></span><span class="cluster grow"><b class="on op">Output Preview</b><b class="on">Inspector</b></span></div>
-    <div class="body with-side">
-      <div class="paper scene seps-page"><span class="pl c"></span><span class="pl m"></span><span class="pl y"></span><span class="pl k"></span></div>
-      <aside class="insp">
-        <div class="insp-title">Separations</div>
-        <div class="presets"><b class="all on">All</b><b class="proc">Process</b><b class="spots">Spots</b></div>
-        <ul class="plates">
-          <li data-plate="c" class="on"><i class="sw c"></i><span>Cyan</span><em>Process</em><b></b></li>
-          <li data-plate="m" class="on"><i class="sw m"></i><span>Magenta</span><em>Process</em><b></b></li>
-          <li data-plate="y" class="on"><i class="sw y"></i><span>Yellow</span><em>Process</em><b></b></li>
-          <li data-plate="k" class="on"><i class="sw k"></i><span>Black</span><em>Process</em><b></b></li>
-        </ul>
-      </aside>
-    </div>
-  </div>
-</div>
-</article>
-
-<article class="demo reveal" data-demo="boxes">
-<h3>Page Boxes</h3>
-<p>Media, Crop, Bleed, Trim and Art boxes drawn in distinct colours with sizes in millimetres.</p>
-<div class="stage" aria-hidden="true">
-  <div class="win">
-    <div class="tb"><span class="cluster"><em>1 / 8</em></span><span class="cluster grow"><b class="on bx">Page Boxes</b><b class="on">Inspector</b></span></div>
-    <div class="body">
-      <div class="paper scene boxes-page">
-        <span class="box media"><label>Media &nbsp; 303 &times; 216 mm</label></span>
-        <span class="box bleed"><label>Bleed &nbsp; 303 &times; 216 mm</label></span>
-        <span class="box crop"><label>Crop &nbsp; 297 &times; 210 mm</label></span>
-        <span class="box trim"><label>Trim &nbsp; 297 &times; 210 mm</label></span>
-        <span class="box art"><label>Art &nbsp; 287 &times; 200 mm</label></span>
-      </div>
-    </div>
-  </div>
-</div>
-</article>
-
-<article class="demo reveal preview-on" data-demo="output">
-<h3>Output Preview</h3>
-<p>Output preview: separations + overprint simulation (MuPDF)</p>
-<div class="stage" aria-hidden="true">
-  <div class="win">
-    <div class="tb"><span class="cluster"><em>1 / 8</em></span><span class="cluster grow"><b class="op">Output Preview</b></span></div>
-    <div class="body">
-      <div class="paper scene out-page">
-        <span class="pl c"></span><span class="pl m"></span><span class="pl y"></span><span class="pl k"></span>
-        <span class="type">SOLID</span>
-      </div>
-      <div class="pill"><span class="flag">Output preview</span></div>
-    </div>
-  </div>
-</div>
-</article>
-
-<article class="demo reveal done" data-demo="callas">
-<h3>Callas</h3>
-<p>Run a profile, then read Errors, Warnings, Info and Fixes applied.</p>
-<div class="stage" aria-hidden="true">
-  <div class="win">
-    <div class="tb"><span class="cluster"><em>1 / 8</em></span><span class="cluster grow"><b class="on">Inspector</b></span></div>
-    <div class="body callas-body">
-      <aside class="insp wide">
-        <div class="insp-title">Callas</div>
-        <div class="runbar"><button type="button" tabindex="-1" class="run">Run</button><span class="status">Ready</span></div>
-        <div class="bar"><i></i></div>
-        <div class="results">
-          <div class="insp-title">Results</div>
-          <div class="pills"><span class="pe">Errors 0</span><span class="pw">Warnings 2</span><span class="pi">Info 1</span></div>
-          <ul class="findings">
-            <li class="w"><b>Warning</b> No output intent (no destination profile / print condition).</li>
-            <li class="w"><b>Warning</b> No TrimBox (defaults to CropBox).</li>
-            <li class="i"><b>Info</b> No PDF/X version declared (PDF 1.7).</li>
-          </ul>
-        </div>
-      </aside>
-    </div>
-  </div>
-</div>
-</article>
-
-</div>
+<p class="note reveal"><strong>You need your own pdfToolbox.</strong> callas pdfToolbox is a separate commercial product from callas software. It is not included with Loupe. Loupe finds an installed pdfToolbox command-line tool and needs a valid pdfToolbox licence to run profiles, fixups and process plans. Everything else in Loupe works without it.</p>
 </div>
 </section>
 
@@ -218,58 +194,6 @@
 <div class="keyrow"><span>Run a pdfToolbox profile</span><kbd class="combo"><kbd class="key">&#8997;</kbd><kbd class="key">&#8984;</kbd><kbd class="key">R</kbd></kbd></div>
 <div class="keyrow"><span>Export preflight report</span><kbd class="combo"><kbd class="key">&#8679;</kbd><kbd class="key">&#8984;</kbd><kbd class="key">E</kbd></kbd></div>
 </div>
-</div>
-</section>
-
-<section class="section" id="callas">
-<div class="litho" aria-hidden="true"><span class="dots m"></span></div>
-<div class="wrap split">
-<div class="reveal">
-<h2>callas pdfToolbox, built in</h2>
-<p class="lede" style="margin-top:1rem;color:var(--dim)">Run your pdfToolbox profiles from the Callas tab and see the result straight away.</p>
-</div>
-<div class="reveal">
-<ul class="ticks">
-<li>Open <code>.kfpx</code> files or scan a folder. They are organised by type (profiles, fixups, process plans), by folder, or into your own groups.</li>
-<li>Profiles run as checks and produce a report. Fixups and pdfToolbox 16 process plans produce a new PDF, which opens in its own window next to the original for a before and after view.</li>
-<li>If a profile asks for variables, Loupe asks you for the values before it runs.</li>
-<li>If a plan stops or skips a step, Loupe says which step and why.</li>
-<li>The original is never changed. Results are written beside it, or to an output folder you choose.</li>
-</ul>
-<p class="note"><strong>You need your own pdfToolbox.</strong> callas pdfToolbox is a separate commercial product from callas software. It is not included with Loupe. Loupe finds an installed pdfToolbox command-line tool and needs a valid pdfToolbox licence to run profiles and fixups. Everything else in Loupe works without it.</p>
-</div>
-</div>
-</section>
-
-<section class="section" id="edit">
-<div class="wrap">
-<div class="section-head reveal"><h2>Small fixes, safely</h2>
-<p>The Edit tab handles quick corrections without a round trip to the design app. Edits are queued and replayed from the original file, never applied in place.</p></div>
-<div class="cards four reveal"><div class="card ink-c"><h3><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.2 8.5H17l-2.4-2.4"/><path d="M16.8 15.5H7l2.4 2.4"/></svg></span>Swap colour</h3><p>Replace a spot or CMYK colour with another across the whole document or just one page. It also works for colours inside DeviceN spaces.</p></div><div class="card ink-m"><h3><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.8" y="6.2" width="6.8" height="11.6" rx="1.2"/><rect x="13.4" y="6.2" width="6.8" height="11.6" rx="1.2"/><path d="M11.2 12h1.6"/></svg></span>Convert to CMYK</h3><p>Convert RGB, grey and other colours to CMYK. Spot colours are kept by default, and neutral greys and black can come out as black only.</p></div><div class="card ink-y"><h3><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.2" cy="10.2" r="5.4"/><path d="M14.2 14.2L19 19"/><path d="M10.2 8.4v3.6"/></svg></span>Find &amp; replace text</h3><p>For small fixes such as a typo or a date. If the embedded font is missing a character, Loupe adds it from the same font installed on your Mac, or the closest match, and tells you which one it used.</p></div><div class="card ink-k"><h3><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.6 4.8l4.6 4.6-8.1 8.1-3.2.8.8-3.2z"/><path d="M13.2 6.2l4.6 4.6"/></svg></span>Pick &amp; recolour</h3><p>Click an object on the page and change its fill or stroke colour.</p></div></div>
-<div class="split" style="margin-top:2.5rem;align-items:center">
-<div class="demo reveal" data-demo="compare" style="margin:0">
-<div class="stage" aria-hidden="true">
-  <div class="win compare-win">
-    <div class="tb"><span class="cluster"><strong>Before / after</strong></span></div>
-    <div class="body compare-body">
-      <div class="pane"><em>Original (unchanged)</em><div class="paper scene small"><span class="pl c"></span><span class="pl m"></span><span class="pl y"></span><span class="pl k"></span><span class="swatch old"></span></div></div>
-      <div class="pane"><em>Edited (preview)</em><div class="paper scene small"><span class="pl c"></span><span class="pl m"></span><span class="pl y"></span><span class="pl k"></span><span class="swatch new"></span><i class="outline"></i></div></div>
-    </div>
-    <ul class="summary">
-      <li>Visible changes on 1 page: 1</li>
-      <li>Page boxes unchanged.</li>
-      <li>Output intent and PDF/X unchanged.</li>
-      <li>Changed area on page 1: 24.0 &times; 8.0 mm (3.2% of the page), outlined in pink.</li>
-    </ul>
-  </div>
-</div>
-</div>
-<div class="reveal">
-<h3 style="font-weight:500;font-size:1.5rem;letter-spacing:-.03em">Preview &amp; compare before you save</h3>
-<p style="color:var(--dim);margin-top:.7rem">A before and after sheet shows the original and the edited page side by side with the changed area outlined, and lists what changed: visible changes, new plates, whether page boxes, output intent and PDF/X are unchanged, and the file size.</p>
-<p style="color:var(--dim);margin-top:.7rem">Everything is saved with <b>Save As&hellip;</b> into a new file. The original PDF is never changed.</p>
-<p class="fine" style="margin-top:.8rem">Also in the app: an Arrange sidebar to reorder, rotate, delete and insert pages from other PDFs, also saved as a new file.</p>
-</div></div>
 </div>
 </section>
 
@@ -299,13 +223,15 @@
 
 <div id="first-launch" class="reveal" style="margin-top:3.2rem">
 <h3 style="font-weight:500;font-size:1.4rem;letter-spacing:-.03em">First launch</h3>
-<p style="color:var(--dim);max-width:46rem;margin-top:.7rem">Loupe is not notarised by Apple, so macOS will warn you the first time you open it. This is expected. To open it:</p>
+<p style="color:var(--dim);max-width:46rem;margin-top:.7rem">Loupe is not notarised by Apple, so after a web download macOS shows a &ldquo;Loupe&rdquo; Not Opened message saying Apple could not verify it. This is expected. To open it:</p>
 <ol class="steps" style="max-width:46rem">
 <li>Open the disk image and drag <b>Loupe</b> into your <b>Applications</b> folder.</li>
-<li>In Applications, <b>right-click</b> (or Control-click) Loupe and choose <b>Open</b>, then click <b>Open</b> in the dialog.</li>
-<li>If macOS only offers Done or Move to Bin, open <b>System Settings &rarr; Privacy &amp; Security</b>, scroll to the message about Loupe and click <b>Open Anyway</b>.</li>
+<li>Open <b>Terminal</b> (Applications &rarr; Utilities), paste this command and press Return:
+<div class="cmd"><code id="quarantine-cmd">xattr -dr com.apple.quarantine /Applications/Loupe.app</code><button type="button" class="copy" hidden aria-label="Copy the command">Copy</button><span class="copied" role="status" aria-live="polite"></span></div></li>
+<li>Open <b>Loupe</b> from Applications.</li>
 </ol>
-<p class="fine" style="margin-top:1rem">You only need to do this once. Only open software you trust: check the checksum above against the file you downloaded.</p>
+<p style="color:var(--dim);max-width:46rem;margin-top:1.1rem"><b style="color:var(--ink);font-weight:500">Prefer not to use Terminal?</b> Open Loupe once and click Done, then open <b>System Settings &rarr; Privacy &amp; Security</b>, scroll to the message about Loupe and click <b>Open Anyway</b>.</p>
+<p class="fine" style="margin-top:1rem;max-width:46rem">The command removes the quarantine flag macOS puts on downloaded files, so Loupe opens normally. You only need to do this once. Only run it on software you trust: check the checksum above against the file you downloaded.</p>
 </div>
 </div>
 </section>
@@ -313,7 +239,7 @@
 <section class="section" id="licence">
 <div class="wrap"><div class="prose reveal">
 <h2>Licence &amp; credits</h2>
-<p>Loupe &copy; 2026 Liam Baldwin. Loupe uses <a href="https://mupdf.com/" rel="noopener">MuPDF</a> by Artifex Software, which is licensed under the <a href="https://www.gnu.org/licenses/agpl-3.0.html" rel="noopener">GNU AGPL-3.0</a>. The corresponding source code for Loupe is available on request: <a href="https://github.com/iBaldie/liambaldwin-uk/issues" rel="noopener">open an issue</a>. See the full <a href="/loupe/licences/">licences and credits</a>.</p>
+<p>Loupe &copy; 2026 Liam Baldwin. Loupe uses <a href="https://mupdf.com/" rel="noopener noreferrer" target="_blank">MuPDF</a> by Artifex Software, which is licensed under the <a href="https://www.gnu.org/licenses/agpl-3.0.html" rel="noopener noreferrer" target="_blank">GNU AGPL-3.0</a>. The corresponding source code for Loupe is available on request: <a href="https://github.com/iBaldie/liambaldwin-uk/issues" rel="noopener noreferrer" target="_blank">open an issue</a>. See the full <a href="/loupe/licences/">licences and credits</a>.</p>
 <p>callas and pdfToolbox are products of callas software. Loupe is independent and is not affiliated with, or endorsed by, callas software or Artifex.</p>
 </div></div>
 </section>
@@ -325,7 +251,7 @@
 <a class="ul" href="/"><span>Home</span></a>
 <a class="ul" href="/loupe/" aria-current="page"><span>Loupe</span></a>
 <a class="ul" href="/loupe/licences/"><span>Licences</span></a>
-<a class="ul" href="https://github.com/iBaldie/" rel="me noopener"><span>GitHub</span></a>
+<a class="ul" href="https://github.com/iBaldie/" rel="me noopener noreferrer" target="_blank"><span>GitHub</span></a>
 </nav>
 </footer>
 <script src="/assets/loupe.js" defer></script>
