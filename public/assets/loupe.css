@@ -111,6 +111,7 @@ kbd.key{display:inline-flex;align-items:center;justify-content:center;min-width:
 
 /* Download */
 .download{display:grid;grid-template-columns:auto 1fr;gap:2.4rem;align-items:center;position:relative}
+.download>img{width:180px;height:180px;display:block}
 .download h3{font-weight:500;font-size:1.7rem;letter-spacing:-.03em}
 .facts{display:grid;grid-template-columns:8.5rem 1fr;gap:.35rem 1rem;margin:1.1rem 0 1.4rem;color:var(--dim)}
 .facts dt{font:500 10px/1.6 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}

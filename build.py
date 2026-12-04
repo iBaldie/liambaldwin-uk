@@ -185,7 +185,7 @@ NEWS_FETCH_UA = (
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
 )
-LOUPE_ICON = "public/assets/img/loupe-icon.webp"
+LOUPE_ICON = "public/assets/img/loupe-icon-2x.webp"
 INTER_FONT = "/usr/share/fonts/truetype/sand-box/google/Inter/Inter-VariableFont_opsz,wght.ttf"
 COVER_BG = (20, 17, 14)  # #14110e, same as .cover
 SOURCE_MARK = {
@@ -748,7 +748,7 @@ loupe = f'''
 </div>
 <p class="kicker">Loupe for Mac &middot; Version 1.0.0</p>
 <div class="hero-icon">
-<img src="/assets/img/loupe-icon.webp" width="640" height="640" alt="The Loupe app icon: a stand loupe over a halftone pattern, with registration marks and a colour bar" fetchpriority="high">
+<img src="/assets/img/loupe-icon.webp" srcset="/assets/img/loupe-icon.webp 1x, /assets/img/loupe-icon-2x.webp 2x" width="352" height="352" alt="The Loupe app icon: a 10x loupe over a printed landscape, with colour dots in the lens, registration marks and a colour bar" fetchpriority="high">
 </div>
 <h1>Loupe</h1>
 <p class="lede">A PDF viewer for print production. Look inside the file before it goes to press.</p>
@@ -991,7 +991,7 @@ loupe = f'''
 <div class="wrap">
 <div class="section-head reveal"><h2>Download</h2></div>
 <div class="download reveal">
-<img src="/assets/img/loupe-icon-sm.webp" width="180" height="180" alt="" loading="lazy">
+<img src="/assets/img/loupe-icon-sm.webp" srcset="/assets/img/loupe-icon-sm.webp 1x, /assets/img/loupe-icon-sm-2x.webp 2x" width="180" height="180" alt="" loading="lazy">
 <div>
 <h3>Loupe 1.0.0 for Mac</h3>
 <dl class="facts">

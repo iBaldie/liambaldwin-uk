@@ -1,0 +1,23 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>og-loupe</title>
+<style>
+@font-face{font-family:"Space Grotesk";src:url("/assets/fonts/space-grotesk-var.woff2") format("woff2");font-weight:300 700;font-style:normal}
+@font-face{font-family:"DM Mono";src:url("/assets/fonts/dm-mono-500.woff2") format("woff2");font-weight:500;font-style:normal}
+html,body{margin:0;padding:0;width:1200px;height:630px;background:#000;color:#f4f4f2;overflow:hidden;font-family:"Space Grotesk",system-ui,sans-serif}
+body{background:
+  radial-gradient(900px 600px at 18% 30%,rgba(255,255,255,.05),transparent 55%),
+  #000}
+.frame{position:relative;width:1200px;height:630px}
+.kicker{position:absolute;left:80px;top:148px;font:500 13px/1 "DM Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#8a8a86}
+h1{position:absolute;left:80px;top:188px;margin:0;font-weight:500;font-size:128px;letter-spacing:-.055em;line-height:.88}
+.lede{position:absolute;left:80px;top:350px;margin:0;width:500px;font-weight:400;font-size:28px;line-height:1.35;color:#c8c8c2}
+.icon{position:absolute;right:40px;top:50%;transform:translateY(-50%);width:520px;height:520px;filter:drop-shadow(0 30px 80px rgba(0,163,224,.22)) drop-shadow(0 8px 32px rgba(228,0,124,.12))}
+.icon img{width:100%;height:100%;display:block}
+</style>
+<div class="frame">
+  <p class="kicker">Loupe for Mac · Version 1.0.0</p>
+  <h1>Loupe</h1>
+  <p class="lede">A PDF viewer for print production. Look inside the file before it goes to press.</p>
+  <div class="icon"><img src="/assets/img/loupe-icon-2x.webp" width="704" height="704" alt=""></div>
+</div>
