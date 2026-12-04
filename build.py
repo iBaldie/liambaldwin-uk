@@ -739,6 +739,18 @@ def news_list_markup(items):
         rows.append(f'<li><a {href}>{thumb}<span class="news-copy"><span class="when">{when}</span><span class="ttl">{title}</span></span></a></li>')
     return "".join(rows)
 
+
+def top_nav(current="", extra_class=""):
+    cls = f' class="{extra_class}"' if extra_class else ""
+    def item(href, label, key):
+        cur = ' aria-current="page"' if current == key else ""
+        return f'<a class="ul" href="{href}"{cur}><span>{label}</span></a>'
+    return (
+        f'<nav{cls} aria-label="Main">'
+        f'{item("/experience/","Experience","experience")}'
+        f'{item("/loupe/","Loupe","loupe")}</nav>'
+    )
+
 def news_page():
     items = news_items()
     inner = news_list_markup(items) if items else "<p>No articles yet.</p>"
@@ -766,7 +778,7 @@ def news_page():
 <div class="shell">
 <header class="top">
 <a class="wordmark" href="/">Liam Baldwin</a>
-<nav aria-label="Main"><a class="ul" href="/loupe/"><span>Loupe</span></a></nav>
+{top_nav()}
 </header>
 <main id="main" class="news-page">
 <h1>News</h1>
@@ -882,7 +894,7 @@ def experience_page():
 <div class="shell">
 <header class="top">
 <a class="wordmark" href="/">Liam Baldwin</a>
-<nav aria-label="Main"><a class="ul" href="/experience/" aria-current="page"><span>Experience</span></a><a class="ul" href="/loupe/"><span>Loupe</span></a></nav>
+{top_nav("experience")}
 </header>
 <main id="main" class="experience-page">
 <h1>Experience</h1>
@@ -949,7 +961,7 @@ def home_page():
 <div class="shell">
 <header class="top">
 <a class="wordmark" href="/">Liam Baldwin</a>
-<nav aria-label="Main"><a class="ul" href="/loupe/"><span>Loupe</span></a></nav>
+{top_nav()}
 </header>
 <main id="main" class="stage">
 <h1 class="name"><span class="ln">Liam</span> <span class="ln">Baldwin</span></h1>
@@ -1012,7 +1024,7 @@ def dark_page(path, title, desc, body, current="loupe", og="/assets/og-loupe.png
 <div class="shell">
 <header class="top">
 <a class="wordmark" href="/">Liam Baldwin</a>
-<nav class="main" aria-label="Main">{navlink("/loupe/","Loupe","loupe")}</nav>
+{top_nav(current, "main")}
 </header>
 </div>
 <main id="main">
