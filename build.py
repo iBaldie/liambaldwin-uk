@@ -8,6 +8,28 @@ DMG_SHA="51d6e7f8c6273f3b7ea3da8dae502b182b5298b7406a95950d2b84261b8af12d"
 ISSUES="https://github.com/iBaldie/liambaldwin-uk/issues"
 GH="https://github.com/iBaldie"
 
+# ---------------- Home page config (placeholders: confirm with Liam) ----------------
+# TODO(Liam): confirm the exact role title. Public articles (Gelato, Quadient, Printweek) say "Technical Director".
+ROLE_TITLE = "Chief Technology Officer"
+COMPANY = "Print Evolved"
+# TODO(Liam): set real URLs. None = not confirmed yet. Do not guess.
+SOCIAL = [
+    {"key": "github",   "name": "GitHub",   "url": GH},
+    {"key": "linkedin", "name": "LinkedIn", "url": None},  # TODO data-placeholder="linkedin": Liam to confirm profile URL
+    {"key": "x",        "name": "X",        "url": None},  # TODO data-placeholder="x": Liam to confirm handle / URL
+]
+# PREVIEW ONLY: True shows an unconfirmed link as a dashed, non-clickable "placeholder" so Liam can see where it goes.
+# MUST be False before this ever reaches production: then unconfirmed links are omitted entirely.
+SHOW_PLACEHOLDERS = True
+# Now playing. SAMPLE only: no Spotify app, no secrets. To go live later: add a Netlify function at
+# /.netlify/functions/now-playing returning JSON {isPlaying, title, artist, album, albumArt, url} and set LIVE = True.
+NOW_PLAYING = {
+    "live": False,
+    "endpoint": "/.netlify/functions/now-playing",
+    "sample": {"title": "Night Drive", "artist": "Example Artist", "album": "Placeholder"},
+}
+# About: not part of the chosen design. If wanted later it must come from Liam's confirmed public LinkedIn only.
+
 REG='<svg class="reg {c}" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><circle cx="17" cy="17" r="8"/><path d="M17 1v32M1 17h32"/></svg>'
 BAR='<div class="colorbar" aria-hidden="true"><i style="background:var(--c)"></i><i style="background:var(--m)"></i><i style="background:var(--y)"></i><i style="background:var(--k)"></i><i class="g"></i><i style="background:#ddd"></i><i style="background:#bbb"></i><i style="background:#999"></i><i style="background:#777"></i><i style="background:#555"></i></div>'
 MINIBAR='<span class="bar" aria-hidden="true"><i style="background:var(--c)"></i><i style="background:var(--m)"></i><i style="background:var(--y)"></i><i style="background:var(--k)"></i></span>'
@@ -58,36 +80,85 @@ def page(path, title, desc, body, current, extra_head="", og="/assets/og.png"):
 </html>
 '''
 
-# ---------------- Home ----------------
-home = f'''
-<section class="hero">
-<div class="halftone a" aria-hidden="true"></div><div class="halftone b" aria-hidden="true"></div>
-<div class="wrap hero-grid">
-<div>
-<p class="eyebrow">{MINIBAR}Print · Technology</p>
-<h1>Liam Baldwin</h1>
-<p class="lede">Chief Technology Officer at Print Evolved.</p>
-<div class="btn-row"><a class="btn" href="/loupe/">See Loupe</a><a class="btn ghost" href="{GH}" rel="me noopener">GitHub</a></div>
-</div>
-<div class="hero-art">
-<div class="sheet bare crop">
-{REG.format(c="t")}{REG.format(c="b")}{REG.format(c="l")}{REG.format(c="r")}
-<a href="/loupe/" aria-label="Loupe, a PDF viewer for print production"><img src="/assets/img/loupe-icon.webp" width="640" height="640" alt="The Loupe app icon: a stand loupe over a halftone pattern, with registration marks and a colour bar" fetchpriority="high"></a>
-</div></div>
-</div>
-</section>
-<section class="band" id="projects">
-<div class="wrap">
-<div class="section-head"><h2>Projects</h2></div>
-<div class="grid">
-<a class="card" href="/loupe/" style="text-decoration:none;color:inherit">
-<h3><span class="dot"></span>Loupe<span class="tag">macOS</span></h3>
-<p>A native Mac PDF viewer for print production: separations, page boxes, fonts, ink coverage and callas pdfToolbox preflight. Built for Print Evolved, free to download.</p>
+# ---------------- Home (dark, Fantasy-inspired; standalone head and CSS, not shared with /loupe/) ----------------
+
+def social_links():
+    out = []
+    for it in SOCIAL:
+        if it["url"]:
+            out.append(f'<a class="ul" href="{html.escape(it["url"])}" rel="me noopener"><span>{it["name"]}</span></a>')
+        elif SHOW_PLACEHOLDERS:
+            out.append(f'<!-- TODO data-placeholder="{it["key"]}": set SOCIAL url in build.py -->\n<span class="ul ph" data-placeholder="{it["key"]}">{it["name"]} <em>placeholder</em></span>')
+        # else: hidden until confirmed
+    return "\n".join(out)
+
+def now_playing():
+    s_ = NOW_PLAYING["sample"]
+    live = "true" if NOW_PLAYING["live"] else "false"
+    return f"""<aside class="now" id="now-playing" aria-label="Now playing" data-live="{live}" data-state="sample" data-endpoint="{NOW_PLAYING['endpoint']}">
+<div class="now-top"><span class="kicker">Now playing</span><span class="sample" data-sample-label>Sample, not live</span></div>
+<a class="now-body" href="#now-playing" data-link>
+<span class="cover" aria-hidden="true"><span class="cover-art" data-cover><i class="c-sky"></i><i class="c-sun"></i><i class="c-road"></i></span></span>
+<span class="now-meta"><span class="now-title" data-title>{html.escape(s_["title"])}</span><span class="now-artist" data-artist>{html.escape(s_["artist"])}</span><span class="now-album" data-album>{html.escape(s_["album"])}</span></span>
+<span class="pulse" aria-hidden="true"><i></i><i></i><i></i></span>
 </a>
+</aside>"""
+
+def home_page():
+    title = "Liam Baldwin"
+    desc = f"Liam Baldwin, {ROLE_TITLE} at {COMPANY}. Home of Loupe, a macOS PDF viewer for print production."
+    live_js = '<script src="/assets/now-playing.js" defer></script>'
+    return f"""<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{html.escape(desc)}">
+<link rel="canonical" href="{SITE}/">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Liam Baldwin">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{html.escape(desc)}">
+<meta property="og:url" content="{SITE}/"><meta property="og:image" content="{SITE}/assets/og-home.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/home.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<header class="top">
+<a class="wordmark" href="/">Liam Baldwin</a>
+<nav aria-label="Main"><a class="ul" href="/loupe/"><span>Loupe</span></a></nav>
+</header>
+<main id="main" class="stage">
+<h1 class="name"><span class="ln">Liam</span> <span class="ln">Baldwin</span></h1>
+<!-- TODO(Liam): confirm role title in build.py ROLE_TITLE -->
+<p class="role">{ROLE_TITLE} at <em>{COMPANY}</em>.</p>
+</main>
+<footer class="bottom">
+{now_playing()}
+<div class="meta">
+<nav class="links" aria-label="Elsewhere">
+{social_links()}
+<a class="ul" href="/loupe/"><span>Loupe</span></a>
+</nav>
+<p class="copy">© 2026 Liam Baldwin</p>
 </div>
+</footer>
 </div>
-</section>
-'''
+{live_js if NOW_PLAYING["live"] else ""}
+</body>
+</html>
+"""
+
+home = ""
 
 # ---------------- Loupe ----------------
 def feat(cls,title,text): return f'<div class="card"><h3><span class="dot {cls}"></span>{title}</h3><p>{text}</p></div>'
@@ -261,7 +332,7 @@ nf = f'''
 
 def write(p,s):
     p="public/"+p; os.makedirs(os.path.dirname(p),exist_ok=True); open(p,"w").write(s)
-write("index.html",page("index.html","Liam Baldwin","Liam Baldwin, Chief Technology Officer at Print Evolved. Home of Loupe, a macOS PDF viewer for print production.",home,"home"))
+write("index.html",home_page())
 write("loupe/index.html",page("loupe/index.html","Loupe: a PDF viewer for print production, for Mac","Loupe is a macOS PDF viewer for print production: separations, ink coverage, page boxes, fonts and callas pdfToolbox preflight. Download version 1.0.0 for Apple silicon.",loupe,"loupe",og="/assets/og-loupe.png"))
 write("loupe/licences/index.html",page("loupe/licences/index.html","Loupe licences & credits","Licences and credits for Loupe, including MuPDF (AGPL-3.0) and the other bundled libraries.",lic,"loupe"))
 write("404.html",page("404.html","Page not found","",nf,""))

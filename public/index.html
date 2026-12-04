@@ -6,59 +6,54 @@
 <title>Liam Baldwin</title>
 <meta name="description" content="Liam Baldwin, Chief Technology Officer at Print Evolved. Home of Loupe, a macOS PDF viewer for print production.">
 <link rel="canonical" href="https://liambaldwin.uk/">
-<meta name="theme-color" content="#f7f5f0">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Liam Baldwin">
 <meta property="og:title" content="Liam Baldwin"><meta property="og:description" content="Liam Baldwin, Chief Technology Officer at Print Evolved. Home of Loupe, a macOS PDF viewer for print production.">
-<meta property="og:url" content="https://liambaldwin.uk/"><meta property="og:image" content="https://liambaldwin.uk/assets/og.png">
+<meta property="og:url" content="https://liambaldwin.uk/"><meta property="og:image" content="https://liambaldwin.uk/assets/og-home.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/style.css">
-
+<link rel="preload" href="/assets/fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/home.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-header"><div class="wrap">
-<a class="brand" href="/"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="12.5" fill="#fff" stroke="#15151a" stroke-width="2"/><circle cx="12.5" cy="14" r="2.6" fill="#00a0e3"/><circle cx="21" cy="13" r="2.6" fill="#e6007e"/><circle cx="14" cy="21.5" r="2.6" fill="#ffd500"/><circle cx="21.5" cy="21" r="2.1" fill="#1a1a1a"/><path d="M26 26l6 6" stroke="#15151a" stroke-width="3" stroke-linecap="round"/></svg><span>Liam Baldwin</span></a>
-<nav aria-label="Main"><ul><li><a href="/" aria-current="page">Home</a></li><li><a href="/loupe/">Loupe</a></li></ul></nav>
-</div></header>
-<main id="main">
-
-<section class="hero">
-<div class="halftone a" aria-hidden="true"></div><div class="halftone b" aria-hidden="true"></div>
-<div class="wrap hero-grid">
-<div>
-<p class="eyebrow"><span class="bar" aria-hidden="true"><i style="background:var(--c)"></i><i style="background:var(--m)"></i><i style="background:var(--y)"></i><i style="background:var(--k)"></i></span>Print · Technology</p>
-<h1>Liam Baldwin</h1>
-<p class="lede">Chief Technology Officer at Print Evolved.</p>
-<div class="btn-row"><a class="btn" href="/loupe/">See Loupe</a><a class="btn ghost" href="https://github.com/iBaldie" rel="me noopener">GitHub</a></div>
-</div>
-<div class="hero-art">
-<div class="sheet bare crop">
-<svg class="reg t" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><circle cx="17" cy="17" r="8"/><path d="M17 1v32M1 17h32"/></svg><svg class="reg b" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><circle cx="17" cy="17" r="8"/><path d="M17 1v32M1 17h32"/></svg><svg class="reg l" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><circle cx="17" cy="17" r="8"/><path d="M17 1v32M1 17h32"/></svg><svg class="reg r" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><circle cx="17" cy="17" r="8"/><path d="M17 1v32M1 17h32"/></svg>
-<a href="/loupe/" aria-label="Loupe, a PDF viewer for print production"><img src="/assets/img/loupe-icon.webp" width="640" height="640" alt="The Loupe app icon: a stand loupe over a halftone pattern, with registration marks and a colour bar" fetchpriority="high"></a>
-</div></div>
-</div>
-</section>
-<section class="band" id="projects">
-<div class="wrap">
-<div class="section-head"><h2>Projects</h2></div>
-<div class="grid">
-<a class="card" href="/loupe/" style="text-decoration:none;color:inherit">
-<h3><span class="dot"></span>Loupe<span class="tag">macOS</span></h3>
-<p>A native Mac PDF viewer for print production: separations, page boxes, fonts, ink coverage and callas pdfToolbox preflight. Built for Print Evolved, free to download.</p>
-</a>
-</div>
-</div>
-</section>
-
+<div class="shell">
+<header class="top">
+<a class="wordmark" href="/">Liam Baldwin</a>
+<nav aria-label="Main"><a class="ul" href="/loupe/"><span>Loupe</span></a></nav>
+</header>
+<main id="main" class="stage">
+<h1 class="name"><span class="ln">Liam</span> <span class="ln">Baldwin</span></h1>
+<!-- TODO(Liam): confirm role title in build.py ROLE_TITLE -->
+<p class="role">Chief Technology Officer at <em>Print Evolved</em>.</p>
 </main>
-<footer class="site-footer"><div class="wrap">
-<div><div>© 2026 Liam Baldwin</div><div class="colorbar" aria-hidden="true"><i style="background:var(--c)"></i><i style="background:var(--m)"></i><i style="background:var(--y)"></i><i style="background:var(--k)"></i><i class="g"></i><i style="background:#ddd"></i><i style="background:#bbb"></i><i style="background:#999"></i><i style="background:#777"></i><i style="background:#555"></i></div></div>
-<ul><li><a href="/">Home</a></li><li><a href="/loupe/">Loupe</a></li><li><a href="/loupe/licences/">Licences &amp; credits</a></li><li><a href="https://github.com/iBaldie" rel="me noopener">GitHub</a></li></ul>
-</div></footer>
+<footer class="bottom">
+<aside class="now" id="now-playing" aria-label="Now playing" data-live="false" data-state="sample" data-endpoint="/.netlify/functions/now-playing">
+<div class="now-top"><span class="kicker">Now playing</span><span class="sample" data-sample-label>Sample, not live</span></div>
+<a class="now-body" href="#now-playing" data-link>
+<span class="cover" aria-hidden="true"><span class="cover-art" data-cover><i class="c-sky"></i><i class="c-sun"></i><i class="c-road"></i></span></span>
+<span class="now-meta"><span class="now-title" data-title>Night Drive</span><span class="now-artist" data-artist>Example Artist</span><span class="now-album" data-album>Placeholder</span></span>
+<span class="pulse" aria-hidden="true"><i></i><i></i><i></i></span>
+</a>
+</aside>
+<div class="meta">
+<nav class="links" aria-label="Elsewhere">
+<a class="ul" href="https://github.com/iBaldie" rel="me noopener"><span>GitHub</span></a>
+<!-- TODO data-placeholder="linkedin": set SOCIAL url in build.py -->
+<span class="ul ph" data-placeholder="linkedin">LinkedIn <em>placeholder</em></span>
+<!-- TODO data-placeholder="x": set SOCIAL url in build.py -->
+<span class="ul ph" data-placeholder="x">X <em>placeholder</em></span>
+<a class="ul" href="/loupe/"><span>Loupe</span></a>
+</nav>
+<p class="copy">© 2026 Liam Baldwin</p>
+</div>
+</footer>
+</div>
+
 </body>
 </html>
