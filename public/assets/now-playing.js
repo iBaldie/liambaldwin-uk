@@ -7,6 +7,31 @@
   var el = document.getElementById("now-playing");
   if (!el || el.dataset.live !== "true") return;
   var q = function (s) { return el.querySelector(s); };
+  var reduceEq = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var eqTimer = 0;
+  function eqKick() {
+    if (el.dataset.state !== "playing" || document.hidden) return;
+    var bars = el.querySelectorAll(".eq i");
+    for (var i = 0; i < bars.length; i++) {
+      var h = 0.14 + Math.random() * 0.86;
+      if (Math.random() < 0.14) h = 0.1 + Math.random() * 0.22;
+      else if (Math.random() < 0.12) h = 0.84 + Math.random() * 0.16;
+      bars[i].style.transform = "scaleY(" + h.toFixed(3) + ")";
+    }
+  }
+  function startEq() {
+    if (reduceEq || eqTimer) return;
+    el.classList.add("eq-js");
+    eqKick();
+    eqTimer = setInterval(eqKick, 90);
+  }
+  function stopEq() {
+    if (eqTimer) { clearInterval(eqTimer); eqTimer = 0; }
+    el.classList.remove("eq-js");
+    var bars = el.querySelectorAll(".eq i");
+    for (var i = 0; i < bars.length; i++) bars[i].style.transform = "";
+  }
+
 
   function show(which) {
     var body = q("[data-link]");
@@ -20,6 +45,7 @@
   function paintTrack(d) {
     var playing = !!d.isPlaying;
     el.dataset.state = playing ? "playing" : "idle";
+    if (playing) startEq(); else stopEq();
     var kicker = q(".kicker");
     if (kicker) kicker.textContent = playing ? "Now playing" : "Last played";
     q("[data-title]").textContent = d.title;
@@ -77,6 +103,7 @@
       box.appendChild(a);
     });
     if (!box.childNodes.length) return false;
+    stopEq();
     el.dataset.state = "playlists";
     var kicker = q(".kicker");
     if (kicker) kicker.textContent = "Playlists";
@@ -90,6 +117,7 @@
       return;
     }
     if (d && d.playlists && d.playlists.length && paintPlaylists(d.playlists)) return;
+    stopEq();
     el.dataset.state = "listen";
     var kicker = q(".kicker");
     if (kicker) kicker.textContent = "Spotify";

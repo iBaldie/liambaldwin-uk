@@ -63,14 +63,70 @@ a.ul:hover::after,a.ul:focus-visible::after{transform:scaleX(1)}
 .now-title{font-weight:600;font-size:16px;letter-spacing:-.02em}
 .now-artist{font-size:14px;margin-top:3px;color:var(--dim)}
 .now-album{font-size:12px;margin-top:2px;color:var(--mute)}
-.eq{display:none;align-items:flex-end;gap:2px;height:14px;width:14px;flex:none}
+.eq{display:none;align-items:flex-end;gap:2px;height:16px;width:16px;flex:none}
 .now[data-state="playing"] .eq{display:inline-flex}
-.eq i{display:block;width:2px;height:14px;background:var(--ink);transform-origin:center bottom;opacity:.85;animation:eq 1s ease-in-out infinite}
-.eq i:nth-child(1){animation-delay:0s}
-.eq i:nth-child(2){animation-delay:.18s}
-.eq i:nth-child(3){animation-delay:.32s}
-.eq i:nth-child(4){animation-delay:.08s}
-@keyframes eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+.eq i{display:block;width:2px;height:16px;background:var(--ink);transform-origin:center bottom;opacity:.9;animation:eq-a .78s cubic-bezier(.15,.9,.2,1) infinite}
+.eq i:nth-child(1){animation-name:eq-a;animation-duration:.78s;animation-delay:0s}
+.eq i:nth-child(2){animation-name:eq-b;animation-duration:1.16s;animation-delay:.14s}
+.eq i:nth-child(3){animation-name:eq-c;animation-duration:.92s;animation-delay:.31s}
+.eq i:nth-child(4){animation-name:eq-d;animation-duration:1.28s;animation-delay:.07s}
+.now.eq-js .eq i{animation:none;transition:transform .08s cubic-bezier(.15,.9,.2,1)}
+@keyframes eq-a{
+  0%{transform:scaleY(.18)}
+  8%{transform:scaleY(.92)}
+  14%{transform:scaleY(.28)}
+  27%{transform:scaleY(.74)}
+  36%{transform:scaleY(.12)}
+  41%{transform:scaleY(.88)}
+  55%{transform:scaleY(.35)}
+  63%{transform:scaleY(.61)}
+  72%{transform:scaleY(.2)}
+  81%{transform:scaleY(.97)}
+  90%{transform:scaleY(.42)}
+  100%{transform:scaleY(.18)}
+}
+@keyframes eq-b{
+  0%{transform:scaleY(.55)}
+  11%{transform:scaleY(.22)}
+  19%{transform:scaleY(.1)}
+  24%{transform:scaleY(.86)}
+  38%{transform:scaleY(.48)}
+  47%{transform:scaleY(.95)}
+  53%{transform:scaleY(.16)}
+  68%{transform:scaleY(.7)}
+  76%{transform:scaleY(.33)}
+  84%{transform:scaleY(.81)}
+  93%{transform:scaleY(.25)}
+  100%{transform:scaleY(.55)}
+}
+@keyframes eq-c{
+  0%{transform:scaleY(.3)}
+  7%{transform:scaleY(.15)}
+  16%{transform:scaleY(1)}
+  29%{transform:scaleY(.44)}
+  34%{transform:scaleY(.2)}
+  46%{transform:scaleY(.78)}
+  58%{transform:scaleY(.11)}
+  64%{transform:scaleY(.91)}
+  77%{transform:scaleY(.52)}
+  86%{transform:scaleY(.24)}
+  94%{transform:scaleY(.67)}
+  100%{transform:scaleY(.3)}
+}
+@keyframes eq-d{
+  0%{transform:scaleY(.72)}
+  9%{transform:scaleY(.38)}
+  18%{transform:scaleY(.08)}
+  23%{transform:scaleY(.64)}
+  35%{transform:scaleY(.96)}
+  42%{transform:scaleY(.27)}
+  51%{transform:scaleY(.5)}
+  60%{transform:scaleY(.14)}
+  69%{transform:scaleY(.83)}
+  80%{transform:scaleY(.41)}
+  88%{transform:scaleY(.19)}
+  100%{transform:scaleY(.72)}
+}
 .listen{display:inline-block;font:500 13px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);text-decoration:none;border-bottom:1px solid #333;padding-bottom:3px;transition:color .3s var(--ease),border-color .3s var(--ease)}
 .listen:hover,.listen:focus-visible{color:var(--ink);border-color:var(--ink)}
 .playlists{display:flex;flex-direction:column;gap:.7rem}
@@ -108,10 +164,10 @@ a.ul:hover::after,a.ul:focus-visible::after{transform:scaleX(1)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .cover-art{transform:none!important}
-  .eq i{animation:none!important;transform:scaleY(.45)}
+  .eq i,.now.eq-js .eq i{animation:none!important;transition:none!important;transform:scaleY(.45)}
   .eq i:nth-child(2){transform:scaleY(1)}
-  .eq i:nth-child(3){transform:scaleY(.65)}
-  .eq i:nth-child(4){transform:scaleY(.3)}
+  .eq i:nth-child(3){transform:scaleY(.62)}
+  .eq i:nth-child(4){transform:scaleY(.28)}
   .news .ttl{background-size:0 0}
 }
 
