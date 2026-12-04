@@ -103,7 +103,70 @@ NEWS = [
     },
 ]
 
-# About: not part of the chosen design. If wanted later it must come from Liam's confirmed public LinkedIn only.
+# Experience page. Roles and dates taken only from confirmed public sources
+# (Companies House appointments and named press). LinkedIn itself was not readable.
+# Anything unverified is stored as a placeholder and rendered visibly on the preview.
+EXPERIENCE_INTRO = (
+    "More than 28 years in print and print technology, starting in his family's print business."
+)
+EXPERIENCE = [
+    {
+        "company": "Print Evolved",
+        "url": COMPANY_URL,
+        "title": "CTO",
+        "years": "2022\u2013present",
+        "years_note": "[placeholder: start date to confirm]",
+        "summary": "Leads the group's technology, IT and in-house software engineering team.",
+    },
+    {
+        "company": "Mayfield Press Partners",
+        "title": "LLP Member",
+        "years": "2022\u2013present",
+        "summary": "A member of Mayfield Press Partners LLP, one of the specialist businesses now connected as Print Evolved.",
+    },
+    {
+        "company": "Liquidvision Limited",
+        "title": "Director",
+        "years": "2018\u20132023",
+        "summary": None,
+        "summary_note": "[placeholder: what he did there to confirm]",
+    },
+    {
+        "company": "Kingsline Solutions",
+        "url": "https://www.kingsline.net/",
+        "title": "Director",
+        "years": "2014\u20132019",
+        "summary": "Was a director of Kingsline Solutions, an East Sussex mailing and communications company.",
+    },
+    {
+        "company": "The Blend Network",
+        "title": "Director",
+        "years": "2012\u20132013",
+        "summary": None,
+        "summary_note": "[placeholder: what he did there to confirm]",
+    },
+    {
+        "company": "Liquidvision Media",
+        "title": "Director",
+        "years": "2010\u20132014",
+        "summary": "Was a director of a company classified for interactive leisure and entertainment software development.",
+    },
+    {
+        "company": "Ballpark Apps",
+        "title": "Director",
+        "years": "2010\u20132014",
+        "summary": "Was a director of a software publishing company.",
+    },
+    {
+        "company": "Family print business",
+        "title": None,
+        "title_note": "[placeholder: title to confirm]",
+        "years": None,
+        "years_note": "[placeholder: years to confirm]",
+        "summary": "Started in his family's print business.",
+    },
+]
+
 
 REG='<svg class="reg {c}" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><circle cx="17" cy="17" r="8"/><path d="M17 1v32M1 17h32"/></svg>'
 BAR='<div class="colorbar" aria-hidden="true"><i style="background:var(--c)"></i><i style="background:var(--m)"></i><i style="background:var(--y)"></i><i style="background:var(--k)"></i><i class="g"></i><i style="background:#ddd"></i><i style="background:#bbb"></i><i style="background:#999"></i><i style="background:#777"></i><i style="background:#555"></i></div>'
@@ -597,7 +660,7 @@ def news_section():
         more = '<a class="listen" href="/news/">All news <span aria-hidden="true">→</span></a>'
     thumb = news_thumb_markup(n)
     return f"""<aside class="now news-card" aria-label="Recent news">
-<div class="now-top"><span class="kicker">Recent news</span></div>
+<div class="now-top"><span class="kicker">Recent news</span><a class="ul" href="/experience/"><span>Full experience</span></a></div>
 <a class="now-body" {href}>
 {thumb}
 <span class="now-meta"><span class="now-title">{title}</span><span class="now-artist">{source}</span><span class="now-album">{when}</span></span>
@@ -655,10 +718,85 @@ def news_page():
 <footer class="bottom">
 <nav class="links" aria-label="Footer">
 <a class="ul" href="/"><span>Home</span></a>
+<a class="ul" href="/experience/"><span>Experience</span></a>
 <a class="ul" href="/loupe/"><span>Loupe</span></a>
 <a class="ul" href="/news/" aria-current="page"><span>News</span></a>
 </nav>
 <p class="copy">© 2026 Liam Baldwin</p>
+</footer>
+</div>
+</body>
+</html>
+"""
+
+
+def ph(text):
+    return f'<span class="ph">{html.escape(text)}</span>'
+
+def experience_roles():
+    rows = []
+    for it in EXPERIENCE:
+        company = html.escape(it["company"])
+        if it.get("url"):
+            company = f'<a href="{html.escape(it["url"])}" rel="noopener">{company}</a>'
+        title = html.escape(it["title"]) if it.get("title") else ph(it["title_note"])
+        sep = '<span class="sep" aria-hidden="true">·</span>' if it.get("title") else ""
+        years = html.escape(it["years"]) if it.get("years") else ph(it["years_note"])
+        extra = ph(it["years_note"]) if it.get("years") and it.get("years_note") else ""
+        if it.get("summary"):
+            summary = html.escape(it["summary"])
+        else:
+            summary = ph(it["summary_note"])
+        rows.append(
+            f'<li><div class="role-line"><span class="co">{company}</span>{sep}'
+            f'<span class="job">{title}</span><span class="years">{years}{extra}</span></div>'
+            f'<p class="did">{summary}</p></li>'
+        )
+    return "".join(rows)
+
+def experience_page():
+    intro = html.escape(EXPERIENCE_INTRO)
+    return f"""<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Experience \u2014 Liam Baldwin</title>
+<meta name="description" content="Experience \u2014 Liam Baldwin, CTO at Print Evolved. Roles from public records and press.">
+<link rel="canonical" href="{SITE}/experience/">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Liam Baldwin">
+<meta property="og:title" content="Experience \u2014 Liam Baldwin">
+<meta property="og:description" content="Experience \u2014 Liam Baldwin, CTO at Print Evolved.">
+<meta property="og:url" content="{SITE}/experience/"><meta property="og:image" content="{SITE}/assets/og-home.png">
+<meta name="twitter:card" content="summary_large_image">
+{FAVICONS}
+<link rel="preload" href="/assets/fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/motion.css">
+<link rel="stylesheet" href="/assets/home.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<header class="top">
+<a class="wordmark" href="/">Liam Baldwin</a>
+<nav aria-label="Main"><a class="ul" href="/experience/" aria-current="page"><span>Experience</span></a><a class="ul" href="/loupe/"><span>Loupe</span></a></nav>
+</header>
+<main id="main" class="experience-page">
+<h1>Experience</h1>
+<p class="lede">{intro}</p>
+<ol class="roles">{experience_roles()}</ol>
+<p class="draft-note">Draft from public sources. LinkedIn itself was not readable, so some titles, dates and descriptions are marked for confirmation.</p>
+</main>
+<footer class="bottom">
+<nav class="links" aria-label="Footer">
+<a class="ul" href="/"><span>Home</span></a>
+<a class="ul" href="/experience/" aria-current="page"><span>Experience</span></a>
+<a class="ul" href="/loupe/"><span>Loupe</span></a>
+<a class="ul" href="/news/"><span>News</span></a>
+</nav>
+<p class="copy">\u00a9 2026 Liam Baldwin</p>
 </footer>
 </div>
 </body>
@@ -718,10 +856,14 @@ def home_page():
 </main>
 <footer class="bottom">
 {now_playing()}
+<div class="recent-col">
+<p class="current-line">Currently CTO at <a href="{COMPANY_URL}" rel="noopener"><em>{COMPANY}</em></a></p>
 {news_section()}
+</div>
 <div class="meta">
 <nav class="links" aria-label="Elsewhere">
 {social_links()}
+<a class="ul" href="/experience/"><span>Experience</span></a>
 <a class="ul" href="/loupe/"><span>Loupe</span></a>
 </nav>
 <p class="copy">© 2026 Liam Baldwin</p>
@@ -956,6 +1098,7 @@ def write(p,s):
     p="public/"+p; os.makedirs(os.path.dirname(p),exist_ok=True); open(p,"w").write(s)
 prepare_news_thumbs()
 write("index.html",home_page())
+write("experience/index.html",experience_page())
 write("news/index.html",news_page())
 write("loupe/index.html",dark_page("loupe/index.html","Loupe: a PDF viewer for print production, for Mac","Loupe is a macOS PDF viewer for print production: separations, ink coverage, page boxes, fonts and callas pdfToolbox preflight. Download version 1.0.0 for Apple silicon.",loupe,"loupe",extra_js="/assets/loupe.js"))
 write("loupe/licences/index.html",dark_page("loupe/licences/index.html","Loupe licences & credits","Licences and credits for Loupe, including MuPDF (AGPL-3.0) and the other bundled libraries.",lic,"lic",extra_js="/assets/loupe.js"))
