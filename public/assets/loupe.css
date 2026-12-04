@@ -62,7 +62,7 @@ a.ul:hover::after,a.ul:focus-visible::after,a.ul[aria-current]::after{transform:
 
 .btn{display:inline-flex;align-items:center;gap:.55rem;background:var(--ink);color:#0a0a0a;font:500 15px/1 var(--sans);letter-spacing:.01em;padding:.95rem 1.35rem;border-radius:999px;text-decoration:none;transition:transform .35s var(--ease),background .35s var(--ease)}
 .btn svg{width:1.05em;height:1.05em}
-.btn small{font:500 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;opacity:.55}
+.btn small{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#3d3d3b}
 .btn:hover,.btn:focus-visible{transform:translateY(-1px) scale(1.03)}
 .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
 .btn.ghost:hover{box-shadow:inset 0 0 0 1px var(--ink)}
@@ -141,9 +141,9 @@ td:first-child{color:var(--ink)}
 .site-end nav{display:flex;flex-wrap:wrap;gap:1.2rem 1.8rem}
 
 /* Scroll reveal */
-.reveal{opacity:.01;transform:translateY(24px)}
-.reveal.in{animation:rise .85s var(--ease) both}
-@keyframes rise{from{opacity:.01;transform:translateY(24px)}to{opacity:1;transform:none}}
+.reveal{transform:translateY(28px);transition:transform .85s var(--ease)}
+.reveal.in{transform:none}
+@keyframes rise{from{transform:translateY(28px)}to{transform:none}}
 
 @media (max-width:800px){
   .shell,.wrap,.site-end{width:min(1120px,100% - 2rem)}
@@ -158,6 +158,6 @@ td:first-child{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .reveal{opacity:1;transform:none}
+  .reveal{transform:none;transition:none}
   .btn:hover,.btn:focus-visible{transform:none}
 }
