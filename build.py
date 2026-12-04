@@ -8,6 +8,79 @@ DMG_SHA="51d6e7f8c6273f3b7ea3da8dae502b182b5298b7406a95950d2b84261b8af12d"
 ISSUES="https://github.com/iBaldie/liambaldwin-uk/issues"
 GH="https://github.com/iBaldie"
 
+# Social links on the personal home page.
+# One-line change: set "url" to the public profile to show the link.
+# Leave as None to hide it — never render a '#' or empty href.
+SOCIAL = [
+    {"name": "GitHub", "url": "https://github.com/iBaldie", "rel": "me noopener"},
+    {"name": "LinkedIn", "url": None, "rel": "me noopener"},  # TODO data-placeholder="linkedin"
+    {"name": "X", "url": None, "rel": "me noopener"},  # TODO data-placeholder="x"
+]
+SOCIAL_ICONS = {
+    "GitHub": '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.7 7.7 0 0 1 8 4.77c.68.003 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>',
+    "LinkedIn": '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M14.8 0H1.2C.5 0 0 .5 0 1.2v13.6C0 15.5.5 16 1.2 16h13.6c.7 0 1.2-.5 1.2-1.2V1.2C16 .5 15.5 0 14.8 0ZM4.7 13.6H2.4V6h2.3v7.6ZM3.6 5A1.3 1.3 0 1 1 3.6 2.3 1.3 1.3 0 0 1 3.6 5ZM13.6 13.6h-2.3V9.9c0-.9 0-2-1.2-2s-1.4 1-1.4 2v3.7H6.4V6h2.2v1c.3-.6 1.1-1.2 2.2-1.2 2.4 0 2.8 1.6 2.8 3.6v4.2Z"/></svg>',
+    "X": '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M12.6.75h2.45l-5.36 6.13L16 15.25h-4.94L7.2 10.07 2.77 15.25H.32l5.73-6.55L0 .75h5.06l3.9 5.16Zm-.86 13.07h1.36L4.32 2.14H2.86Z"/></svg>',
+}
+
+def social_nav():
+    """Render only accounts that have a real URL. Hidden entries stay as HTML comments."""
+    out = ['<ul class="social">']
+    for item in SOCIAL:
+        name, url = item["name"], item["url"]
+        key = name.lower()
+        if not url:
+            out.append(f'  <!-- TODO data-placeholder="{key}": set SOCIAL url for {name} to show this link -->')
+            continue
+        icon = SOCIAL_ICONS.get(name, "")
+        rel = item.get("rel", "noopener")
+        out.append(f'  <li><a href="{html.escape(url, quote=True)}" rel="{rel}">{icon}{html.escape(name)}</a></li>')
+    out.append('</ul>')
+    return "\n".join(out)
+
+def home_page(body):
+    canon = SITE + "/"
+    title = "Liam Baldwin"
+    desc = "Liam Baldwin, Chief Technology Officer at Print Evolved."
+    def nav(href,label,current=False):
+        c=' aria-current="page"' if current else ''
+        return f'<li><a href="{href}"{c}>{label}</a></li>'
+    return f"""<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{html.escape(title)}</title>
+<meta name="description" content="{html.escape(desc)}">
+<link rel="canonical" href="{canon}">
+<meta name="theme-color" content="#f7f8fa">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Liam Baldwin">
+<meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">
+<meta property="og:url" content="{canon}"><meta property="og:image" content="{SITE}/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/home.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/">Liam Baldwin</a>
+<nav aria-label="Main"><ul>{nav("/","Home",True)}{nav("/loupe/","Loupe")}</ul></nav>
+</div></header>
+<main id="main">
+{body}
+</main>
+<footer class="site-footer"><div class="wrap">
+<div>© 2026 Liam Baldwin</div>
+<ul><li><a href="/">Home</a></li><li><a href="/loupe/">Loupe</a></li><li><a href="/loupe/licences/">Licences &amp; credits</a></li><li><a href="{GH}" rel="me noopener">GitHub</a></li></ul>
+</div></footer>
+</body>
+</html>
+"""
+
 REG='<svg class="reg {c}" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><circle cx="17" cy="17" r="8"/><path d="M17 1v32M1 17h32"/></svg>'
 BAR='<div class="colorbar" aria-hidden="true"><i style="background:var(--c)"></i><i style="background:var(--m)"></i><i style="background:var(--y)"></i><i style="background:var(--k)"></i><i class="g"></i><i style="background:#ddd"></i><i style="background:#bbb"></i><i style="background:#999"></i><i style="background:#777"></i><i style="background:#555"></i></div>'
 MINIBAR='<span class="bar" aria-hidden="true"><i style="background:var(--c)"></i><i style="background:var(--m)"></i><i style="background:var(--y)"></i><i style="background:var(--k)"></i></span>'
@@ -58,37 +131,32 @@ def page(path, title, desc, body, current, extra_head="", og="/assets/og.png"):
 </html>
 '''
 
-# ---------------- Home ----------------
+# ---------------- Home (personal; no Loupe theme) ----------------
 home = f'''
 <section class="hero">
-<div class="halftone a" aria-hidden="true"></div><div class="halftone b" aria-hidden="true"></div>
-<div class="wrap hero-grid">
-<div>
-<p class="eyebrow">{MINIBAR}Print · Technology</p>
+<div class="wrap">
 <h1>Liam Baldwin</h1>
-<p class="lede">Chief Technology Officer at Print Evolved.</p>
-<div class="btn-row"><a class="btn" href="/loupe/">See Loupe</a><a class="btn ghost" href="{GH}" rel="me noopener">GitHub</a></div>
-</div>
-<div class="hero-art">
-<div class="sheet bare crop">
-{REG.format(c="t")}{REG.format(c="b")}{REG.format(c="l")}{REG.format(c="r")}
-<a href="/loupe/" aria-label="Loupe, a PDF viewer for print production"><img src="/assets/img/loupe-icon.webp" width="640" height="640" alt="The Loupe app icon: a stand loupe over a halftone pattern, with registration marks and a colour bar" fetchpriority="high"></a>
-</div></div>
+<p class="role">Chief Technology Officer at Print Evolved.</p>
+{social_nav()}
 </div>
 </section>
-<section class="band" id="projects">
+<section class="about" id="about">
 <div class="wrap">
-<div class="section-head"><h2>Projects</h2></div>
-<div class="grid">
-<a class="card" href="/loupe/" style="text-decoration:none;color:inherit">
-<h3><span class="dot"></span>Loupe<span class="tag">macOS</span></h3>
-<p>A native Mac PDF viewer for print production: separations, page boxes, fonts, ink coverage and callas pdfToolbox preflight. Built for Print Evolved, free to download.</p>
-</a>
+<h2>About</h2>
+<!-- TODO data-placeholder="about": replace with a short, high-level bio taken only from Liam's confirmed public LinkedIn profile. Do not invent a bio. -->
+<p class="about-pending" data-placeholder="about">A short, public-facing note about Liam’s role and background will go here once his LinkedIn profile is confirmed.</p>
 </div>
+</section>
+<section id="projects">
+<div class="wrap">
+<h2>Projects</h2>
+<a class="project" href="/loupe/">
+<h3>Loupe <span class="tag">macOS</span></h3>
+<p>A native Mac PDF viewer for print production: separations, page boxes, fonts, ink coverage and callas pdfToolbox preflight.</p>
+</a>
 </div>
 </section>
 '''
-
 # ---------------- Loupe ----------------
 def feat(cls,title,text): return f'<div class="card"><h3><span class="dot {cls}"></span>{title}</h3><p>{text}</p></div>'
 features = "".join([
@@ -261,7 +329,7 @@ nf = f'''
 
 def write(p,s):
     p="public/"+p; os.makedirs(os.path.dirname(p),exist_ok=True); open(p,"w").write(s)
-write("index.html",page("index.html","Liam Baldwin","Liam Baldwin, Chief Technology Officer at Print Evolved. Home of Loupe, a macOS PDF viewer for print production.",home,"home"))
+write("index.html",home_page(home))
 write("loupe/index.html",page("loupe/index.html","Loupe: a PDF viewer for print production, for Mac","Loupe is a macOS PDF viewer for print production: separations, ink coverage, page boxes, fonts and callas pdfToolbox preflight. Download version 1.0.0 for Apple silicon.",loupe,"loupe",og="/assets/og-loupe.png"))
 write("loupe/licences/index.html",page("loupe/licences/index.html","Loupe licences & credits","Licences and credits for Loupe, including MuPDF (AGPL-3.0) and the other bundled libraries.",lic,"loupe"))
 write("404.html",page("404.html","Page not found","",nf,""))
