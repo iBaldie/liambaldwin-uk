@@ -37,14 +37,14 @@ a.ul:hover::after,a.ul:focus-visible::after{transform:scaleX(1)}
 .name{font-weight:500;font-size:clamp(5.2rem,16.5vw,14.5rem);letter-spacing:-.055em;line-height:.82;max-width:14ch}
 .name .ln{display:block}
 .role{margin-top:2.4rem;font-size:clamp(1.15rem,2vw,1.45rem);color:var(--dim);font-weight:400}
+.role a{color:inherit;text-decoration:none;position:relative}
 .role em{font-style:italic;color:var(--ink);white-space:nowrap}
+.role a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left center;transition:transform .3s var(--ease)}
+.role a:hover::after,.role a:focus-visible::after{transform:scaleX(1)}
 
 .bottom{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:end;padding-top:2rem;border-top:1px solid var(--line)}
 .meta{display:flex;flex-direction:column;gap:1.8rem}
 .links{display:flex;flex-wrap:wrap;gap:1.2rem 2.4rem;font-size:14px}
-.ul.ph{border-bottom:1px dashed #555;color:var(--mute);cursor:default}
-.ul.ph::after{display:none}
-.ul.ph em{font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.06em;margin-left:.3rem;color:var(--mute)}
 .copy{font:400 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
 
 /* now playing (sample state; same markup is filled by /.netlify/functions/now-playing later) */

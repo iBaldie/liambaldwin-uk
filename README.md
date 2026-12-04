@@ -17,4 +17,4 @@ Screenshots on the Loupe page use synthetic test PDFs.
 
 Dark, cinematic home (`public/assets/home.css`), standalone from the Loupe pages. Fonts: Space Grotesk + DM Mono, self-hosted woff2 in `public/assets/fonts/` with their SIL OFL 1.1 licences.
 
-Placeholders live in the config block at the top of `build.py`: `ROLE_TITLE` (confirm), `SOCIAL` LinkedIn/X URLs (unset), `SHOW_PLACEHOLDERS` (**must be `False` before production**; it only exists so the preview shows where the links go), and `NOW_PLAYING` (sample state; set `live` to `True` once a Netlify function at `/.netlify/functions/now-playing` exists, see `public/assets/now-playing.js`).
+Social links and the company URL live in the config block at the top of `build.py` (`SOCIAL`, `COMPANY_URL`). `SHOW_PLACEHOLDERS` must stay `False`. The now-playing widget is still a labelled sample; set `NOW_PLAYING["live"]` to `True` once a Netlify function at `/.netlify/functions/now-playing` exists (see `public/assets/now-playing.js`).

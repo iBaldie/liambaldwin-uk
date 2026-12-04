@@ -1,26 +1,25 @@
 #!/usr/bin/env python3
 """Generates the static pages. Run: python3 build.py  (outputs are committed; Netlify just serves the repo root)."""
-import os, html
+import os, html, json
 SITE="https://liambaldwin.uk"
 DMG_URL="https://github.com/iBaldie/liambaldwin-uk/releases/download/loupe-v1.0.0/Loupe-1.0.0.dmg"
 DMG_BYTES="52,477,959"; DMG_SIZE="52.5 MB"
 DMG_SHA="51d6e7f8c6273f3b7ea3da8dae502b182b5298b7406a95950d2b84261b8af12d"
 ISSUES="https://github.com/iBaldie/liambaldwin-uk/issues"
-GH="https://github.com/iBaldie"
+GH="https://github.com/iBaldie/"
+COMPANY_URL="https://printevolved.co.uk/"
 
-# ---------------- Home page config (placeholders: confirm with Liam) ----------------
-# TODO(Liam): confirm the exact role title. Public articles (Gelato, Quadient, Printweek) say "Technical Director".
+# ---------------- Home page config ----------------
 ROLE_TITLE = "Chief Technology Officer"
 COMPANY = "Print Evolved"
-# TODO(Liam): set real URLs. None = not confirmed yet. Do not guess.
+# Confirmed by Liam, 4 Dec 2026. A missing url is omitted from the page (SHOW_PLACEHOLDERS must stay False).
 SOCIAL = [
     {"key": "github",   "name": "GitHub",   "url": GH},
-    {"key": "linkedin", "name": "LinkedIn", "url": None},  # TODO data-placeholder="linkedin": Liam to confirm profile URL
-    {"key": "x",        "name": "X",        "url": None},  # TODO data-placeholder="x": Liam to confirm handle / URL
+    {"key": "linkedin", "name": "LinkedIn", "url": "https://www.linkedin.com/in/liambaldwin/"},
+    {"key": "x",        "name": "X",        "url": "https://x.com/ibaldie"},  # handle @ibaldie
+    {"key": "spotify",  "name": "Spotify",  "url": "https://open.spotify.com/user/ibaldie"},
 ]
-# PREVIEW ONLY: True shows an unconfirmed link as a dashed, non-clickable "placeholder" so Liam can see where it goes.
-# MUST be False before this ever reaches production: then unconfirmed links are omitted entirely.
-SHOW_PLACEHOLDERS = True
+SHOW_PLACEHOLDERS = False
 # Now playing. SAMPLE only: no Spotify app, no secrets. To go live later: add a Netlify function at
 # /.netlify/functions/now-playing returning JSON {isPlaying, title, artist, album, albumArt, url} and set LIVE = True.
 NOW_PLAYING = {
@@ -87,9 +86,7 @@ def social_links():
     for it in SOCIAL:
         if it["url"]:
             out.append(f'<a class="ul" href="{html.escape(it["url"])}" rel="me noopener"><span>{it["name"]}</span></a>')
-        elif SHOW_PLACEHOLDERS:
-            out.append(f'<!-- TODO data-placeholder="{it["key"]}": set SOCIAL url in build.py -->\n<span class="ul ph" data-placeholder="{it["key"]}">{it["name"]} <em>placeholder</em></span>')
-        # else: hidden until confirmed
+        # else: omitted (SHOW_PLACEHOLDERS is False)
     return "\n".join(out)
 
 def now_playing():
@@ -97,7 +94,7 @@ def now_playing():
     live = "true" if NOW_PLAYING["live"] else "false"
     return f"""<aside class="now" id="now-playing" aria-label="Now playing" data-live="{live}" data-state="sample" data-endpoint="{NOW_PLAYING['endpoint']}">
 <div class="now-top"><span class="kicker">Now playing</span><span class="sample" data-sample-label>Sample, not live</span></div>
-<a class="now-body" href="#now-playing" data-link>
+<a class="now-body" href="https://open.spotify.com/user/ibaldie" rel="noopener" data-link>
 <span class="cover" aria-hidden="true"><span class="cover-art" data-cover><i class="c-sky"></i><i class="c-sun"></i><i class="c-road"></i></span></span>
 <span class="now-meta"><span class="now-title" data-title>{html.escape(s_["title"])}</span><span class="now-artist" data-artist>{html.escape(s_["artist"])}</span><span class="now-album" data-album>{html.escape(s_["album"])}</span></span>
 <span class="pulse" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -108,6 +105,17 @@ def home_page():
     title = "Liam Baldwin"
     desc = f"Liam Baldwin, {ROLE_TITLE} at {COMPANY}. Home of Loupe, a macOS PDF viewer for print production."
     live_js = '<script src="/assets/now-playing.js" defer></script>'
+    same_as = [it["url"] for it in SOCIAL if it.get("url")]
+    json_ld = {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Liam Baldwin",
+        "url": SITE + "/",
+        "jobTitle": ROLE_TITLE,
+        "worksFor": {"@type": "Organization", "name": COMPANY, "url": COMPANY_URL},
+        "sameAs": same_as,
+    }
+    ld = html.escape(json.dumps(json_ld, ensure_ascii=False, separators=(",", ":")), quote=False)
     return f"""<!doctype html>
 <html lang="en-GB">
 <head>
@@ -129,6 +137,7 @@ def home_page():
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/home.css">
+<script type="application/ld+json">{ld}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -139,8 +148,7 @@ def home_page():
 </header>
 <main id="main" class="stage">
 <h1 class="name"><span class="ln">Liam</span> <span class="ln">Baldwin</span></h1>
-<!-- TODO(Liam): confirm role title in build.py ROLE_TITLE -->
-<p class="role">{ROLE_TITLE} at <em>{COMPANY}</em>.</p>
+<p class="role">{ROLE_TITLE} at <a href="{COMPANY_URL}" rel="noopener"><em>{COMPANY}</em></a>.</p>
 </main>
 <footer class="bottom">
 {now_playing()}
