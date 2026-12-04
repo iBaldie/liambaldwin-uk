@@ -6,29 +6,35 @@
 <title>Loupe licences &amp; credits</title>
 <meta name="description" content="Licences and credits for Loupe, including MuPDF (AGPL-3.0) and the other bundled libraries.">
 <link rel="canonical" href="https://liambaldwin.uk/loupe/licences/">
-<meta name="theme-color" content="#f7f5f0">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Liam Baldwin">
 <meta property="og:title" content="Loupe licences &amp; credits"><meta property="og:description" content="Licences and credits for Loupe, including MuPDF (AGPL-3.0) and the other bundled libraries.">
-<meta property="og:url" content="https://liambaldwin.uk/loupe/licences/"><meta property="og:image" content="https://liambaldwin.uk/assets/og.png">
+<meta property="og:url" content="https://liambaldwin.uk/loupe/licences/"><meta property="og:image" content="https://liambaldwin.uk/assets/og-loupe.png">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/style.css">
-
+<link rel="preload" href="/assets/fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/loupe.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-header"><div class="wrap">
-<a class="brand" href="/"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="12.5" fill="#fff" stroke="#15151a" stroke-width="2"/><circle cx="12.5" cy="14" r="2.6" fill="#00a0e3"/><circle cx="21" cy="13" r="2.6" fill="#e6007e"/><circle cx="14" cy="21.5" r="2.6" fill="#ffd500"/><circle cx="21.5" cy="21" r="2.1" fill="#1a1a1a"/><path d="M26 26l6 6" stroke="#15151a" stroke-width="3" stroke-linecap="round"/></svg><span>Liam Baldwin</span></a>
-<nav aria-label="Main"><ul><li><a href="/">Home</a></li><li><a href="/loupe/" aria-current="page">Loupe</a></li></ul></nav>
-</div></header>
+<div class="shell">
+<header class="top">
+<a class="wordmark" href="/">Liam Baldwin</a>
+<nav class="main" aria-label="Main"><a class="ul" href="/loupe/"><span>Loupe</span></a></nav>
+</header>
+</div>
 <main id="main">
 
+<section class="section" style="padding-top:2rem">
+<div class="litho" aria-hidden="true"><span class="dots c"></span><span class="dots m"></span></div>
 <div class="wrap"><div class="prose">
-<div class="page-title"><p class="eyebrow"><span class="bar" aria-hidden="true"><i style="background:var(--c)"></i><i style="background:var(--m)"></i><i style="background:var(--y)"></i><i style="background:var(--k)"></i></span>Loupe 1.0.0</p><h1>Licences &amp; credits</h1></div>
+<div class="page-title"><p class="kicker">Loupe 1.0.0</p><h1>Licences &amp; credits</h1></div>
 <h2>Loupe</h2>
 <p>Copyright © 2026 Liam Baldwin.</p>
 <h2>MuPDF and the AGPL</h2>
@@ -41,11 +47,18 @@
 </div></div>
 <div class="wrap" style="margin-bottom:3rem"><div class="prose"><div class="table-wrap"><table><thead><tr><th>Library</th><th>Author</th><th>Licence</th></tr></thead><tbody><tr><td>MuPDF 1.27.2</td><td>Artifex Software</td><td>GNU AGPL-3.0</td></tr><tr><td>jbig2dec</td><td>Artifex Software</td><td>GNU AGPL-3.0</td></tr><tr><td>FreeType</td><td>The FreeType Project</td><td>FreeType Licence / GPLv2</td></tr><tr><td>HarfBuzz</td><td>HarfBuzz authors</td><td>MIT</td></tr><tr><td>libjpeg-turbo</td><td>libjpeg-turbo authors</td><td>BSD-style / IJG</td></tr><tr><td>OpenJPEG</td><td>OpenJPEG authors</td><td>BSD-2-Clause</td></tr><tr><td>gumbo-parser</td><td>Google</td><td>Apache-2.0</td></tr><tr><td>Brotli</td><td>Google</td><td>MIT</td></tr><tr><td>Leptonica</td><td>Dan Bloomberg</td><td>BSD-2-Clause</td></tr><tr><td>Tesseract</td><td>Tesseract authors</td><td>Apache-2.0</td></tr><tr><td>libarchive</td><td>libarchive authors</td><td>BSD-2-Clause</td></tr><tr><td>OpenSSL libcrypto</td><td>OpenSSL project</td><td>Apache-2.0</td></tr><tr><td>Zstandard</td><td>Meta</td><td>BSD</td></tr><tr><td>LZ4</td><td>Yann Collet</td><td>BSD-2-Clause</td></tr><tr><td>xz / liblzma</td><td>The Tukaani project</td><td>0BSD</td></tr><tr><td>libb2</td><td>BLAKE2 authors</td><td>CC0</td></tr><tr><td>libtiff</td><td>libtiff authors</td><td>libtiff licence</td></tr><tr><td>libpng</td><td>libpng authors</td><td>libpng licence</td></tr><tr><td>WebP</td><td>Google</td><td>BSD</td></tr><tr><td>giflib</td><td>giflib authors</td><td>MIT</td></tr><tr><td>ICU</td><td>Unicode, Inc.</td><td>Unicode licence</td></tr></tbody></table></div>
 <p class="fine" style="margin-top:1rem">Product names are trademarks of their owners. Loupe is independent and not affiliated with or endorsed by callas software or Artifex.</p></div></div>
+</section>
 
 </main>
-<footer class="site-footer"><div class="wrap">
-<div><div>© 2026 Liam Baldwin</div><div class="colorbar" aria-hidden="true"><i style="background:var(--c)"></i><i style="background:var(--m)"></i><i style="background:var(--y)"></i><i style="background:var(--k)"></i><i class="g"></i><i style="background:#ddd"></i><i style="background:#bbb"></i><i style="background:#999"></i><i style="background:#777"></i><i style="background:#555"></i></div></div>
-<ul><li><a href="/">Home</a></li><li><a href="/loupe/">Loupe</a></li><li><a href="/loupe/licences/">Licences &amp; credits</a></li><li><a href="https://github.com/iBaldie/" rel="me noopener">GitHub</a></li></ul>
-</div></footer>
+<footer class="site-end">
+<p class="copy">&copy; 2026 Liam Baldwin</p>
+<nav aria-label="Footer">
+<a class="ul" href="/"><span>Home</span></a>
+<a class="ul" href="/loupe/"><span>Loupe</span></a>
+<a class="ul" href="/loupe/licences/" aria-current="page"><span>Licences</span></a>
+<a class="ul" href="https://github.com/iBaldie/" rel="me noopener"><span>GitHub</span></a>
+</nav>
+</footer>
+<script src="/assets/loupe.js" defer></script>
 </body>
 </html>
