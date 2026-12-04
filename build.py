@@ -113,6 +113,7 @@ EXPERIENCE_INTRO = [
 ]
 # LinkedIn title was "Group Technical Director"; Liam asked to show "Chief Technology Officer".
 # LinkedIn About said "Technical Director at Print Evolved"; shown as "CTO at Print Evolved".
+# Opening of the current role description: "As Group Technical Director and Shareholder" → "As CTO and Shareholder".
 EXPERIENCE = [
     {
         "company": "Print Evolved Limited",
@@ -124,7 +125,7 @@ EXPERIENCE = [
                 "dates": "Apr 2022 - Present · 4 yrs 9 mos",
                 "location": "Royal Tunbridge Wells, England, United Kingdom · Hybrid",
                 "paragraphs": [
-                    "As Group Technical Director and Shareholder at Print Evolved, I oversee technology strategy and product development at a group level, working closely with multiple stakeholders, including executive leadership.",
+                    "As CTO and Shareholder at Print Evolved, I oversee technology strategy and product development at a group level, working closely with multiple stakeholders, including executive leadership.",
                     "Following Print Evolved’s acquisition of VR Print, I led the consolidation of our management information systems and web-to-print platforms, creating a standardised and scalable infrastructure across our newly connected locations. This group-level role has enabled me to drive cross-functional alignment and improve operational efficiency, supporting Print Evolved’s growth objectives with unified, impactful technology solutions.",
                 ],
             },
