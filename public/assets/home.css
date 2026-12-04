@@ -208,8 +208,8 @@ a.ul:hover::after,a.ul:focus-visible::after{transform:scaleX(1)}
 .did p + p,.rest p + p{margin-top:.85rem}
 /* first paragraph fades softly into More; fade lifts when expanded */
 .did:has(+ .more:not([open])){
-  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 calc(100% - 1.8rem),transparent 100%);
-  mask-image:linear-gradient(to bottom,#000 0%,#000 calc(100% - 1.8rem),transparent 100%)
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 calc(100% - .4rem),rgba(0,0,0,.7) 100%);
+  mask-image:linear-gradient(to bottom,#000 0%,#000 calc(100% - .4rem),rgba(0,0,0,.7) 100%)
 }
 .more{max-width:40rem}
 .more summary{margin-top:.15rem;display:inline-block;cursor:pointer;font:500 13px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid #333;padding:.2rem 0 3px;transition:color .3s var(--ease),border-color .3s var(--ease)}
