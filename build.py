@@ -718,7 +718,7 @@ def news_section():
         more = '<a class="listen" href="/news/">All news <span aria-hidden="true">→</span></a>'
     thumb = news_thumb_markup(n)
     return f"""<aside class="now news-card" aria-label="Recent news">
-<div class="now-top"><span class="kicker">Recent news</span><a class="ul" href="/experience/"><span>Full experience</span></a></div>
+<div class="now-top"><span class="kicker">Recent news</span></div>
 <a class="now-body" {href}>
 {thumb}
 <span class="now-meta"><span class="now-title">{title}</span><span class="now-artist">{source}</span><span class="now-album">{when}</span></span>
@@ -967,6 +967,7 @@ def home_page():
 <main id="main" class="stage">
 <h1 class="name"><span class="ln">Liam</span> <span class="ln">Baldwin</span></h1>
 <p class="role">{ROLE_TITLE} at <a href="{COMPANY_URL}" rel="noopener"><em>{COMPANY}</em></a>.</p>
+<p class="full-exp"><a class="ul" href="/experience/"><span>Full experience</span></a></p>
 </main>
 <footer class="bottom">
 {now_playing()}
