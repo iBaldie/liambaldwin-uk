@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Recipes</title>
+<meta name="description" content="Recipes from Liam Baldwin.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<style>@font-face{font-family:"Space Grotesk";src:url("/assets/fonts/space-grotesk-var.woff2") format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:"DM Mono";src:url("/assets/fonts/dm-mono-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"DM Mono";src:url("/assets/fonts/dm-mono-500.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+:root{
+  --bg:#fff;--ink:#0a0a0a;--dim:#3d3d3b;--mute:#6e6e6a;--line:#dcdcd8;
+  --sans:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"DM Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#fff;color:var(--ink);font:400 10.5pt/1.45 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+
+/* same A4-width sheet as the recipe page */
+.sheet{width:210mm;max-width:100%;margin:0 auto;padding:14mm 17mm 15mm}
+
+/* header, as on the recipe page */
+.top{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:4mm;border-bottom:1px solid var(--line)}
+.wordmark{font-size:9pt;font-weight:500;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+.ul{display:inline-block;font-size:9pt;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);text-decoration:none}
+.kicker{font:500 7.5pt/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+
+/* page title */
+.head{padding:11mm 0 8mm}
+h1.title{font-weight:500;font-size:50pt;letter-spacing:-.055em;line-height:.84}
+
+/* recipe list */
+.recipes{list-style:none}
+.recipes>li{border-top:1px solid var(--line)}
+.recipes>li:last-child{border-bottom:1px solid var(--line)}
+.entry{display:grid;grid-template-columns:48mm 1fr;gap:8mm;align-items:center;padding:7mm 0;text-decoration:none;color:inherit}
+.thumb{width:48mm;aspect-ratio:4/3;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease,opacity .4s ease}
+.text{display:block}
+.text .kicker{display:block;margin-bottom:3.5mm}
+.name,.sub{display:block}
+.thumb{display:block}
+.name{font-weight:500;font-size:24pt;letter-spacing:-.035em;line-height:1.02;transition:color .3s ease}
+.sub{margin-top:2.6mm;font-size:11pt;line-height:1.35;color:var(--dim);max-width:112mm}
+.entry:hover .thumb img,.entry:focus-visible .thumb img{transform:scale(1.03)}
+.entry:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+.foot{display:flex;justify-content:space-between;margin-top:14mm;padding-top:3.5mm;border-top:1px solid var(--line);font:400 7.5pt/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+
+@media (prefers-reduced-motion:reduce){.thumb img,.name{transition:none}}
+
+/* phones */
+@media screen and (max-width:640px){
+  .sheet{padding:8mm 6mm 10mm}
+  .head{padding:8mm 0 7mm}
+  h1.title{font-size:42pt}
+  .entry{grid-template-columns:30mm 1fr;gap:5mm;padding:5.5mm 0}
+  .thumb{width:30mm}
+  .text .kicker{margin-bottom:2.2mm}
+  .name{font-size:17pt}
+  .sub{margin-top:1.6mm;font-size:9.5pt}
+  .dbr{display:none}
+  .foot{margin-top:10mm}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+<header class="top"><span class="wordmark">Liam Baldwin</span><span class="ul">Recipes</span></header>
+
+<section class="head">
+  <h1 class="title">Recipes</h1>
+</section>
+
+<!--
+  RECIPE LIST: to add a recipe, copy one <li> ... </li> block below and change:
+    href      = the recipe page, e.g. /recipes/another-recipe/
+    img src   = the recipe's photo, e.g. /recipes/another-recipe/photo.jpg
+    img alt   = a short description of the photo
+    .kicker   = "Serves N" (optional)
+    .name     = the recipe name
+    .sub      = the short subtitle
+  Recipes are shown in the order they appear here (newest first).
+  Keep recipe pages unlisted: noindex, not in the sitemap, and no links from the home page or nav.
+-->
+<ul class="recipes">
+  <li>
+    <a class="entry" href="/recipes/braised-ox-cheeks/">
+      <span class="thumb"><img src="/recipes/braised-ox-cheeks/meal-clean.jpg" alt="Braised ox cheeks with horseradish mash, charred hispi cabbage and anise carrots" width="1152" height="864"></span>
+      <span class="text">
+        <span class="kicker">Serves 4</span>
+        <span class="name">Braised Ox Cheeks</span>
+        <span class="sub">Horseradish mash, charred hispi cabbage,<br class="dbr">anise carrots and braising jus</span>
+      </span>
+    </a>
+  </li>
+</ul>
+
+<div class="foot"><span>© 2026 Liam Baldwin</span><span>liambaldwin.uk</span></div>
+</div>
+</body>
+</html>
