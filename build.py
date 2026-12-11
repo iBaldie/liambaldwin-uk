@@ -763,7 +763,7 @@ def news_page():
 <title>News — Liam Baldwin</title>
 <meta name="description" content="News and press about Liam Baldwin, Loupe, Print Evolved and Kingsline.">
 <link rel="canonical" href="{SITE}/news/">
-<meta name="theme-color" content="#000000">
+{THEME_HEAD}
 <meta property="og:type" content="website"><meta property="og:site_name" content="Liam Baldwin">
 <meta property="og:title" content="News — Liam Baldwin">
 <meta property="og:description" content="News and press about Liam Baldwin, Loupe, Print Evolved and Kingsline.">
@@ -779,7 +779,7 @@ def news_page():
 <div class="shell">
 <header class="top">
 <a class="wordmark" href="/">Liam Baldwin</a>
-{top_nav()}
+<div class="top-r">{top_nav()}{THEME_TOGGLE}</div>
 </header>
 <main id="main" class="news-page">
 <h1>News</h1>
@@ -878,8 +878,7 @@ def experience_page():
 <title>Experience \u2014 Liam Baldwin</title>
 <meta name="description" content="Experience \u2014 Liam Baldwin, Chief Technology Officer at Print Evolved.">
 <link rel="canonical" href="{SITE}/experience/">
-<meta name="theme-color" content="#000000">
-<meta name="color-scheme" content="dark">
+{THEME_HEAD}
 <meta property="og:type" content="website"><meta property="og:site_name" content="Liam Baldwin">
 <meta property="og:title" content="Experience \u2014 Liam Baldwin">
 <meta property="og:description" content="Experience \u2014 Liam Baldwin, Chief Technology Officer at Print Evolved.">
@@ -895,7 +894,7 @@ def experience_page():
 <div class="shell">
 <header class="top">
 <a class="wordmark" href="/">Liam Baldwin</a>
-{top_nav("experience")}
+<div class="top-r">{top_nav("experience")}{THEME_TOGGLE}</div>
 </header>
 <main id="main" class="experience-page">
 <h1>Experience</h1>
@@ -940,8 +939,7 @@ def home_page():
 <title>{title}</title>
 <meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{SITE}/">
-<meta name="theme-color" content="#000000">
-<meta name="color-scheme" content="dark">
+{THEME_HEAD}
 <meta property="og:type" content="website"><meta property="og:site_name" content="Liam Baldwin">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:url" content="{SITE}/"><meta property="og:image" content="{SITE}/assets/og-home.png">
@@ -962,7 +960,7 @@ def home_page():
 <div class="shell">
 <header class="top">
 <a class="wordmark" href="/">Liam Baldwin</a>
-{top_nav()}
+<div class="top-r">{top_nav()}{THEME_TOGGLE}</div>
 </header>
 <main id="main" class="stage">
 <h1 class="name"><span class="ln">Liam</span> <span class="ln">Baldwin</span></h1>
@@ -996,6 +994,10 @@ FAVICONS = """<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">"""
 
+# Light / dark / system theme: set before first paint (inline script), toggle in every header.
+THEME_HEAD = '<meta name="color-scheme" content="light dark">\n<meta name="theme-color" content="#000000" data-light="#ffffff" data-dark="#000000">\n<script>(function(){var d=document.documentElement,p,t;try{p=localStorage.getItem("theme")}catch(e){}if(p!=="light"&&p!=="dark")p="system";t=p==="system"?(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):p;d.setAttribute("data-theme-pref",p);d.setAttribute("data-theme",t);d.style.colorScheme=t;var m=document.querySelector(\'meta[name="theme-color"]\');if(m)m.setAttribute("content",t==="dark"?m.getAttribute("data-dark"):m.getAttribute("data-light"))})();</script>\n<link rel="stylesheet" href="/assets/theme.css">\n<script src="/assets/theme.js" defer></script>'
+THEME_TOGGLE = '<div class="theme-toggle" role="group" aria-label="Theme"><button type="button" data-theme-set="light" aria-label="Light" aria-pressed="false" title="Light"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.5 12h-2M21.5 12h-2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button><button type="button" data-theme-set="dark" aria-label="Dark" aria-pressed="false" title="Dark"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button><button type="button" data-theme-set="system" aria-label="System" aria-pressed="false" title="System"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="12" rx="1.5"/><path d="M9 20.5h6M12 16.5v4"/></svg></button></div>'
+
 def dark_page(path, title, desc, body, current="loupe", og="/assets/og-loupe.png", extra_js=""):
     canon = SITE + "/" + path.replace("index.html", "")
     def navlink(href, label, key):
@@ -1010,8 +1012,7 @@ def dark_page(path, title, desc, body, current="loupe", og="/assets/og-loupe.png
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{canon}">
-<meta name="theme-color" content="#000000">
-<meta name="color-scheme" content="dark">
+{THEME_HEAD}
 <meta property="og:type" content="website"><meta property="og:site_name" content="Liam Baldwin">
 <meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:url" content="{canon}"><meta property="og:image" content="{SITE}{og}">
@@ -1026,7 +1027,7 @@ def dark_page(path, title, desc, body, current="loupe", og="/assets/og-loupe.png
 <div class="shell">
 <header class="top">
 <a class="wordmark" href="/">Liam Baldwin</a>
-{top_nav(current, "main")}
+<div class="top-r">{top_nav(current, "main")}{THEME_TOGGLE}</div>
 </header>
 </div>
 <main id="main">

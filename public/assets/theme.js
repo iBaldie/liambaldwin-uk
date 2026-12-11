@@ -1,0 +1,33 @@
+/* Light / dark / system theme toggle. The theme itself is set before first paint by the
+   inline script in <head>; this file wires up the buttons and follows OS changes. */
+(function () {
+  var KEY = "theme", d = document.documentElement;
+  var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  function pref() { var p; try { p = localStorage.getItem(KEY); } catch (e) {} return p === "light" || p === "dark" ? p : "system"; }
+  function resolve(p) { return p === "system" ? (mq && mq.matches ? "dark" : "light") : p; }
+  function apply(p) {
+    var t = resolve(p);
+    d.setAttribute("data-theme-pref", p);
+    d.setAttribute("data-theme", t);
+    d.style.colorScheme = t;
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute("content", t === "dark" ? (m.getAttribute("data-dark") || "#000000") : (m.getAttribute("data-light") || "#ffffff"));
+    var bs = document.querySelectorAll("[data-theme-set]");
+    for (var i = 0; i < bs.length; i++) bs[i].setAttribute("aria-pressed", bs[i].getAttribute("data-theme-set") === p ? "true" : "false");
+  }
+  function set(p) {
+    try { if (p === "system") localStorage.removeItem(KEY); else localStorage.setItem(KEY, p); } catch (e) {}
+    apply(p);
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("[data-theme-set]") : null;
+    if (b) set(b.getAttribute("data-theme-set"));
+  });
+  if (mq) {
+    var onChange = function () { if (pref() === "system") apply("system"); };
+    if (mq.addEventListener) mq.addEventListener("change", onChange); else if (mq.addListener) mq.addListener(onChange);
+  }
+  // another tab changed the choice
+  window.addEventListener("storage", function (e) { if (e.key === KEY || e.key === null) apply(pref()); });
+  apply(pref());
+})();

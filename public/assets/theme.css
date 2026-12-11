@@ -1,0 +1,21 @@
+/* Theme toggle: light / dark / system. Icons only, thin line, sits at the top right of every page's header.
+   Uses each page's own --ink / --mute / --line. */
+.top-r{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:.75rem 1.6rem;min-width:0}
+.top .wordmark{white-space:nowrap}
+/* narrow screens: if the nav and the toggle don't fit on one line, the toggle drops just below the nav, still top right */
+.theme-toggle{display:inline-flex;align-items:center;gap:1px;padding:2px;border:1px solid var(--line);border-radius:999px;line-height:0;flex:none;align-self:center;margin:-7px 0}
+html:not([data-theme-pref]) .theme-toggle{display:none}
+.theme-toggle button{appearance:none;-webkit-appearance:none;display:grid;place-items:center;width:24px;height:24px;padding:0;margin:0;border:0;border-radius:999px;background:transparent;color:var(--mute);cursor:pointer;transition:color .25s ease,background-color .25s ease}
+.theme-toggle svg{width:14px;height:14px;display:block;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.theme-toggle button:hover{color:var(--ink)}
+.theme-toggle button:focus{outline:none}
+.theme-toggle button:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+/* selected: works from first paint (data-theme-pref), aria-pressed is kept in step by theme.js */
+html[data-theme-pref="light"] .theme-toggle [data-theme-set="light"],
+html[data-theme-pref="dark"] .theme-toggle [data-theme-set="dark"],
+html[data-theme-pref="system"] .theme-toggle [data-theme-set="system"]{color:var(--ink);background:var(--tt-sel,rgba(127,127,127,.2))}
+html[data-theme="light"]{--tt-sel:rgba(0,0,0,.08)}
+html[data-theme="dark"]{--tt-sel:rgba(255,255,255,.16)}
+@media (max-width:800px){.top-r{gap:1.1rem}}
+@media (max-width:420px){.theme-toggle button{width:22px;height:22px}.theme-toggle svg{width:13px;height:13px}}
+@media print{.theme-toggle{display:none!important}}
