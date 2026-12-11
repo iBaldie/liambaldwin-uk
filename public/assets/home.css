@@ -245,3 +245,15 @@ a.ul:hover::after,a.ul:focus-visible::after,a.ul[aria-current]::after{transform:
   .experience-page h1,.experience-page .lede,.roles > li,.more .rest{animation:none!important}
   .company-line .co a,.role-line .co a{background-size:0 0}
 }
+
+/* /experience/: the content block is centred in the shell; header and footer stay on the shell edges.
+   Desktop: a subtle timeline down the left of the roles, with a small dot on each company.
+   The line starts and ends on the first and last dots. Mobile keeps the plain list. */
+.experience-page{margin-inline:auto;width:100%}
+@media (min-width:801px){
+  .roles{position:relative;padding-left:2.4rem}
+  .roles > li{position:relative}
+  .roles > li::before{content:"";position:absolute;left:-2.4rem;top:.42em;width:9px;height:9px;margin-left:-4px;border-radius:50%;border:1px solid var(--mute);background:var(--bg);box-sizing:border-box;z-index:1}
+  .roles > li::after{content:"";position:absolute;left:-2.4rem;top:calc(.42em + 9px);bottom:-2.4rem;width:1px;margin-left:-.5px;background:var(--line2)}
+  .roles > li:last-child::after{display:none}
+}

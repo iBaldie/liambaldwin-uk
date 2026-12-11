@@ -35,7 +35,7 @@ code{font-family:var(--mono);font-size:.92em}
 .skip:focus{left:1rem;top:1rem}
 :focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:2px}
 
-.shell{position:relative;z-index:1;width:min(1120px,100% - 5rem);margin-inline:auto;padding:2.4rem 0 2.2rem}
+.shell{position:relative;z-index:1;width:min(1280px,100% - 5rem);margin-inline:auto;padding:2.4rem 0 2.2rem}
 .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:0}
 .wordmark{font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
 nav.main{display:flex;flex-wrap:nowrap;gap:1.6rem;white-space:nowrap}
@@ -93,7 +93,7 @@ a.ul:hover::after,a.ul:focus-visible::after,a.ul[aria-current]::after{transform:
 .section-head{max-width:28em;margin-bottom:2.6rem}
 .section-head h2{font-weight:500;font-size:clamp(2rem,4.5vw,3.2rem);letter-spacing:-.04em;line-height:1.05}
 .section-head p{margin-top:.8rem;color:var(--dim)}
-.wrap{width:min(1120px,100% - 5rem);margin-inline:auto;position:relative;z-index:1}
+.wrap{width:min(1280px,100% - 5rem);margin-inline:auto;position:relative;z-index:1}
 
 /* Screenshots */
 .shots{display:grid;gap:1.4rem}
@@ -148,7 +148,7 @@ tr:last-child td{border-bottom:0}
 td{color:var(--dim)}
 td:first-child{color:var(--ink)}
 
-.site-end{width:min(1120px,100% - 5rem);margin:3rem auto 0;padding:1.6rem 0 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap}
+.site-end{width:min(1280px,100% - 5rem);margin:3rem auto 0;padding:1.6rem 0 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap}
 .site-end .copy{font:400 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
 .site-end nav{display:flex;flex-wrap:wrap;gap:1.2rem 1.8rem}
 
@@ -168,7 +168,7 @@ td:first-child{color:var(--ink)}
 .reveal.in{transform:none}
 
 @media (max-width:800px){
-  .shell,.wrap,.site-end{width:min(1120px,100% - 2rem)}
+  .shell,.wrap,.site-end{width:min(1280px,100% - 2rem)}
   .shell{padding:1.6rem 0}
   nav.main{gap:1.2rem}
   .hero{padding:4.5rem 0 3.5rem;min-height:0}
