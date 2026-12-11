@@ -2,6 +2,7 @@
    inline script in <head>; this file wires up the buttons and follows OS changes. */
 (function () {
   var KEY = "theme", d = document.documentElement;
+  var NEXT = { system: "light", light: "dark", dark: "system" }, NAME = { system: "System", light: "Light", dark: "Dark" };
   var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
   function pref() { var p; try { p = localStorage.getItem(KEY); } catch (e) {} return p === "light" || p === "dark" ? p : "system"; }
   function resolve(p) { return p === "system" ? (mq && mq.matches ? "dark" : "light") : p; }
@@ -12,6 +13,13 @@
     d.style.colorScheme = t;
     var m = document.querySelector('meta[name="theme-color"]');
     if (m) m.setAttribute("content", t === "dark" ? (m.getAttribute("data-dark") || "#000000") : (m.getAttribute("data-light") || "#ffffff"));
+    // single-icon button (phones): label names the current mode and what a tap does
+    var nx = NEXT[p], cs = document.querySelectorAll("[data-theme-cycle]");
+    for (var j = 0; j < cs.length; j++) {
+      var lab = "Theme: " + NAME[p] + ". Tap to switch to " + NAME[nx] + ".";
+      cs[j].setAttribute("aria-label", lab);
+      cs[j].setAttribute("title", lab);
+    }
     var bs = document.querySelectorAll("[data-theme-set]");
     for (var i = 0; i < bs.length; i++) bs[i].setAttribute("aria-pressed", bs[i].getAttribute("data-theme-set") === p ? "true" : "false");
   }
@@ -20,6 +28,8 @@
     apply(p);
   }
   document.addEventListener("click", function (e) {
+    var c = e.target.closest ? e.target.closest("[data-theme-cycle]") : null;
+    if (c) { set(NEXT[pref()]); return; }
     var b = e.target.closest ? e.target.closest("[data-theme-set]") : null;
     if (b) set(b.getAttribute("data-theme-set"));
   });

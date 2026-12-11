@@ -99,7 +99,9 @@ NEWS = [
         "date": "2013-10-04",
         "url": "https://www.digitalprintermag.co.uk/news/31030/the-digital-printer-awards-honour-the-best-of-digital-print/",
         "award": "Supreme Winner",
-        # No usable article hero (no og:image; the page image is a wide logo). Fallback is used.
+        # No usable article hero (no og:image; the page image is a wide logo), so the thumbnail is the real
+        # Digital Printer Awards "dp" mark, cropped from the awards site's own logo (tools/brand/dp-awards-logo.png).
+        "logo_file": "tools/brand/dp-awards-logo.png",
     },
 ]
 
@@ -619,6 +621,35 @@ def make_brand_logo_thumb(n, path):
     tile.save(path, "WEBP", quality=90, method=6)
     return True
 
+def make_file_logo_thumb(src, path):
+    """The real brand mark from a saved source file (symbol only, cropped, not redrawn), on a white tile."""
+    im = Image.open(src).convert("RGBA")
+    flat = Image.new("RGB", im.size, (255, 255, 255))
+    flat.paste(im, (0, 0), im)
+    # crop to the "dp" symbol: the first block of non-white rows, above the year caption
+    import numpy as np
+    a = np.array(flat).astype(int)
+    nonwhite = a.min(axis=2) < 235
+    rows = np.where(nonwhite.any(axis=1))[0]
+    end = rows[0]
+    for y in rows[1:]:
+        if y - end > 4:
+            break
+        end = y
+    sym = nonwhite[: end + 1]
+    cols = np.where(sym.any(axis=0))[0]
+    mark = flat.crop((int(cols.min()), int(rows[0]), int(cols.max()) + 1, int(end) + 1))
+    size = NEWS_THUMB_PX
+    inner = int(round(size * 0.78))
+    w, h = mark.size
+    scale = inner / float(max(w, h))
+    mark = mark.resize((max(1, int(round(w * scale))), max(1, int(round(h * scale)))), Image.Resampling.LANCZOS)
+    tile = Image.new("RGB", (size, size), (255, 255, 255))
+    tile.paste(mark, ((size - mark.size[0]) // 2, (size - mark.size[1]) // 2))
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    tile.save(path, "WEBP", quality=90, method=6)
+    return True
+
 def prepare_news_thumbs():
     os.makedirs(NEWS_THUMB_DIR, exist_ok=True)
     # drop leftover thumbs from earlier slug schemes
@@ -632,7 +663,10 @@ def prepare_news_thumbs():
         wanted.add(os.path.basename(dest))
         kind, detail = "fallback", ""
         try:
-            if n.get("logo"):
+            if n.get("logo_file"):
+                make_file_logo_thumb(n["logo_file"], dest)
+                kind, detail = "logo", "real %s logo from %s" % (n.get("source") or "source", n["logo_file"])
+            elif n.get("logo"):
                 if not make_brand_logo_thumb(n, dest):
                     raise ValueError("official source logo missing")
                 kind, detail = "logo", "official %s logo" % (n.get("source") or "source")
@@ -995,8 +1029,8 @@ FAVICONS = """<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/site.webmanifest">"""
 
 # Light / dark / system theme: set before first paint (inline script), toggle in every header.
-THEME_HEAD = '<meta name="color-scheme" content="light dark">\n<meta name="theme-color" content="#000000" data-light="#ffffff" data-dark="#000000">\n<script>(function(){var d=document.documentElement,p,t;try{p=localStorage.getItem("theme")}catch(e){}if(p!=="light"&&p!=="dark")p="system";t=p==="system"?(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):p;d.setAttribute("data-theme-pref",p);d.setAttribute("data-theme",t);d.style.colorScheme=t;var m=document.querySelector(\'meta[name="theme-color"]\');if(m)m.setAttribute("content",t==="dark"?m.getAttribute("data-dark"):m.getAttribute("data-light"))})();</script>\n<link rel="stylesheet" href="/assets/theme.css">\n<script src="/assets/theme.js" defer></script>'
-THEME_TOGGLE = '<div class="theme-toggle" role="group" aria-label="Theme"><button type="button" data-theme-set="light" aria-label="Light" aria-pressed="false" title="Light"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.5 12h-2M21.5 12h-2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button><button type="button" data-theme-set="dark" aria-label="Dark" aria-pressed="false" title="Dark"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button><button type="button" data-theme-set="system" aria-label="System" aria-pressed="false" title="System"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="12" rx="1.5"/><path d="M9 20.5h6M12 16.5v4"/></svg></button></div>'
+THEME_HEAD = '<meta name="color-scheme" content="light dark">\n<meta name="theme-color" content="#000000" data-light="#ffffff" data-dark="#000000">\n<script>(function(){var d=document.documentElement,p,t;try{p=localStorage.getItem("theme")}catch(e){}if(p!=="light"&&p!=="dark")p="system";t=p==="system"?(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):p;d.setAttribute("data-theme-pref",p);d.setAttribute("data-theme",t);d.style.colorScheme=t;var m=document.querySelector(\'meta[name="theme-color"]\');if(m)m.setAttribute("content",t==="dark"?m.getAttribute("data-dark"):m.getAttribute("data-light"))})();</script>\n<link rel="stylesheet" href="/assets/theme.css?v=2">\n<script src="/assets/theme.js?v=2" defer></script>'
+THEME_TOGGLE = '<div class="theme-toggle" role="group" aria-label="Theme"><button type="button" data-theme-set="light" aria-label="Light" aria-pressed="false" title="Light"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.5 12h-2M21.5 12h-2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button><button type="button" data-theme-set="dark" aria-label="Dark" aria-pressed="false" title="Dark"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button><button type="button" data-theme-set="system" aria-label="System" aria-pressed="false" title="System"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="12" rx="1.5"/><path d="M9 20.5h6M12 16.5v4"/></svg></button></div>' + '<button type="button" class="theme-cycle" data-theme-cycle aria-label="Theme: System. Tap to switch to Light." title="Theme: System. Tap to switch to Light."><svg class="i-system" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="12" rx="1.5"/><path d="M9 20.5h6M12 16.5v4"/></svg><svg class="i-light" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.5 12h-2M21.5 12h-2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="i-dark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>'
 
 def dark_page(path, title, desc, body, current="loupe", og="/assets/og-loupe.png", extra_js=""):
     canon = SITE + "/" + path.replace("index.html", "")
@@ -1020,7 +1054,7 @@ def dark_page(path, title, desc, body, current="loupe", og="/assets/og-loupe.png
 {FAVICONS}
 <link rel="preload" href="/assets/fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/motion.css">
-<link rel="stylesheet" href="/assets/loupe.css">
+<link rel="stylesheet" href="/assets/loupe.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -1213,7 +1247,7 @@ prepare_news_thumbs()
 write("index.html",home_page())
 write("experience/index.html",experience_page())
 write("news/index.html",news_page())
-write("loupe/index.html",dark_page("loupe/index.html","Loupe: a PDF viewer for print production, for Mac","Loupe is a macOS PDF viewer for print production: separations, ink coverage, page boxes, fonts and callas pdfToolbox preflight. Download version 1.0.0 for Apple silicon.",loupe,"loupe",extra_js="/assets/loupe.js"))
-write("loupe/licences/index.html",dark_page("loupe/licences/index.html","Loupe licences & credits","Licences and credits for Loupe, including MuPDF (AGPL-3.0) and the other bundled libraries.",lic,"lic",extra_js="/assets/loupe.js"))
+write("loupe/index.html",dark_page("loupe/index.html","Loupe: a PDF viewer for print production, for Mac","Loupe is a macOS PDF viewer for print production: separations, ink coverage, page boxes, fonts and callas pdfToolbox preflight. Download version 1.0.0 for Apple silicon.",loupe,"loupe",extra_js="/assets/loupe.js?v=2"))
+write("loupe/licences/index.html",dark_page("loupe/licences/index.html","Loupe licences & credits","Licences and credits for Loupe, including MuPDF (AGPL-3.0) and the other bundled libraries.",lic,"lic",extra_js="/assets/loupe.js?v=2"))
 write("404.html",dark_page("404.html","Page not found","Page not found.",nf,""))
 print("ok; external links set to new tab:", EXT_LINKS_CHANGED)

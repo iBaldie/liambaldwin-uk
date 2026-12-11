@@ -1,1 +1,2 @@
 Official Gelato wordmark+symbol, downloaded 4 Dec 2026 from https://a.storyblok.com/f/165154/261x55/ecf04f407f/gelato_logo_black.svg (Gelato’s Storyblok CDN, same file the gelato.com site uses). The news tile uses only the symbol path from this SVG, on white.
+dp-awards-logo.png: the Digital Printer Awards logo, downloaded unaltered from https://www.digitalprinterawards.co.uk/wp-content/uploads/DP_Awards_2026.png on 11 Dec 2026. build.py crops the dp symbol (drops the year caption) for the news thumbnail.

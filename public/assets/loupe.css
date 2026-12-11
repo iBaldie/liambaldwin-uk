@@ -17,7 +17,7 @@
   --mono:"DM Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
 }
 /* Light theme: the same layout in black on white. Dark (above) is the original look.
-   The demo cards stay dark in both themes: they show Loupe's own (dark) interface. */
+   The demo cards have their own light version (end of file), matching Loupe's light appearance. */
 html[data-theme="light"]{
   --bg:#fff;--ink:#0a0a0a;--dim:#3d3d3b;--mute:#6b6b67;--line:#dcdcd8;--line2:#c4c4bf;--card:#f6f6f4;
   --on-ink:#fff;--on-ink-dim:#c8c8c2;--frame-bg:#f4f4f2;--frame-shadow:0 24px 60px -20px rgba(0,0,0,.22),0 0 0 1px rgba(0,0,0,.03);
@@ -560,6 +560,137 @@ section#demos>.wrap>.note{margin-top:1.6rem}
   .dcard:hover{box-shadow:none}
 }
 
-/* Light theme: demo cards keep Loupe's dark interface, framed for a white page */
-html[data-theme="light"] .dcard{border-color:rgba(0,0,0,.1);box-shadow:0 24px 60px -34px rgba(0,0,0,.35)}
+/* ====== Light theme: the demo cards in Loupe's light appearance ======
+   Loupe follows the macOS light appearance, so these are the app's light-mode surfaces, not an inversion of the dark ones:
+   toolbar and sidebar near white, inspector #f7f7f7, grouped panels #f1f1f1, controls #dddcdc, canvas mid grey #949494,
+   blue accent #0069f8 with white text. Values were sampled from Loupe's own light screenshots
+   (boxes-edit-light.png, separations-violet-off-light.png in the Loupe repo). Dark (above) is unchanged.
+   Switched by html[data-theme], which the inline script sets before first paint, so there is no flash. */
+html[data-theme="light"]{--warn:#c26b00}
+html[data-theme="light"] .dcard{border-color:rgba(0,0,0,.1);background:linear-gradient(180deg,#f9f9f8 0%,#f4f4f2 100%);box-shadow:0 24px 60px -34px rgba(0,0,0,.35)}
 html[data-theme="light"] .dcard:hover{border-color:rgba(0,0,0,.2);box-shadow:0 30px 70px -30px rgba(0,0,0,.4),0 0 60px -30px rgba(10,108,255,.3)}
+html[data-theme="light"] .dcap h3{color:#0a0a0a}
+html[data-theme="light"] .dcap p{color:#6b6b67}
+html[data-theme="light"] .app{color:#1d1d1f}
+html[data-theme="light"] .app small{color:#6e6e73}
+html[data-theme="light"] .pg{box-shadow:0 6px 18px -6px rgba(0,0,0,.32),0 0 0 1px rgba(0,0,0,.07)}
+html[data-theme="light"] .statpill{background:rgba(238,238,238,.9);color:#3b3c3c;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+/* inspector */
+html[data-theme="light"] .seg{background:#e6e6e6}
+html[data-theme="light"] .seg b{color:#1d1d1f}
+html[data-theme="light"] .seg b.on{background:#0069f8;color:#fff}
+html[data-theme="light"] .grp{background:#f1f1f1;border-color:#e3e3e3}
+html[data-theme="light"] .gh{color:#6e6e73}
+html[data-theme="light"] .sw{background:#0069f8}
+html[data-theme="light"] .sw::after{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.28)}
+html[data-theme="light"] .sw.off{background:#dedede}
+html[data-theme="light"] .sw.off::after{background:#fff}
+html[data-theme="light"] .plate{background:#e4e4e4}
+html[data-theme="light"] .chip{border-color:rgba(0,0,0,.12);box-shadow:0 1px 2px rgba(0,0,0,.18)}
+html[data-theme="light"] .c-k{border-color:rgba(0,0,0,.2)}
+html[data-theme="light"] .bdg{background:#d4d5d4;color:#48484a}
+html[data-theme="light"] .bdg.spot{background:rgba(190,70,240,.15);color:#9a22c8}
+html[data-theme="light"] .pc{color:#6e6e73}
+html[data-theme="light"] .btns b,html[data-theme="light"] .btns2 b{background:#dcdcdc;color:#1d1d1f}
+html[data-theme="light"] .btns b.on{background:#0069f8;color:#fff}
+html[data-theme="light"] .ptr{filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+/* toolbar card */
+html[data-theme="light"] .win{background:#fbfbfb;border-color:rgba(0,0,0,.1)}
+html[data-theme="light"] .tbar{background:#f6f6f6;border-bottom-color:rgba(0,0,0,.08)}
+html[data-theme="light"] .tb-ic,html[data-theme="light"] .tb-group span{color:#3a3a3c}
+html[data-theme="light"] .tb-group{background:#e8e8e8}
+html[data-theme="light"] .tb-group span.on,html[data-theme="light"] .tb-group span.lit{background:#0069f8;color:#fff}
+html[data-theme="light"] .tb-pill{background:#e8e8e8;color:#1d1d1f}
+html[data-theme="light"] .thumbs{background:#f3f3f3;border-right-color:rgba(0,0,0,.08)}
+html[data-theme="light"] .th{box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+html[data-theme="light"] .th.on{box-shadow:0 0 0 2px #0069f8}
+html[data-theme="light"] .stagepg{background:#949494}
+/* boxes card */
+html[data-theme="light"] .bh span{color:#6e6e73}
+html[data-theme="light"] .ck:not(.on){background:#d2d2d2}
+html[data-theme="light"] .ck{background:#0069f8}
+html[data-theme="light"] .fl em{background:#dddcdc;color:#1d1d1f}
+html[data-theme="light"] .fl em.edit,html[data-theme="light"] .fld.edit{background:#dbe8ff;box-shadow:0 0 0 1.5px #0069f8}
+/* ink card */
+html[data-theme="light"] .big em{color:#6e6e73}
+html[data-theme="light"] .lim.ok{color:#248a3d}
+html[data-theme="light"] .lim.bad{color:#c26b00}
+html[data-theme="light"] .gauge i{box-shadow:0 0 0 1.5px #f1f1f1}
+html[data-theme="light"] .fld,html[data-theme="light"] .stp{background:#dddcdc;color:#1d1d1f}
+html[data-theme="light"] .fineline{color:#6e6e73}
+html[data-theme="light"] .brow .bar{background:#dcdcdc}
+html[data-theme="light"] .brow span:last-child{color:#1d1d1f}
+html[data-theme="light"] .tot{border-top-color:rgba(0,0,0,.09)}
+/* fonts card */
+html[data-theme="light"] .ch{background:#dcdcdc;color:#3a3a3c}
+html[data-theme="light"] .ch.g{background:#e2e2e2}
+html[data-theme="light"] .ch.tt{background:rgba(124,92,255,.14);color:#5b3fe0}
+html[data-theme="light"] .ch.em{background:rgba(52,199,89,.17);color:#1c7f37}
+html[data-theme="light"] .ch.ss{background:rgba(10,132,255,.13);color:#0a63c9}
+html[data-theme="light"] .ch.ms{background:rgba(255,69,58,.13);color:#d1241a}
+html[data-theme="light"] .frow{background:#e8e8e8}
+html[data-theme="light"] .frow .ic.ok{color:#248a3d}
+html[data-theme="light"] .frow .ic.wn{color:#c26b00}
+html[data-theme="light"] .fn span{color:#48484a}
+/* preflight card */
+html[data-theme="light"] .tile.e{background:rgba(255,69,58,.14);color:#d1241a}
+html[data-theme="light"] .tile.w{background:rgba(255,159,10,.17);color:#b86200}
+html[data-theme="light"] .tile.i{background:rgba(10,132,255,.13);color:#0a63c9}
+html[data-theme="light"] .tile.fx{background:rgba(52,199,89,.17);color:#1c7f37}
+html[data-theme="light"] .tile.e b,html[data-theme="light"] .tile.w b,html[data-theme="light"] .tile.i b,html[data-theme="light"] .tile.fx b{color:#1d1d1f}
+html[data-theme="light"] .fnd.warn .ic{color:#d97f00}
+html[data-theme="light"] .fnd.info .ic{color:#0a63c9}
+html[data-theme="light"] .fnd.ok .ic{color:#248a3d}
+html[data-theme="light"] .fnd small{color:#6e6e73}
+/* reports card */
+html[data-theme="light"] .finder{background:#fbfbfb;border-color:rgba(0,0,0,.1)}
+html[data-theme="light"] .fbar{background:#f4f4f4;border-bottom-color:rgba(0,0,0,.08)}
+html[data-theme="light"] .fexp{background:#e8e8e8;color:#1d1d1f}
+html[data-theme="light"] .fexp.on{background:#0069f8;color:#fff}
+html[data-theme="light"] .fexp kbd{color:#6e6e73}
+html[data-theme="light"] .fexp.on kbd{color:#d6e6ff}
+html[data-theme="light"] .fhead{color:#6e6e73;border-bottom-color:rgba(0,0,0,.08)}
+html[data-theme="light"] .fr em{color:#6e6e73}
+html[data-theme="light"] .fr.new.flash{background:rgba(0,105,248,.13)}
+html[data-theme="light"] .fi{box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+html[data-theme="light"] .fstat{color:#248a3d}
+/* arrange card */
+html[data-theme="light"] .asb{background:#f3f3f3;border-color:rgba(0,0,0,.08)}
+html[data-theme="light"] .atools{color:#48484a}
+html[data-theme="light"] .atools span.lit{background:#0069f8;color:#fff}
+html[data-theme="light"] .ath .pic{box-shadow:0 0 0 1px rgba(0,0,0,.14)}
+html[data-theme="light"] .ath small{color:#3a3a3c}
+html[data-theme="light"] .ath.sel .pic{box-shadow:0 0 0 2px #0069f8}
+html[data-theme="light"] .ath .bdg{background:rgba(10,132,255,.14);color:#0a63c9}
+html[data-theme="light"] .afoot{border-top-color:rgba(0,0,0,.08)}
+html[data-theme="light"] .afoot small{color:#3a3a3c}
+html[data-theme="light"] .afoot small.dim{color:#6e6e73}
+html[data-theme="light"] .abtns b{background:#dcdcdc;color:#1d1d1f}
+html[data-theme="light"] .abtns b.pri{background:#0069f8;color:#fff}
+html[data-theme="light"] .arr>.pg{box-shadow:0 0 0 14px #949494}
+/* edit cards */
+html[data-theme="light"] .lbl,html[data-theme="light"] .stat,html[data-theme="light"] .sess .empty{color:#6e6e73}
+html[data-theme="light"] .inp{background:#e4e4e4;color:#1d1d1f}
+html[data-theme="light"] .inp.focus{background:#e3edff;box-shadow:0 0 0 1.5px #0069f8}
+html[data-theme="light"] .inp.focus::after{background:#1d1d1f}
+html[data-theme="light"] .add{background:#dcdcdc;color:#1d1d1f}
+html[data-theme="light"] .add.press{background:#0069f8;color:#fff}
+html[data-theme="light"] .sess .ent .ic{color:#6e6e73}
+html[data-theme="light"] .stat.g{color:#248a3d}
+html[data-theme="light"] .stat.g:not(:empty)::before{background:#2a9d4a}
+html[data-theme="light"] .cbx{background:#d2d2d2}
+html[data-theme="light"] .cbx.on{background:#1d1d1f}
+html[data-theme="light"] .cbx.on::after{border-color:#fff}
+/* compare card */
+html[data-theme="light"] .sheet{background:#f6f6f6;border-color:rgba(0,0,0,.1);box-shadow:0 20px 50px -20px rgba(0,0,0,.25)}
+html[data-theme="light"] .sum{color:#3a3a3c}
+html[data-theme="light"] .sh-b b{background:#dcdcdc;color:#1d1d1f}
+html[data-theme="light"] .sh-b b.pri{background:#0069f8;color:#fff}
+/* callas card */
+html[data-theme="light"] .lh{color:#6e6e73}
+html[data-theme="light"] .cli .ic{color:#2f7bf0}
+html[data-theme="light"] .cli.on{background:rgba(0,105,248,.12)}
+html[data-theme="light"] .runbtn{background:#dcdcdc;color:#1d1d1f}
+html[data-theme="light"] .runbtn.press{background:#0069f8;color:#fff}
+html[data-theme="light"] .cbar{background:#dcdcdc}
+

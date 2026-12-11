@@ -18,4 +18,28 @@ html[data-theme="light"]{--tt-sel:rgba(0,0,0,.08)}
 html[data-theme="dark"]{--tt-sel:rgba(255,255,255,.16)}
 @media (max-width:800px){.top-r{gap:1.1rem}}
 @media (max-width:420px){.theme-toggle button{width:22px;height:22px}.theme-toggle svg{width:13px;height:13px}}
-@media print{.theme-toggle{display:none!important}}
+/* Phones (max-width 520px): the three-icon pill becomes one icon button that loops system, light, dark.
+   The icon shows the current choice. It stays on the header line, top right. */
+.theme-cycle{display:none;position:relative;appearance:none;-webkit-appearance:none;place-items:center;flex:none;width:28px;height:28px;padding:0;margin:-6px 0;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);line-height:0;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .25s ease,background-color .25s ease,border-color .25s ease}
+.theme-cycle::after{content:"";position:absolute;inset:-8px}
+.theme-cycle svg{display:none;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+html[data-theme-pref="system"] .theme-cycle .i-system,html[data-theme-pref="light"] .theme-cycle .i-light,html[data-theme-pref="dark"] .theme-cycle .i-dark{display:block}
+@media (hover:hover){.theme-cycle:hover{background:var(--tt-sel,rgba(127,127,127,.2))}}
+.theme-cycle:focus{outline:none}
+.theme-cycle:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (max-width:520px){
+  .theme-toggle{display:none!important}
+  html[data-theme-pref] .theme-cycle{display:inline-grid}
+  .top-r{flex-wrap:nowrap;gap:.9rem}
+}
+/* very narrow phones (320): tighten the header so wordmark, nav and the icon share one line */
+@media (max-width:360px){
+  html .top .wordmark{letter-spacing:.07em}
+  html .top nav{gap:.8rem}
+  html .top-r{gap:.7rem}
+}
+@media (max-width:340px){
+  html .top .wordmark{font-size:12px;letter-spacing:.05em}
+  html .top nav{gap:.65rem}
+}
+@media print{.theme-toggle,.theme-cycle{display:none!important}}

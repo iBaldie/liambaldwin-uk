@@ -199,7 +199,7 @@
       });
       $(c, '[data-ink="zeros"]').textContent = zeros.length ? "0 %: " + zeros.join(", ") : "";
       var t = $(c, '[data-ink="tac"]'); t.textContent = p.tac.toFixed(1) + "%";
-      t.style.color = p.tac > lim ? "#ff9f0a" : "";
+      t.style.color = p.tac > lim ? "var(--warn,#ff9f0a)" : "";
     },
     reset: function (c) {
       KINDS.ink.init(c); var d = c._ink;
