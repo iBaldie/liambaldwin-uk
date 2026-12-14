@@ -7,9 +7,9 @@ from datetime import date
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 SITE="https://liambaldwin.uk"
-DMG_URL="https://github.com/iBaldie/liambaldwin-uk/releases/download/loupe-v1.0.0/Loupe-1.0.0.dmg"
-DMG_BYTES="50,211,294"; DMG_SIZE="50.2 MB"
-DMG_SHA="6b4d84c0a7f125554992e4ee0fc0eb9b1956f03b0f3fddcd35456bad8f743421"
+DMG_URL="https://github.com/iBaldie/liambaldwin-uk/releases/download/loupe-v1.1.0/Loupe-1.1.0.dmg"
+DMG_BYTES="53,252,383"; DMG_SIZE="53.3 MB"
+DMG_SHA="4030bf8fca489be3bfd9a67fc9a996d5644ec6ebffd086a6a5fc5c0e4fbf7025"
 ISSUES="https://github.com/iBaldie/liambaldwin-uk/issues"
 GH="https://github.com/iBaldie/"
 COMPANY_URL="https://printevolved.co.uk/"
@@ -1092,14 +1092,14 @@ loupe = f'''
   <span class="rosette"><i class="c"></i><i class="m"></i><i class="y"></i></span>
   <span class="dots c"></span><span class="dots m"></span>
 </div>
-<p class="kicker">Loupe for Mac &middot; Version 1.0.0</p>
+<p class="kicker">Loupe for Mac &middot; Version 1.1.0</p>
 <div class="hero-icon">
 <img src="/assets/img/loupe-icon.webp" srcset="/assets/img/loupe-icon.webp 1x, /assets/img/loupe-icon-2x.webp 2x" width="352" height="352" alt="The Loupe app icon: a 10x loupe over a printed landscape, with colour dots in the lens, registration marks and a colour bar" fetchpriority="high">
 </div>
 <h1>Loupe</h1>
 <p class="lede">A PDF viewer for print production. Look inside the file before it goes to press.</p>
 <div class="actions">
-<a class="btn" href="{DMG_URL}" download>{DL_ICON}Download for Mac <small>1.0.0 &middot; {DMG_SIZE}</small></a>
+<a class="btn" href="{DMG_URL}" download>{DL_ICON}Download for Mac <small>1.1.0 &middot; {DMG_SIZE}</small></a>
 </div>
 <p class="hint">Won&rsquo;t open the first time? <a href="#first-launch">Here&rsquo;s the one-line fix</a></p>
 </section>
@@ -1139,17 +1139,17 @@ loupe = f'''
 <div class="download reveal">
 <img src="/assets/img/loupe-icon-sm.webp" srcset="/assets/img/loupe-icon-sm.webp 1x, /assets/img/loupe-icon-sm-2x.webp 2x" width="180" height="180" alt="" loading="lazy">
 <div>
-<h3>Loupe 1.0.0 for Mac</h3>
+<h3>Loupe 1.1.0 for Mac</h3>
 <dl class="facts">
-<dt>Version</dt><dd>1.0.0</dd>
+<dt>Version</dt><dd>1.1.0</dd>
 <dt>Requires</dt><dd>macOS 26 or later</dd>
 <dt>Processor</dt><dd>Apple silicon (M1 or later). Intel Macs are not supported.</dd>
 <dt>Size</dt><dd>{DMG_SIZE} ({DMG_BYTES} bytes)</dd>
 <dt>Format</dt><dd>Disk image (.dmg)</dd>
 <dt>Signing</dt><dd>Ad-hoc signed, not notarised by Apple</dd>
 </dl>
-<div><a class="btn" href="{DMG_URL}" download>{DL_ICON}Download Loupe-1.0.0.dmg</a></div>
-<p class="fine" style="margin:1.3rem 0 .4rem">SHA-256 checksum. Check it in Terminal with <code>shasum -a 256 Loupe-1.0.0.dmg</code>.</p>
+<div><a class="btn" href="{DMG_URL}" download>{DL_ICON}Download Loupe-1.1.0.dmg</a></div>
+<p class="fine" style="margin:1.3rem 0 .4rem">SHA-256 checksum. Check it in Terminal with <code>shasum -a 256 Loupe-1.1.0.dmg</code>.</p>
 <span class="hash">{DMG_SHA}</span>
 </div></div>
 
@@ -1191,7 +1191,7 @@ lic = f'''
 <section class="section" style="padding-top:2rem">
 <div class="litho" aria-hidden="true"><span class="dots c"></span><span class="dots m"></span></div>
 <div class="wrap"><div class="prose">
-<div class="page-title"><p class="kicker">Loupe 1.0.0</p><h1>Licences &amp; credits</h1></div>
+<div class="page-title"><p class="kicker">Loupe 1.1.0</p><h1>Licences &amp; credits</h1></div>
 <h2>Loupe</h2>
 <p>Copyright © 2026 Liam Baldwin.</p>
 <h2>MuPDF and the AGPL</h2>
@@ -1247,7 +1247,7 @@ prepare_news_thumbs()
 write("index.html",home_page())
 write("experience/index.html",experience_page())
 write("news/index.html",news_page())
-write("loupe/index.html",dark_page("loupe/index.html","Loupe: a PDF viewer for print production, for Mac","Loupe is a macOS PDF viewer for print production: separations, ink coverage, page boxes, fonts and callas pdfToolbox preflight. Download version 1.0.0 for Apple silicon.",loupe,"loupe",extra_js="/assets/loupe.js?v=2"))
+write("loupe/index.html",dark_page("loupe/index.html","Loupe: a PDF viewer for print production, for Mac","Loupe is a macOS PDF viewer for print production: separations, ink coverage, page boxes, fonts and callas pdfToolbox preflight. Download version 1.1.0 for Apple silicon.",loupe,"loupe",extra_js="/assets/loupe.js?v=2"))
 write("loupe/licences/index.html",dark_page("loupe/licences/index.html","Loupe licences & credits","Licences and credits for Loupe, including MuPDF (AGPL-3.0) and the other bundled libraries.",lic,"lic",extra_js="/assets/loupe.js?v=2"))
 write("404.html",dark_page("404.html","Page not found","Page not found.",nf,""))
 print("ok; external links set to new tab:", EXT_LINKS_CHANGED)
