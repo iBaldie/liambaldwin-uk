@@ -1171,7 +1171,7 @@ loupe = f'''
 <section class="section" id="licence">
 <div class="wrap"><div class="prose reveal">
 <h2>Licence &amp; credits</h2>
-<p>Loupe &copy; 2026 Liam Baldwin. Loupe uses <a href="https://mupdf.com/" rel="noopener">MuPDF</a> by Artifex Software, which is licensed under the <a href="https://www.gnu.org/licenses/agpl-3.0.html" rel="noopener">GNU AGPL-3.0</a>. The corresponding source code for Loupe is available on request: <a href="{ISSUES}" rel="noopener">open an issue</a>. See the full <a href="/loupe/licences/">licences and credits</a>.</p>
+<p>Loupe &copy; 2026 Liam Baldwin. Loupe is open source, licensed under the <a href="https://www.gnu.org/licenses/agpl-3.0.html" rel="noopener">GNU AGPL-3.0</a> (or later). The source code is on GitHub: <a href="https://github.com/iBaldie/loupe" rel="noopener">github.com/iBaldie/loupe</a>. Loupe uses <a href="https://mupdf.com/" rel="noopener">MuPDF</a> by Artifex Software, also licensed under the GNU AGPL-3.0. See the full <a href="/loupe/licences/">licences and credits</a>.</p>
 <p>callas and pdfToolbox are products of callas software. Loupe is independent and is not affiliated with, or endorsed by, callas software or Artifex.</p>
 </div></div>
 </section>
@@ -1185,7 +1185,9 @@ libs=[("MuPDF 1.27.2","Artifex Software","GNU AGPL-3.0"),("jbig2dec","Artifex So
 ("Tesseract","Tesseract authors","Apache-2.0"),("libarchive","libarchive authors","BSD-2-Clause"),
 ("OpenSSL libcrypto","OpenSSL project","Apache-2.0"),("Zstandard","Meta","BSD"),("LZ4","Yann Collet","BSD-2-Clause"),
 ("xz / liblzma","The Tukaani project","0BSD"),("libb2","BLAKE2 authors","CC0"),("libtiff","libtiff authors","libtiff licence"),
-("libpng","libpng authors","libpng licence"),("WebP","Google","BSD"),("giflib","giflib authors","MIT"),("ICU","Unicode, Inc.","Unicode licence")]
+("libpng","libpng authors","libpng licence"),("WebP","Google","BSD"),("giflib","giflib authors","MIT"),
+("GLib","GLib authors","GNU LGPL-2.1 or later"),("libintl (gettext)","Free Software Foundation","GNU LGPL-2.1 or later"),
+("Graphite2","SIL International","MIT"),("PCRE2","University of Cambridge","BSD-3-Clause")]
 rows="".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>" for a,b,c in libs)
 lic = f'''
 <section class="section" style="padding-top:2rem">
@@ -1193,10 +1195,10 @@ lic = f'''
 <div class="wrap"><div class="prose">
 <div class="page-title"><p class="kicker">Loupe 1.1.0</p><h1>Licences &amp; credits</h1></div>
 <h2>Loupe</h2>
-<p>Copyright © 2026 Liam Baldwin.</p>
+<p>Copyright © 2026 Liam Baldwin. Loupe is free software, licensed under the <a href="https://www.gnu.org/licenses/agpl-3.0.html" rel="noopener">GNU Affero General Public License v3.0 or later</a>. The source code is on GitHub at <a href="https://github.com/iBaldie/loupe" rel="noopener">github.com/iBaldie/loupe</a>.</p>
 <h2>MuPDF and the AGPL</h2>
 <p>Loupe links <a href="https://mupdf.com/" rel="noopener">MuPDF</a> 1.27.2 (© Artifex Software, Inc.) for separations, overprint simulation, ink readout, analysis and saving page boxes. MuPDF is available under the <a href="https://www.gnu.org/licenses/agpl-3.0.html" rel="noopener">GNU Affero General Public License v3.0</a> or a commercial licence from Artifex. Loupe is distributed with MuPDF under the AGPL-3.0.</p>
-<p><strong>Source code.</strong> The complete corresponding source code for the Loupe build you downloaded is available on request. Please <a href="{ISSUES}" rel="noopener">open an issue</a> and ask.</p>
+<p><strong>Source code.</strong> The complete corresponding source code for every Loupe release is at <a href="https://github.com/iBaldie/loupe" rel="noopener">github.com/iBaldie/loupe</a>, with a tag for each release (<a href="https://github.com/iBaldie/loupe/tree/loupe-v1.1.0" rel="noopener">loupe-v1.1.0</a>, <a href="https://github.com/iBaldie/loupe/tree/loupe-v1.0.0" rel="noopener">loupe-v1.0.0</a>). Each release download also has a source archive attached. The full licence texts of every bundled library are in <a href="https://github.com/iBaldie/loupe/blob/main/THIRD-PARTY-NOTICES.txt" rel="noopener">THIRD-PARTY-NOTICES.txt</a>.</p>
 <h2>callas pdfToolbox</h2>
 <p>callas pdfToolbox is a separate commercial product from callas software. It is <strong>not</strong> part of Loupe and is not bundled with it. To run profiles and fixups from Loupe you need your own installed pdfToolbox command-line tool and a valid licence from callas software.</p>
 <h2>Other libraries bundled in the app</h2>
