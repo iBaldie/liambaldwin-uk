@@ -986,10 +986,10 @@ def home_page():
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/motion.css">
-<link rel="stylesheet" href="/assets/home.css?v=3">
+<link rel="stylesheet" href="/assets/home.css?v=4">
 <script type="application/ld+json">{ld}</script>
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">Skip to content</a>
 <div class="shell">
 <header class="top">

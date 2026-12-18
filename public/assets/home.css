@@ -257,3 +257,38 @@ a.ul:hover::after,a.ul:focus-visible::after,a.ul[aria-current]::after{transform:
   .roles > li::after{content:"";position:absolute;left:-2.4rem;top:calc(.42em + 9px);bottom:-2.4rem;width:1px;margin-left:-.5px;background:var(--line2)}
   .roles > li:last-child::after{display:none}
 }
+
+/* Home page only (body.home): fit the header, hero and full footer bar on one desktop/laptop screen.
+   The shell is exactly one viewport tall (100dvh) and the hero scales with the viewport height,
+   so the footer never drops below the fold. /experience/ and /news/ share this stylesheet but do not
+   have body.home, so they are unaffected. Narrow (<= 800px) and very short (< 520px) viewports keep
+   the natural flowing, scrollable layout. */
+@media screen and (min-width: 801px) and (min-height: 520px) {
+  body.home{height:100vh;height:100dvh;min-height:0;overflow:hidden}
+  body.home .shell{height:100vh;height:100dvh;min-height:0;padding-top:clamp(1.2rem,3.4dvh,2.4rem);padding-bottom:clamp(.9rem,2.8dvh,2.2rem)}
+  body.home .stage{min-height:0;padding:clamp(1.75rem,4dvh,10rem) 0 clamp(1.1rem,5.2dvh,4.5rem)}
+  /* also capped by width so the name never outgrows the stage on narrower windows where the footer stacks */
+  body.home .name{font-size:min(clamp(5.2rem,16.5vw,14.5rem),clamp(4.2rem,23.5dvh,14.5rem),16vw)}
+  /* keep the name inside the stage: if space is tight it sits at the top (small gap under the header) instead of spilling over it */
+  body.home .stage{justify-content:flex-end;justify-content:safe flex-end}
+  body.home .stage > *{flex-shrink:0}
+  body.home .role{margin-top:clamp(.9rem,3.2dvh,2.4rem);font-size:clamp(1.05rem,min(2vw,2.6dvh),1.45rem)}
+  body.home .full-exp{margin-top:clamp(.6rem,2dvh,1.5rem)}
+  body.home .bottom{flex:none;padding-top:clamp(.9rem,2.6dvh,2rem);gap:clamp(1.6rem,3vw,3rem)}
+  body.home .meta{gap:clamp(.9rem,2.4dvh,1.8rem)}
+  body.home .now-top{margin-bottom:clamp(8px,1.8dvh,14px)}
+  body.home .cover{width:clamp(60px,10.5dvh,80px);height:clamp(60px,10.5dvh,80px)}
+  body.home .news-card .listen{margin-top:clamp(.55rem,1.4dvh,1rem)}
+  body.home .now[data-state="playlists"] .listen{margin-top:clamp(.55rem,1.4dvh,1rem)}
+  /* keep long track titles / headlines inside the footer instead of pushing it down */
+  body.home .now-title,body.home .now-artist,body.home .now-album{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  /* playlist fallback: compact two-column grid (up to 4 playlists) so it stays about as tall as a track */
+  body.home .playlists{display:grid;grid-template-columns:1fr 1fr;gap:clamp(.4rem,1.1dvh,.7rem) 1rem}
+  body.home .pl img,body.home .pl-ph{width:clamp(30px,5dvh,40px);height:clamp(30px,5dvh,40px)}
+  body.home .pl{gap:.65rem}
+  /* 801-1100px wide: the footer stacks the social links under the two cards, so it is taller; size the name by height */
+  @media (max-width: 1100px){
+    body.home .name{font-size:min(clamp(5.2rem,16.5vw,14.5rem),clamp(3.6rem,17dvh,14.5rem))}
+    body.home .stage{padding-top:clamp(.6rem,2dvh,10rem)}
+  }
+}
