@@ -45,6 +45,8 @@ h1.title{font-weight:500;font-size:50pt;letter-spacing:-.055em;line-height:.84}
 /* recipe list */
 .recipes{list-style:none}
 .recipes>li{border-top:1px solid var(--line)}
+/* entry without a photo: the text spans the row */
+.entry.no-photo{grid-template-columns:1fr}
 .recipes>li:last-child{border-bottom:1px solid var(--line)}
 .entry{display:grid;grid-template-columns:48mm 1fr;gap:8mm;align-items:center;padding:7mm 0;text-decoration:none;color:inherit}
 .thumb{width:48mm;aspect-ratio:4/3;overflow:hidden}
@@ -136,6 +138,15 @@ h1.title{font-weight:500;font-size:50pt;letter-spacing:-.055em;line-height:.84}
   Keep recipe pages unlisted: noindex, not in the sitemap, and no links from the home page or nav.
 -->
 <ul class="recipes">
+  <li>
+    <a class="entry no-photo" href="/recipes/roast-tikka-chicken/">
+      <span class="text">
+        <span class="kicker">Serves 4</span>
+        <span class="name">Roast Tikka Chicken</span>
+        <span class="sub">With roasted potatoes &amp; cauliflower<br class="dbr">(Jamie Oliver, <em>5 Ingredients</em>)</span>
+      </span>
+    </a>
+  </li>
   <li>
     <a class="entry" href="/recipes/braised-ox-cheeks/">
       <span class="thumb"><img src="/recipes/braised-ox-cheeks/meal-clean.jpg" alt="Braised ox cheeks with horseradish mash, charred hispi cabbage and anise carrots" width="1152" height="864"></span>
