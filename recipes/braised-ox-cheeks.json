@@ -1,0 +1,105 @@
+{
+  "slug": "braised-ox-cheeks",
+  "title": "Braised Ox Cheeks",
+  "title_lines": [
+    "Braised",
+    "Ox Cheeks"
+  ],
+  "description": "Braised ox cheeks with horseradish mash, charred hispi cabbage, anise carrots and braising jus. Serves 4.",
+  "subtitle": "Horseradish mash, charred hispi cabbage, anise carrots and braising jus",
+  "index_subtitle": "Horseradish mash, charred hispi cabbage,<br class=\"dbr\">anise carrots and braising jus",
+  "image": "meal-clean.jpg",
+  "image_alt": "Braised ox cheeks with horseradish mash, charred hispi cabbage and anise carrots",
+  "serves": 4,
+  "facts": [
+    [
+      "Serves",
+      "4"
+    ],
+    [
+      "Cook",
+      "about 3 hr 30 mins"
+    ],
+    [
+      "Marinade",
+      "overnight (optional)"
+    ]
+  ],
+  "facts_note": "Cook time is derived from the recipe text: braise about 3 hours, reduce the sauce 10 to 15 minutes, sides 20 to 30 minutes.",
+  "print": "one-page-compact",
+  "sections": [
+    {
+      "title": "Braised ox cheeks and jus",
+      "ingredients": [
+        "2 to 3 ox cheeks (about 1 kg)",
+        "2 onions, 2 celery sticks, 1 carrot, roughly chopped",
+        "4 garlic cloves, a small handful of thyme, 2 bay leaves, 1 tbsp black peppercorns",
+        "500 ml red wine, 150 ml port, a pinch of salt"
+      ],
+      "steps": [
+        "Put the cheeks in a pot with the vegetables, garlic, herbs, peppercorns, wine and port. Cover and chill overnight if you have time.",
+        "Season with salt, bring to a simmer and skim. Lay greaseproof paper on top, then simmer gently for about 3 hours, until the cheeks are tender. Let them cool in the liquid.",
+        "Take the cheeks out and strain the sauce, pressing the vegetables to get the juice out. Simmer the sauce for 10 to 15 minutes until it's glossy and syrupy, then warm the cheeks in it."
+      ]
+    },
+    {
+      "title": "Horseradish mash",
+      "ingredients": [
+        "1 kg Maris Piper potatoes, peeled and chopped",
+        "200 ml whole milk and 75 g unsalted butter",
+        "100 g creamed horseradish"
+      ],
+      "method": "Boil the potatoes in salted water for 20 to 30 minutes until tender, then drain. Warm the milk and butter together, mash it into the potatoes until smooth, then stir in the horseradish and season."
+    },
+    {
+      "title": "Charred hispi cabbage",
+      "ingredients": [
+        "2 sweetheart cabbages (hispi is also sold as sweetheart cabbage), cut into wedges through the core",
+        "Olive oil, salt, and a little butter"
+      ],
+      "method": "Brush the wedges with oil and salt them. Sear them cut side down in a very hot pan, or roast them at 220°C, for 8 to 10 minutes until the edges are blackened and the centres are just tender. Finish with a knob of butter."
+    },
+    {
+      "title": "Anise carrots",
+      "ingredients": [
+        "4 to 6 carrots, cut into batons",
+        "2 star anise, 250 ml chicken stock, 75 g butter"
+      ],
+      "method": "Simmer the carrots in the stock with the butter and star anise for 8 to 10 minutes. Take out the star anise and keep cooking until the liquid has reduced to a glaze."
+    },
+    {
+      "title": "Crumbs and garnish",
+      "ingredients": [
+        "A quarter of a sourdough loaf, crusts removed, blitzed into crumbs",
+        "50 g butter, 1 tsp thyme leaves, and pea shoots to finish"
+      ],
+      "method": "Fry the crumbs in the butter for about 5 minutes until golden, then stir in the thyme. To serve, spoon the mash onto the plate, put a cheek on top, add the cabbage and carrots, pour over the jus, and finish with the crumbs and pea shoots."
+    }
+  ],
+  "ingredients_list": [
+    [
+      "2 to 3 ox cheeks (about 1 kg)",
+      "2 onions",
+      "2 celery sticks",
+      "1 carrot, for the braise, plus 4 to 6 carrots for the batons",
+      "4 garlic cloves",
+      "Thyme, a small handful plus 1 tsp leaves",
+      "2 bay leaves",
+      "1 tbsp black peppercorns",
+      "500 ml red wine",
+      "150 ml port"
+    ],
+    [
+      "1 kg Maris Piper potatoes",
+      "200 ml whole milk",
+      "Butter, about 200 g in total",
+      "100 g creamed horseradish",
+      "2 hispi (sweetheart) cabbages",
+      "Olive oil",
+      "2 star anise",
+      "250 ml chicken stock",
+      "A quarter of a sourdough loaf",
+      "Pea shoots, to finish"
+    ]
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "slug": "roast-tikka-chicken",
+  "title": "Roast Tikka Chicken",
+  "title_lines": [
+    "Roast Tikka",
+    "Chicken"
+  ],
+  "description": "Roast tikka chicken with roasted potatoes and cauliflower. Jamie Oliver, 5 Ingredients. Serves 4.",
+  "subtitle": "With roasted potatoes &amp; cauliflower (Jamie Oliver, <em>5 Ingredients</em>)",
+  "index_subtitle": "With roasted potatoes &amp; cauliflower<br class=\"dbr\">(Jamie Oliver, <em>5 Ingredients</em>)",
+  "image": "meal-clean.jpg",
+  "image_alt": "Roast tikka chicken, carved and served in its roasting tray with potatoes, cauliflower and coriander",
+  "serves": 4,
+  "facts": [
+    [
+      "Serves",
+      "4"
+    ],
+    [
+      "Total",
+      "1 hr 10 mins"
+    ],
+    [
+      "Prep",
+      "10 mins"
+    ],
+    [
+      "Cook",
+      "1 hr"
+    ],
+    [
+      "Difficulty",
+      "Super easy"
+    ]
+  ],
+  "print": "one-page",
+  "sections": [
+    {
+      "title": "Ingredients",
+      "ingredients": [
+        "800g potatoes",
+        "1 small head of cauliflower (600g)",
+        "1 bunch of fresh coriander (30g)",
+        "1 × 1.2kg whole chicken",
+        "2 tablespoons tikka curry paste"
+      ],
+      "groups": [
+        {
+          "label": "Storecupboard",
+          "ingredients": [
+            "Sea salt and black pepper",
+            "1 tbsp olive oil",
+            "1 tbsp red wine vinegar"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Method",
+      "steps": [
+        "Preheat the oven to 180ºC / 350ºF / gas 4.",
+        "Wash the potatoes and chop into 3cm chunks. Trim the cauliflower stalk, remove any tough outer leaves, then chop the cauliflower and nice leaves the same size as the potatoes.",
+        "Finely slice the coriander stalks (reserving the leaves in a bowl of cold water).",
+        "In a 30cm × 40cm roasting tray, toss the veg and coriander stalks with a pinch of sea salt and black pepper, and 1 tablespoon each of olive oil and red wine vinegar.",
+        "Sit the chicken in the tray and rub all over with the tikka paste, getting into all the nooks and crannies.",
+        "Place the chicken directly on the bars of the oven, scrunch everything in the tray and place directly underneath the chicken to catch the juices.",
+        "Roast for 1 hour, or until everything is golden and cooked through, turning the veg halfway.",
+        "Sit the chicken on top of the veg to rest for 5 minutes, then sprinkle over the drained coriander leaves and serve, tossing the veg in all the juices before dishing up."
+      ]
+    }
+  ],
+  "image_position": "50% 46%",
+  "image_source": "Jamie Oliver, https://asset.jamieoliver.com/images/cq7w2e71/production/4a8b1e04c4e8150635be3e4e94cf023fb643778f-956x1280.jpg (1200x1607 portrait; shown with object-fit: cover)"
+}

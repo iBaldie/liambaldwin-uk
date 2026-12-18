@@ -1,0 +1,4 @@
+{
+  "_comment": "Order of the cards on /recipes/ (newest first). Each slug is a recipes/<slug>.json file.",
+  "order": ["roast-tikka-chicken", "braised-ox-cheeks"]
+}

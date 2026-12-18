@@ -1,0 +1,183 @@
+@font-face{font-family:"Space Grotesk";src:url("/assets/fonts/space-grotesk-var.woff2") format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:"DM Mono";src:url("/assets/fonts/dm-mono-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"DM Mono";src:url("/assets/fonts/dm-mono-500.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+:root{
+  --bg:#fff;--ink:#0a0a0a;--dim:#3d3d3b;--mute:#6e6e6a;--line:#dcdcd8;--line-soft:#ececea;
+  --sans:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"DM Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+
+/* Dark theme (the site's dark palette). Light (above) is the original look; print is always light. */
+html[data-theme="dark"]{--bg:#000;--ink:#f4f4f2;--dim:#c8c8c2;--mute:#8a8a86;--line:#2a2a2a;--line-soft:#1c1c1c}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font:400 10.5pt/1.45 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+
+/* header, like the site's .top */
+.top{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:4mm;border-bottom:1px solid var(--line)}
+
+.wordmark{font-size:9pt;font-weight:500;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+.top .ul{font-size:9pt}
+
+/* labels, like the site's .kicker */
+.kicker{font:500 7.5pt/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.ul{display:inline-block;font-size:9pt;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);text-decoration:none}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 78mm;gap:8mm;align-items:end;padding:11mm 0 8mm;border-bottom:1px solid var(--line)}
+.hero .kicker{margin-bottom:5mm}
+h1.title{font-weight:500;font-size:50pt;letter-spacing:-.055em;line-height:.84}
+h1.title .ln{display:block}
+.sub{margin-top:6mm;font-size:12pt;line-height:1.35;color:var(--dim);font-weight:400;max-width:95mm}
+.photo{width:78mm;aspect-ratio:4/3;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
+
+/* sections */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8mm 10mm;padding-top:8mm}
+.sec{break-inside:avoid}
+.sec .kicker{display:block;margin-bottom:2.6mm}
+h2{font-weight:500;font-size:17pt;letter-spacing:-.035em;line-height:1.05;margin-bottom:3.6mm}
+.ings{list-style:none;margin-bottom:3.2mm}
+.ings li{position:relative;padding-left:4.2mm;color:var(--dim);font-size:10pt;line-height:1.4;margin-bottom:1mm}
+.ings li::before{content:"";position:absolute;left:0;top:.68em;width:2.2mm;height:1px;background:var(--mute)}
+ol.steps{list-style:none;counter-reset:s}
+ol.steps li{position:relative;padding-left:6.5mm;counter-increment:s;font-size:10pt;line-height:1.45;margin-bottom:1.8mm}
+ol.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:.22em;font:400 7.5pt/1 var(--mono);letter-spacing:.04em;color:var(--mute)}
+p.method{font-size:10pt;line-height:1.45}
+
+/* ingredients list */
+.ingredients{padding-top:8mm}
+.ing-head{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:5mm;margin-bottom:5mm}
+.ingredients h2{margin:0}
+.ing-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 10mm;align-items:start}
+.ing-list{list-style:none}
+.ing-list li{break-inside:avoid;display:flex;justify-content:space-between;align-items:baseline;gap:4mm;padding:1.7mm 0;border-bottom:1px solid var(--line-soft);font-size:10pt}
+.ing-list .note{display:block;font:400 7.5pt/1.35 var(--mono);color:var(--mute);margin-top:.8mm;letter-spacing:.01em}
+.ing-list .go{font:400 8pt/1 var(--mono);color:var(--mute);flex:none}
+
+.foot{display:flex;justify-content:space-between;margin-top:3mm;break-before:avoid;padding-top:3.5mm;border-top:1px solid var(--line);font:400 7.5pt/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+
+/* screen: centre an A4-width sheet with the PDF's page margins (14mm 17mm 15mm) */
+.sheet{width:210mm;max-width:100%;margin:0 auto;padding:14mm 17mm 15mm}
+@page{size:A4;margin:14mm 17mm 15mm}
+.top-r{display:flex;align-items:center;gap:5mm}
+.print-btn{appearance:none;background:none;border:0;padding:1.5mm;margin:-1.5mm 0;line-height:0;color:var(--mute);cursor:pointer;border-radius:2px;transition:color .25s ease}
+.print-btn:hover,.print-btn:focus-visible{color:var(--ink)}
+.print-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media print{
+  html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sheet{width:auto;max-width:none;margin:0;padding:0}
+  .print-btn{display:none!important}
+  /* always the two-column A4 layout, page 1: 01+02, page 2: 03+04, 05, ingredients */
+  .hero{grid-template-columns:1fr 78mm;gap:8mm;align-items:end;padding:11mm 0 8mm}
+  .photo{width:78mm}
+  h1.title{font-size:50pt}
+  .sub{max-width:95mm}
+  .grid{grid-template-columns:1fr 1fr;gap:8mm 10mm}
+  .grid .sec:nth-child(3){break-before:page}
+  .ing-cols{grid-template-columns:1fr 1fr;gap:0 10mm}
+}
+
+/* phones: one column, photo under the title */
+@media screen and (max-width:640px){
+  .sheet{padding:8mm 6mm 10mm}
+  .hero{grid-template-columns:1fr;gap:7mm;align-items:start;padding:8mm 0 7mm}
+  .photo{width:100%}
+  h1.title{font-size:42pt}
+  .sub{max-width:none}
+  .grid{grid-template-columns:1fr;gap:8mm}
+  .ing-cols{grid-template-columns:1fr;gap:0}
+  .ing-cols ul + ul li:first-child{border-top:0}
+}
+
+/* print is always the light A4 look, whatever the screen theme */
+@media print{
+  html[data-theme],html[data-theme="dark"]{--bg:#fff;--ink:#0a0a0a;--dim:#3d3d3b;--mute:#6e6e6a;--line:#dcdcd8;--line-soft:#ececea;color-scheme:light!important}
+  .theme-toggle,.theme-cycle{display:none!important}
+}
+
+/* screen: the same content width and side margins as the main site's .shell
+   (min(1280px, 100% - 5rem); 100% - 2rem at 800px and below), with the site's header padding.
+   Print keeps the A4 layout above. */
+@media screen{
+  .sheet{width:min(1280px,100% - 80px);max-width:none;margin-inline:auto;padding:38.4px 0 35.2px}
+  .wordmark,.ul,.top .ul{font-size:13px}
+  .top{padding-bottom:1.1rem;align-items:center}
+  .top-r{align-items:center}
+  a.wordmark:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:2px}
+  /* wider column: the photo grows with it, type steps up a little, same design */
+  .hero{grid-template-columns:1fr minmax(0,44%);gap:4rem;padding:3.6rem 0 3rem}
+  .hero .kicker{margin-bottom:1.6rem}
+  .photo{width:100%}
+  h1.title{font-size:clamp(3.6rem,7.6vw,6.75rem)}
+  .sub{margin-top:1.8rem;font-size:1.3rem;max-width:30rem}
+  .grid{gap:3rem 4.5rem;padding-top:3rem}
+  .sec .kicker{margin-bottom:.8rem}
+  h2{font-size:1.75rem;margin-bottom:1.1rem}
+  .ings{margin-bottom:1rem}
+  .ings li{padding-left:1.2rem;font-size:1.05rem;margin-bottom:.3rem}
+  .ings li::before{width:.6rem}
+  ol.steps li{padding-left:2rem;font-size:1.05rem;margin-bottom:.55rem}
+  p.method{font-size:1.05rem}
+  .ingredients{padding-top:3rem}
+  .ing-head{padding-top:1.6rem;margin-bottom:1.4rem}
+  .ing-cols{gap:0 4.5rem}
+  .ing-list li{gap:1.5rem;padding:.55rem 0;font-size:1.05rem}
+  .foot{margin-top:1.2rem;padding-top:1.1rem}
+}
+@media screen and (max-width:800px){
+  .sheet{width:min(1280px,100% - 32px);padding:25.6px 0}
+}
+@media screen and (max-width:640px){
+  .hero{grid-template-columns:1fr;gap:7mm;align-items:start;padding:8mm 0 7mm}
+  .photo{width:100%}
+  h1.title{font-size:42pt}
+  .sub{max-width:none;font-size:12pt;margin-top:6mm}
+  .grid{grid-template-columns:1fr;gap:8mm;padding-top:8mm}
+  h2{font-size:17pt;margin-bottom:3.6mm}
+  .ings li,.ing-list li,ol.steps li,p.method{font-size:10pt}
+  .ing-cols{grid-template-columns:1fr;gap:0}
+  .ing-cols ul + ul li:first-child{border-top:0}
+}
+
+.facts{display:flex;flex-wrap:wrap;gap:1.5mm 7mm;margin-top:5mm}
+.facts span{font:500 7.5pt/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.facts b{font-weight:500;color:var(--ink)}
+@media screen{.facts{gap:.5rem 2.2rem;margin-top:1.4rem}.facts span{font-size:.8rem}}
+@media screen and (max-width:640px){.facts span{font-size:7.5pt}}
+.sec .sub-kicker{display:block;font:500 7.5pt/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:3.2mm 0 1.4mm}
+@media screen{.sec .sub-kicker{margin:1rem 0 .45rem}}
+
+/* hero: every recipe uses the same top section. The 4:3 photo sets its height (as on Roast Tikka Chicken);
+   the text sits beside it, aligned to the bottom of the photo. */
+.hero{align-items:end}
+.hero .photo{align-self:end}
+
+/* print layouts, chosen per recipe in recipes/<slug>.json ("print"):
+   one-page: short recipes (hero, ingredients, method) fit on a single A4 page with slightly tighter spacing.
+   two-page: longer recipes keep the original layout (page 1: hero, 01, 02; page 2: 03 onwards and the ingredients list).
+   one-page-compact: longer recipes with several components (e.g. Braised Ox Cheeks) fit on one A4 page: a smaller hero photo,
+   the method sections in three columns and the ingredients list in four columns, with slightly smaller type. */
+@media print{
+  body.print-one-page .hero{padding:8mm 0 5mm}
+  body.print-one-page .grid{padding-top:5mm}
+  body.print-one-page .grid .sec:nth-child(3){break-before:auto}
+}
+@media print{
+  @page compact{size:A4;margin:9mm 12mm 8mm}
+  body.print-compact{page:compact}
+  body.print-compact .hero{grid-template-columns:1fr 56mm;gap:7mm;padding:3mm 0 3mm}
+  body.print-compact .photo{width:56mm}
+  body.print-compact h1.title{font-size:38pt;line-height:.92}
+  body.print-compact .facts{margin-top:3mm;gap:1mm 5mm}
+  body.print-compact .grid{grid-template-columns:1fr 1fr 1fr;gap:4mm 6mm;padding-top:3mm}
+  body.print-compact .grid .sec:nth-child(3){break-before:auto}
+  body.print-compact h2{font-size:11pt;margin-bottom:1.6mm}
+  body.print-compact .ings li,body.print-compact ol.steps li,body.print-compact p.method{font-size:7.8pt;line-height:1.32;margin-bottom:1mm}
+  body.print-compact .sec .sub-kicker{margin:1.6mm 0 .8mm}
+  body.print-compact .ingredients{padding-top:3mm}
+  body.print-compact .ing-head{padding-top:1.5mm;margin-bottom:1.5mm}
+  body.print-compact .ing-cols{display:block;columns:4;column-gap:6mm}
+  body.print-compact .ing-list li{font-size:7.4pt;padding:.5mm 0;gap:2mm}
+  body.print-compact .foot{margin-top:2mm;padding-top:1.5mm}
+}
