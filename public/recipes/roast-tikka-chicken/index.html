@@ -156,17 +156,13 @@ p.method{font-size:10pt;line-height:1.45}
   .ing-cols ul + ul li:first-child{border-top:0}
 }
 
-/* no photo for this recipe: the hero is a single text column (screen and print) */
-.hero,.hero-text{grid-template-columns:1fr}
-@media print{.hero{grid-template-columns:1fr}}
-@media screen{.hero{grid-template-columns:1fr}.sub{max-width:40rem}}
 .facts{display:flex;flex-wrap:wrap;gap:1.5mm 7mm;margin-top:5mm}
 .facts span{font:500 7.5pt/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .facts b{font-weight:500;color:var(--ink)}
 @media screen{.facts{gap:.5rem 2.2rem;margin-top:1.4rem}.facts span{font-size:.8rem}}
 @media screen and (max-width:640px){.facts span{font-size:7.5pt}}
 /* print: this short recipe (hero, ingredients, method) fits on a single A4 page */
-@media print{.hero{padding-bottom:6mm}.grid{padding-top:6mm}}
+@media print{.hero{padding:8mm 0 5mm}.grid{padding-top:5mm}}
 .sec .sub-kicker{display:block;font:500 7.5pt/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:3.2mm 0 1.4mm}
 @media screen{.sec .sub-kicker{margin:1rem 0 .45rem}}
 </style>
@@ -182,6 +178,7 @@ p.method{font-size:10pt;line-height:1.45}
     <p class="sub">With roasted potatoes &amp; cauliflower (Jamie Oliver, <em>5 Ingredients</em>)</p>
     <div class="facts"><span>Serves <b>4</b></span><span>Total <b>1 hr 10 mins</b></span><span>Prep <b>10 mins</b></span><span>Cook <b>1 hr</b></span><span>Difficulty <b>Super easy</b></span></div>
   </div>
+  <div class="photo"><img src="meal-clean.jpg" alt="Roast tikka chicken with roasted potatoes and cauliflower"></div>
 </section>
 
 <div class="grid">

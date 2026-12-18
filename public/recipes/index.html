@@ -45,8 +45,6 @@ h1.title{font-weight:500;font-size:50pt;letter-spacing:-.055em;line-height:.84}
 /* recipe list */
 .recipes{list-style:none}
 .recipes>li{border-top:1px solid var(--line)}
-/* entry without a photo: the text spans the row */
-.entry.no-photo{grid-template-columns:1fr}
 .recipes>li:last-child{border-bottom:1px solid var(--line)}
 .entry{display:grid;grid-template-columns:48mm 1fr;gap:8mm;align-items:center;padding:7mm 0;text-decoration:none;color:inherit}
 .thumb{width:48mm;aspect-ratio:4/3;overflow:hidden}
@@ -139,7 +137,8 @@ h1.title{font-weight:500;font-size:50pt;letter-spacing:-.055em;line-height:.84}
 -->
 <ul class="recipes">
   <li>
-    <a class="entry no-photo" href="/recipes/roast-tikka-chicken/">
+    <a class="entry" href="/recipes/roast-tikka-chicken/">
+      <span class="thumb"><img src="/recipes/roast-tikka-chicken/meal-clean.jpg" alt="Roast tikka chicken with roasted potatoes and cauliflower" width="1152" height="864"></span>
       <span class="text">
         <span class="kicker">Serves 4</span>
         <span class="name">Roast Tikka Chicken</span>
